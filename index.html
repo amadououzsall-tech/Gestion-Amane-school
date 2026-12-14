@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestion Amane School</title>
-<meta name="claude:search" content="Page d'accueil de l'application Gestion Amane School, logiciel de gestion pour écoles et centres de formation : apprenants, scolarité, reçus et caisse en FCFA. On y voit l'animation dorée du logo, des captures de l'application et les boutons pour créer son centre ou se connecter. Style sombre et doré, comme une page de lancement de produit.">
-<meta name="description" content="Gestion Amane School : inscriptions, scolarité, reçus et caisse de votre école ou centre de formation, dans une seule application. Montants en FCFA, espèces, Wave, Orange Money, virement et chèque.">
+<meta name="claude:search" content="Page d'accueil de l'application Gestion Amane School, logiciel de gestion pour écoles et centres de formation au Sénégal : apprenants, scolarité, reçus et caisse en FCFA. On y trouve l'animation dorée du logo, une vidéo guide d'une minute sur l'appli, les offres (un mois gratuit, puis Amane Pro à 21 400 FCFA par mois, 36 100 FCFA pour 2 mois ou 250 000 FCFA par an), des conseils d'utilisation et les coordonnées d'Amadou Ousmane Sall à Saint-Louis. Style sombre et doré, comme une page de lancement de produit.">
+<meta name="description" content="Gestion Amane School : inscriptions, scolarité, reçus et caisse de votre école ou centre de formation, dans une seule application. Un mois gratuit pour découvrir l'appli, puis Amane Pro. Montants en FCFA, espèces, Wave, Orange Money, virement et chèque.">
 <meta name="theme-color" content="#14120f">
 <meta property="og:title" content="Gestion Amane School">
-<meta property="og:description" content="Inscriptions, scolarité, reçus et caisse de votre centre de formation, dans une seule application.">
+<meta property="og:description" content="Inscriptions, scolarité, reçus et caisse de votre centre de formation, dans une seule application. Un mois gratuit pour découvrir l'appli.">
 <meta property="og:image" content="media/amane-affiche.jpg">
 <link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
@@ -29,9 +29,9 @@ h3{font-size:19px;line-height:1.25;font-weight:700}
 p{margin:0}
 .band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .in{max-width:1240px;margin-inline:auto}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:60ch}
-.or{color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 Montserrat,Arial,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:6px 22px;border-radius:999px;font:700 16px/1.2 Montserrat,Arial,sans-serif;text-align:center;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:18px;height:18px;flex:none}
 .btn.p{background:var(--gold);color:var(--noir)}
 .btn.p:hover{background:#ffc928}
 .btn.g{border-color:#5a5043;color:var(--ink);background:transparent}
@@ -40,6 +40,8 @@ p{margin:0}
 .btn.n:hover{background:#000}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .btn.n:focus-visible{outline-color:var(--noir)}
+.ico{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sur{font-weight:700;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 
 /* En-tête */
 .top{position:sticky;top:0;z-index:20;background:rgba(20,18,15,.92);border-bottom:1px solid #2a251e;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -49,13 +51,13 @@ p{margin:0}
 .mot{display:grid;line-height:1;gap:4px}
 .mot b{font-weight:900;font-size:15px;letter-spacing:.02em}
 .pastille{display:inline-block;justify-self:start;background:var(--gold);color:var(--noir);font-weight:800;font-size:11px;letter-spacing:.32em;padding:3px 8px 3px 11px;border-radius:999px}
-.top nav{display:flex;gap:26px;margin-left:auto}
-.top nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+.top nav{display:flex;gap:24px;margin-left:auto}
+.top nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap}
 .top nav a:hover{color:var(--gold)}
 .top .act{display:flex;gap:10px;align-items:center}
-.top .act .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:980px){.top nav{display:none}.top .act{margin-left:auto}}
-@media(max-width:560px){.top .in{gap:12px}.top .act .g{display:none}.top .act .btn{font-size:14px;padding:0 14px;white-space:nowrap}.mot b{font-size:13px}.marque img{width:62px;height:36px}}
+.top .act .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media(max-width:1120px){.top nav{display:none}.top .act{margin-left:auto}}
+@media(max-width:560px){.top .in{gap:12px}.top .act .g{display:none}.top .act .btn{font-size:14px;padding:0 14px}.mot b{font-size:13px}.marque img{width:62px;height:36px}}
 @media(max-width:374px){.mot{display:none}}
 
 /* Héros */
@@ -63,7 +65,10 @@ p{margin:0}
 .hero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero h1{margin:14px 0 20px}
 .pour{font-weight:600;color:var(--gold)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 18px}
+.essai{margin:0 0 22px;font-size:15px;line-height:1.9;color:var(--muted)}
+.essai b{display:inline-block;line-height:1.4;margin-right:6px;color:var(--noir);background:var(--gold);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.essai a{color:var(--gold);font-weight:700;text-underline-offset:3px}
 .modes{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
 .modes li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted)}
 .modes li:first-child{border-color:transparent;background:var(--bg3);color:var(--ink);font-weight:700}
@@ -72,7 +77,6 @@ p{margin:0}
 .media{position:relative}
 .son{position:absolute;right:14px;top:14px;min-height:44px;padding:0 16px;font-size:14px;background:rgba(20,18,15,.78);color:var(--ink);border:1px solid rgba(245,183,0,.5)}
 .son:hover{background:var(--gold);color:var(--noir)}
-.son svg{width:18px;height:18px}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .media{order:-1}}
 @media(max-width:560px){.son{position:static;margin-top:12px}}
 
@@ -85,26 +89,53 @@ p{margin:0}
 .chiffres span b{color:var(--ink);font-weight:700}
 @media(max-width:760px){.chiffres .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Sections */
+/* En-têtes de section */
 .tete{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px);max-width:780px}
-.fenetre{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fbf8f1;box-shadow:0 24px 70px rgba(0,0,0,.5)}
-.fenetre .barre{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#2b2620;border-bottom:1px solid #3a342b}
-.fenetre .barre i{width:11px;height:11px;border-radius:50%;background:#4a4237}
-.fenetre .barre span{margin-left:10px;font-size:12.5px;color:#a89c86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tete.c{margin-inline:auto;text-align:center;justify-items:center}
 .note{font-size:13.5px;color:#9a8f7b;margin-top:12px}
-.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,52px)}
+
+/* Guide vidéo */
+.guide{background:radial-gradient(50% 55% at 50% 0,rgba(245,183,0,.11),transparent 70%),var(--bg)}
+.lecteur{max-width:1040px;margin-inline:auto}
+.cadre{position:relative}
+.lancer{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;border:0;border-radius:16px;background:linear-gradient(rgba(15,14,11,.15),rgba(15,14,11,.6));color:var(--ink);font:700 17px/1.3 Montserrat,Arial,sans-serif;cursor:pointer}
+.lancer .rond{display:grid;place-items:center;width:clamp(64px,9vw,92px);height:clamp(64px,9vw,92px);border-radius:50%;background:var(--gold);box-shadow:0 12px 44px rgba(245,183,0,.5);transition:transform .2s}
+.lancer:hover .rond{transform:scale(1.07)}
+.lancer .rond svg{width:38%;height:38%;fill:var(--noir);margin-left:6%}
+.lancer .lib{background:rgba(20,18,15,.88);padding:8px 18px;border-radius:999px;border:1px solid rgba(245,183,0,.45)}
+.lancer:focus-visible{outline-offset:-4px}
+.cadre.joue .lancer{display:none}
+@media(max-width:480px){.lancer .lib{font-size:14px;padding:6px 14px}}
+.lecteur video{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid rgba(245,183,0,.4);background:#0b0a08;box-shadow:0 30px 90px rgba(245,183,0,.12),0 10px 30px rgba(0,0,0,.6)}
+.lecteur .note{text-align:center}
+.chapitres{list-style:none;padding:0;margin:26px auto 0;max-width:1040px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chapitres button{appearance:none;font:inherit;color:inherit;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-content:start;width:100%;height:100%;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid #2c271f;cursor:pointer;transition:border-color .2s,background .2s}
+.chapitres button:hover{border-color:#5a5043}
+.chapitres button[aria-current="true"]{border-color:var(--gold);background:rgba(245,183,0,.1)}
+.chapitres time{grid-row:span 2;font-variant-numeric:tabular-nums;font-weight:800;color:var(--gold);font-size:14px;padding-top:1px}
+.chapitres b{font-weight:700;font-size:15.5px;line-height:1.3}
+.chapitres span{color:var(--muted);font-size:14px;line-height:1.45}
+@media(max-width:900px){.chapitres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.chapitres{grid-template-columns:minmax(0,1fr)}}
+
+/* Fonctionnalités */
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .carte{background:var(--bg2);border:1px solid #2c271f;border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}
-.carte svg{width:40px;height:40px;padding:8px;border-radius:12px;background:rgba(245,183,0,.12);stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carte>svg{width:40px;height:40px;padding:8px;border-radius:12px;background:rgba(245,183,0,.12);color:var(--gold)}
 .carte p{color:var(--muted);font-size:15.5px}
+.carte ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:7px}
+.carte li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5;color:#dcd2bf}
+.carte li::before{content:"";position:absolute;left:3px;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
 @media(max-width:960px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grille{grid-template-columns:minmax(0,1fr)}}
 
-/* Caisse */
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.duo+.duo{margin-top:clamp(48px,7vw,96px)}
-.duo .txt{display:grid;gap:16px}
+/* Caisse et reçus */
+.caisse{background:var(--bg2);border-block:1px solid #2a251e}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.duo .txt{display:grid;gap:16px;align-content:start}
 .duo .txt p{color:var(--muted)}
 .duo .txt p b{color:var(--ink)}
+.duo h3{font-size:clamp(22px,2.2vw,28px);font-weight:800}
 .etapes{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:0}
 .etapes li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:10px 0;position:relative}
 .etapes li::before{content:"";position:absolute;left:17px;top:38px;bottom:-10px;width:2px;background:var(--line)}
@@ -113,33 +144,28 @@ p{margin:0}
 .etapes li:last-child em{background:var(--gold);color:var(--noir);border-color:var(--gold)}
 .etapes strong{display:block;font-weight:700}
 .etapes span{color:var(--muted);font-size:15px}
-.papier{border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid var(--line);background:#fff;max-width:520px;margin-inline:auto}
-@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}.duo .vis{order:2}}
-
-/* Téléphones */
-.tels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);max-width:980px;margin:clamp(28px,4vw,48px) auto 0}
-.tel{display:grid;gap:12px;justify-items:center;margin:0}
-.tel div{border:9px solid #0d0c0a;border-radius:34px;overflow:hidden;box-shadow:0 0 0 1px #3a342b,0 24px 60px rgba(0,0,0,.55);background:#fbf8f1;width:100%;max-width:290px}
-.tel figcaption{font-weight:600;color:var(--muted);font-size:15px;text-align:center}
-.tel:nth-child(2){transform:translateY(-24px)}
-@media(max-width:700px){.tels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(-1 * max(5vw,16px));padding:4px max(5vw,16px) 12px}.tel{flex:0 0 min(72%,280px);scroll-snap-align:center}.tel:nth-child(2){transform:none}.tel div{border-width:7px;border-radius:28px}}
+.encadre{margin-top:clamp(36px,5vw,56px);padding:22px 24px;border-radius:16px;border:1px solid rgba(245,183,0,.35);background:rgba(245,183,0,.07);display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.encadre svg{width:44px;height:44px;padding:10px;border-radius:12px;background:rgba(245,183,0,.14);color:var(--gold)}
+.encadre p{color:var(--muted)}
+.encadre b{color:var(--ink)}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
 
 /* Rôles et sécurité */
-.roles{background:var(--bg2);border-block:1px solid #2a251e}
 .roles .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .puces{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
 .puces li{padding:10px 16px;border-radius:12px;background:var(--bg3);border:1px solid #3a342b;font-weight:600;font-size:15px}
 .puces li.d{background:rgba(245,183,0,.14);border-color:rgba(245,183,0,.45);color:#ffd36a}
 .regles{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.regles li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px 20px;border-radius:14px;background:var(--bg);border:1px solid #2c271f}
-.regles svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.regles li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px 20px;border-radius:14px;background:var(--bg2);border:1px solid #2c271f}
+.regles svg{width:28px;height:28px;color:var(--gold)}
 .regles b{display:block;margin-bottom:2px}
 .regles span{color:var(--muted);font-size:15px}
 @media(max-width:860px){.roles .in{grid-template-columns:minmax(0,1fr)}}
 
 /* Démarrer */
+.demarrer{background:var(--bg2);border-block:1px solid #2a251e}
 .pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0;counter-reset:p}
-.pas li{counter-increment:p;padding:28px 24px;border-radius:16px;border:1px solid #2c271f;background:var(--bg2);display:grid;gap:10px;align-content:start}
+.pas li{counter-increment:p;padding:28px 24px;border-radius:16px;border:1px solid #2c271f;background:var(--bg);display:grid;gap:10px;align-content:start}
 .pas li::before{content:counter(p);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--noir);font-weight:900;font-size:22px}
 .pas p{color:var(--muted);font-size:15.5px}
 .bientot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;color:var(--muted);font-size:15px}
@@ -147,7 +173,52 @@ p{margin:0}
 .bientot span{border:1px dashed #5a5043;border-radius:999px;padding:5px 12px}
 @media(max-width:860px){.pas{grid-template-columns:minmax(0,1fr)}}
 
-/* Appel final */
+/* Offres */
+.offres{background:radial-gradient(55% 60% at 70% 30%,rgba(245,183,0,.09),transparent 70%),var(--bg)}
+.formules{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:stretch;max-width:1100px;margin-inline:auto}
+.formule{border-radius:20px;padding:clamp(24px,3vw,36px);background:var(--bg2);border:1px solid #2c271f;display:flex;flex-direction:column;gap:20px}
+.formule.pro{border-color:rgba(245,183,0,.6);background:linear-gradient(160deg,rgba(245,183,0,.14),rgba(245,183,0,.02) 55%),var(--bg2);box-shadow:0 30px 80px rgba(245,183,0,.1)}
+.formule .nom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.formule h3{font-size:clamp(24px,2.4vw,30px);font-weight:900}
+.etiquette{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--bg3);color:var(--muted);border:1px solid #3a342b}
+.pro .etiquette{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+.formule>p{color:var(--muted)}
+.prix{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prix strong{font-size:clamp(44px,4.6vw,60px);font-weight:900;line-height:1}
+.prix span{color:var(--muted);font-weight:600;font-size:17px}
+.inclus{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.inclus li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px}
+.inclus svg{width:22px;height:22px;color:var(--gold);margin-top:1px}
+.rythmes{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rythmes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(15,14,11,.75);border:1px solid #3a342b}
+.rythmes b{grid-column:1;font-weight:800;font-size:17px}
+.rythmes small{grid-column:1;color:var(--muted);font-size:14px;line-height:1.45}
+.rythmes small i{font-style:normal;color:#ffd36a;font-weight:700}
+.rythmes p{grid-column:2;grid-row:1/3;text-align:right;font-weight:900;font-size:clamp(22px,2.3vw,28px);color:var(--gold);line-height:1.1;white-space:nowrap}
+.rythmes p em{display:block;font-style:normal;font-weight:600;font-size:13px;color:var(--muted);margin-top:2px}
+.formule .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.formules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.rythmes li{grid-template-columns:minmax(0,1fr)}.rythmes p{grid-column:1;grid-row:auto;text-align:left;margin-top:8px}}
+
+/* Avantages et conseils */
+.conseils{background:var(--bg2);border-block:1px solid #2a251e}
+.conseils .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:start}
+.conseils h2{font-size:clamp(28px,3vw,40px);margin-top:12px}
+.avantages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:26px 0 0}
+.avantages li{padding:20px;border-radius:14px;background:var(--bg);border:1px solid #2c271f;display:grid;gap:8px;align-content:start}
+.avantages svg{width:36px;height:36px;padding:7px;border-radius:10px;background:rgba(245,183,0,.12);color:var(--gold)}
+.avantages b{font-weight:700;line-height:1.3}
+.avantages span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.astuces{list-style:none;counter-reset:a;padding:0;margin:26px 0 0;display:grid}
+.astuces li{counter-increment:a;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid #2f2a22}
+.astuces li:last-child{border-bottom:1px solid #2f2a22}
+.astuces li::before{content:counter(a);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(245,183,0,.55);color:var(--gold);font-weight:800}
+.astuces b{display:block;line-height:1.35;margin-bottom:3px}
+.astuces span{color:var(--muted);font-size:15px}
+@media(max-width:980px){.conseils .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.avantages{grid-template-columns:minmax(0,1fr)}}
+
+/* Appel */
 .appel{background:linear-gradient(135deg,#ffc928 0,var(--gold) 45%,var(--gold2) 100%);color:var(--noir)}
 .appel .in{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:28px;align-items:center}
 .appel h2{font-weight:900}
@@ -156,17 +227,40 @@ p{margin:0}
 .appel .lien{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:48px;display:inline-flex;align-items:center;padding:0 8px}
 @media(max-width:760px){.appel .in{grid-template-columns:minmax(0,1fr)}.appel .ctas{justify-content:flex-start}}
 
+/* Contact */
+.contact{background:radial-gradient(55% 80% at 90% 10%,rgba(245,183,0,.12),transparent 70%),var(--bg)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.contact .txt{display:grid;gap:16px}
+.fiche{border-radius:20px;padding:clamp(24px,3vw,36px);background:var(--bg2);border:1px solid rgba(245,183,0,.45);display:grid;gap:24px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.qui{display:flex;align-items:center;gap:16px}
+.initiales{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--noir);font-weight:900;font-size:21px;letter-spacing:.02em}
+.qui b{display:block;font-size:clamp(20px,2vw,24px);font-weight:800;line-height:1.2}
+.qui div span{color:var(--muted);font-size:15px}
+.coord{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.coord li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.coord svg{width:44px;height:44px;padding:10px;border-radius:12px;background:rgba(245,183,0,.12);color:var(--gold)}
+.coord small{display:block;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;line-height:1.3}
+.coord a,.coord p{font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.coord a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.coord .deux{display:flex;flex-wrap:wrap;gap:2px 18px}
+.fiche .ctas{margin:0}
+.fiche .ctas .btn{flex:1 1 180px}
+@media(max-width:860px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+
 /* Pied */
-footer{background:#0f0e0b;padding-top:clamp(40px,5vw,64px);padding-bottom:40px}
-footer .in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center}
-footer img{width:100%;max-width:320px;height:auto}
-footer nav{display:flex;flex-wrap:wrap;gap:12px 28px}
+footer{background:#0f0e0b;padding-top:clamp(40px,5vw,64px);padding-bottom:40px;border-top:1px solid #2a251e}
+footer .in{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:40px;align-items:center}
+footer img{width:100%;max-width:280px;height:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:12px 26px}
 footer nav a{text-decoration:none;color:var(--muted);font-weight:600}
 footer nav a:hover{color:var(--gold)}
-footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-height:1.6}
-@media(max-width:700px){footer .in{grid-template-columns:minmax(0,1fr)}footer img{max-width:240px}}
+footer address{font-style:normal;margin-top:20px;color:var(--ink);font-size:15px;line-height:1.7}
+footer address a{text-decoration:none;color:var(--gold);font-weight:600}
+footer address a:hover{text-decoration:underline}
+footer small{display:block;margin-top:16px;color:#8a806e;font-size:13.5px;line-height:1.6}
+@media(max-width:700px){footer .in{grid-template-columns:minmax(0,1fr)}footer img{max-width:220px}}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chapitres button,.lancer .rond{transition:none}}
 </style>
 </head>
 <body>
@@ -178,14 +272,15 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
       <span class="mot"><b>GESTION AMANE</b><span class="pastille">SCHOOL</span></span>
     </a>
     <nav aria-label="Sections">
+      <a href="#guide">Guide vidéo</a>
       <a href="#fonctionnalites">Fonctionnalités</a>
-      <a href="#caisse">Caisse et reçus</a>
-      <a href="#roles">Rôles et sécurité</a>
-      <a href="#demarrer">Démarrer</a>
+      <a href="#offres">Offres</a>
+      <a href="#conseils">Conseils</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="act">
       <a class="btn g" href="app.html#reel">Se connecter</a>
-      <a class="btn p" href="app.html#reel-inscription">Créer mon centre</a>
+      <a class="btn p" href="app.html#reel-inscription">Essai gratuit</a>
     </div>
   </div>
 </header>
@@ -198,9 +293,10 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
       <h1>Gérez votre centre de formation, de l'inscription à la caisse</h1>
       <p class="lead">Gestion Amane School tient le dossier de chaque apprenant, l'échéancier de chaque inscription, les reçus et la caisse de chaque jour. Chaque membre de l'équipe a son propre compte et ne voit que ce que son rôle permet.</p>
       <div class="ctas">
-        <a class="btn p" href="app.html#reel-inscription">Créer mon centre</a>
-        <a class="btn g" href="app.html#reel">Se connecter</a>
+        <a class="btn p" href="app.html#reel-inscription">Essayer 1 mois gratuit</a>
+        <a class="btn g" href="#guide"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>Voir le guide vidéo</a>
       </div>
+      <p class="essai"><b>1 mois gratuit</b> pour créer votre établissement et découvrir l'appli, puis Amane Pro. <a href="#offres">Voir les offres</a></p>
       <ul class="modes" aria-label="Montants et modes de paiement">
         <li>FCFA</li><li>Espèces</li><li>Wave</li><li>Orange Money</li><li>Virement</li><li>Chèque</li>
       </ul>
@@ -213,7 +309,7 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
         </video>
       </div>
       <button class="btn son" id="son" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
           <span id="son-txt">Revoir avec le son</span>
         </button>
     </div>
@@ -229,54 +325,60 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
   </div>
 </section>
 
+<section class="band guide" id="guide">
+  <div class="in">
+    <div class="tete c">
+      <p class="sur">Guide rapide · 1 min 13</p>
+      <h2>Le tour de l'appli en une minute</h2>
+      <p class="lead">De la connexion à la clôture de la caisse, suivez une journée dans un centre de formation. Chaque étape est sous-titrée ; touchez un chapitre pour y aller directement.</p>
+    </div>
+    <div class="lecteur">
+      <div class="cadre" id="cadre-guide">
+      <video id="guide-video" controls playsinline preload="metadata" poster="media/guide-rapide.jpg" width="1280" height="720" aria-label="Guide vidéo rapide de l'application Gestion Amane School, sous-titré en français">
+        <source src="media/guide-rapide.mp4" type="video/mp4">
+        <source src="media/guide-rapide.webm" type="video/webm">
+        Votre navigateur ne lit pas cette vidéo. <a href="media/guide-rapide.mp4">Télécharger le guide (MP4)</a>.
+      </video>
+      <button class="lancer" id="lancer" type="button"><span class="rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></span><span class="lib">Lancer le guide · 1 min 13</span></button>
+      </div>
+      <p class="note">Vidéo tournée avec un centre, une équipe et des apprenants fictifs.</p>
+    </div>
+    <ol class="chapitres" id="chapitres" aria-label="Chapitres du guide"></ol>
+  </div>
+</section>
+
 <section class="band" id="fonctionnalites">
   <div class="in">
     <div class="tete">
       <h2>Le quotidien du centre, au même endroit</h2>
-      <p class="lead">Dès la connexion, l'accueil montre ce qui attend une décision : caisses à contrôler, annulations à trancher, inscriptions proposées.</p>
+      <p class="lead">Dès la connexion, l'accueil montre les chiffres du jour et ce qui attend une décision : caisses à contrôler, annulations à trancher, inscriptions proposées. Voici ce que chaque menu permet de faire.</p>
     </div>
-    <div class="fenetre">
-      <div class="barre"><i></i><i></i><i></i><span>Gestion Amane School · Accueil de la promotrice</span></div>
-      <img src="media/ecran-accueil.webp" width="1600" height="775" loading="lazy" alt="Accueil de l'application : apprenants inscrits, encaissé aujourd'hui, membres actifs, et la liste « À traiter » avec une caisse à contrôler et une annulation de reçu à décider.">
-    </div>
-    <p class="note">Captures de l'application avec des données fictives.</p>
     <div class="grille" id="liste-fonctions"></div>
   </div>
 </section>
 
 <section class="band caisse" id="caisse">
   <div class="in">
+    <div class="tete">
+      <h2>L'argent du centre, suivi au franc près</h2>
+      <p class="lead">Deux règles simples protègent la caisse : chaque personne compte la sienne sans connaître le montant attendu, et aucun reçu ne disparaît.</p>
+    </div>
     <div class="duo">
       <div class="txt">
-        <h2>Une caisse par jour, comptée à l'aveugle</h2>
-        <p>Chaque personne qui encaisse ouvre sa caisse du jour avec le fond prévu. Le soir, elle compte ses espèces <b>billet par billet</b>, sans voir le montant attendu. L'écart s'affiche ensuite ; pour clôturer avec un écart, une explication est obligatoire.</p>
+        <h3>Une caisse par jour, comptée à l'aveugle</h3>
+        <p>Chaque personne qui encaisse a sa caisse du jour, ouverte avec le fond prévu. Le soir, elle compte ses espèces <b>billet par billet</b>, sans voir le montant attendu. L'écart s'affiche ensuite ; pour clôturer avec un écart, une explication est obligatoire.</p>
         <ol class="etapes" id="etapes-caisse"></ol>
       </div>
-      <div class="vis">
-        <div class="papier"><img src="media/ecran-comptage.webp" width="900" height="812" loading="lazy" alt="Fenêtre de comptage : total compté 40 000 FCFA, espèces attendues 50 000 FCFA, écart « Manque 10 000 FCFA » et demande de recompter avant de clôturer."></div>
-      </div>
-    </div>
-    <div class="duo">
-      <div class="vis">
-        <div class="papier"><img src="media/ecran-recu.webp" width="1120" height="865" loading="lazy" alt="Reçu de paiement numéroté R-1 : apprenant, classe et matricule, objet, mode de paiement, montant de 40 000 FCFA écrit en toutes lettres, reste dû et prochaine échéance."></div>
-      </div>
       <div class="txt">
-        <h2>Un reçu ne se supprime jamais</h2>
+        <h3>Du paiement au reçu, sans retour en arrière</h3>
         <p>Chaque paiement produit un <b>reçu numéroté</b> avec le montant en toutes lettres, le reste dû et la prochaine échéance, prêt à imprimer en <b>A5</b>.</p>
-        <p>Pour annuler un reçu, on en fait la demande avec un motif ; la direction décide, jamais la personne qui l'a demandé. Le reçu reste au registre, marqué « Annulé ».</p>
-        <p>L'échéancier se crée à l'inscription : <b>inscription et frais annexes au 5 octobre</b>, puis une mensualité le 5 de chaque mois. Les paiements s'imputent dans l'ordre et les retards apparaissent d'eux-mêmes.</p>
+        <ol class="etapes" id="etapes-recu"></ol>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band" id="telephone">
-  <div class="in">
-    <div class="tete" style="margin-inline:auto;text-align:center;justify-items:center">
-      <h2>Sur ordinateur comme sur téléphone</h2>
-      <p class="lead">L'application s'ouvre dans le navigateur, sans rien installer. Encaisser, consulter un reçu ou clôturer sa caisse se fait aussi depuis un téléphone.</p>
+    <div class="encadre">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg>
+      <p><b>L'échéancier se crée à l'inscription.</b> Inscription et frais annexes au 5 octobre, puis une mensualité le 5 de chaque mois. Les paiements s'imputent dans l'ordre des échéances, et les retards apparaissent d'eux-mêmes dans la Scolarité.</p>
     </div>
-    <div class="tels" id="tels"></div>
   </div>
 </section>
 
@@ -284,14 +386,14 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
   <div class="in">
     <div>
       <h2>Chacun son compte, chacun son rôle</h2>
-      <p class="lead" style="margin-top:16px">Le promoteur, ou la direction pour un centre public, invite chaque membre par un lien personnel, utilisable une seule fois et valable 48 heures. Le menu de chacun s'adapte à son rôle.</p>
+      <p class="lead" style="margin-top:16px">Le promoteur, ou la direction pour un centre public, invite chaque membre par un lien personnel, utilisable une seule fois et valable 48 heures. Le menu de chacun s'adapte à son rôle : on ne voit que ce dont on a besoin.</p>
       <ul class="puces" id="puces-roles"></ul>
     </div>
     <ul class="regles" id="regles"></ul>
   </div>
 </section>
 
-<section class="band" id="demarrer">
+<section class="band demarrer" id="demarrer">
   <div class="in">
     <div class="tete">
       <h2>Démarrer en trois étapes</h2>
@@ -302,15 +404,94 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
   </div>
 </section>
 
+<section class="band offres" id="offres">
+  <div class="in">
+    <div class="tete c">
+      <p class="sur">Offres</p>
+      <h2>Commencez gratuitement, continuez avec Amane Pro</h2>
+      <p class="lead">Un mois offert pour créer votre établissement et découvrir l'appli. Ensuite, choisissez le rythme de paiement qui convient à votre centre.</p>
+    </div>
+    <div class="formules">
+      <article class="formule">
+        <div class="nom"><h3>Offre gratuite</h3><span class="etiquette">Découverte</span></div>
+        <div class="prix"><strong>0&nbsp;FCFA</strong><span>pendant 1 mois</span></div>
+        <p>Le promoteur crée son établissement sur l'appli et en découvre tous les menus et toutes les fonctions.</p>
+        <ul class="inclus">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Création de votre établissement</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tous les menus à parcourir : apprenants, scolarité, caisse, équipe</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Le guide vidéo et nos conseils pour bien démarrer</li>
+        </ul>
+        <a class="btn g" href="app.html#reel-inscription">Créer mon centre gratuitement</a>
+      </article>
+      <article class="formule pro">
+        <div class="nom"><h3>Amane Pro</h3><span class="etiquette">Complet</span></div>
+        <p>Toute l'application pour faire tourner votre établissement au quotidien. Trois façons de payer :</p>
+        <ul class="rythmes">
+          <li><b>Chaque mois</b><small>Payé à la fin de chaque mois</small><p>21&nbsp;400&nbsp;FCFA<em>par mois</em></p></li>
+          <li><b>Tous les 2 mois</b><small>Un seul paiement pour 2 mois · <i>6&nbsp;700&nbsp;FCFA d'économie</i></small><p>36&nbsp;100&nbsp;FCFA<em>pour 2 mois</em></p></li>
+          <li><b>À l'année</b><small>Un seul paiement pour 12 mois · <i>6&nbsp;800&nbsp;FCFA d'économie</i></small><p>250&nbsp;000&nbsp;FCFA<em>par an</em></p></li>
+        </ul>
+        <ul class="inclus">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Toutes les fonctions de l'appli pour votre établissement</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Utilisateurs illimités, chacun avec son propre compte</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Conseils et aide par téléphone ou par e-mail</li>
+        </ul>
+        <a class="btn p" href="#contact">Souscrire à Amane Pro</a>
+      </article>
+    </div>
+    <p class="note" style="text-align:center">Économies calculées par rapport au paiement mensuel de 21&nbsp;400&nbsp;FCFA.</p>
+  </div>
+</section>
+
+<section class="band conseils" id="conseils">
+  <div class="in">
+    <div>
+      <p class="sur">Avantages</p>
+      <h2>Pourquoi utiliser Gestion Amane School</h2>
+      <ul class="avantages" id="avantages"></ul>
+    </div>
+    <div>
+      <p class="sur">Conseils</p>
+      <h2>Pour bien utiliser l'appli</h2>
+      <ol class="astuces" id="astuces"></ol>
+    </div>
+  </div>
+</section>
+
 <section class="band appel">
   <div class="in">
     <div>
-      <h2>Ouvrez votre centre sur Gestion Amane School</h2>
-      <p>Créez votre compte, vos classes et leurs frais, puis invitez votre équipe.</p>
+      <h2>Essayez Gestion Amane School pendant un mois, gratuitement</h2>
+      <p>Créez votre établissement, parcourez tous les menus, puis choisissez votre formule Amane Pro.</p>
     </div>
     <div class="ctas">
-      <a class="btn n" href="app.html#reel-inscription">Créer mon centre</a>
+      <a class="btn n" href="app.html#reel-inscription">Commencer l'essai gratuit</a>
       <a class="lien" href="app.html#reel">J'ai déjà un compte</a>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="in">
+    <div class="txt">
+      <p class="sur">Contact</p>
+      <h2>Une question, un conseil, une souscription ?</h2>
+      <p class="lead">Pour être accompagné dans la prise en main de l'appli, recevoir des conseils pour votre établissement ou souscrire à Amane Pro, contactez directement le responsable de Gestion Amane School.</p>
+    </div>
+    <div class="fiche">
+      <div class="qui">
+        <span class="initiales" aria-hidden="true">AS</span>
+        <div><b>Amadou Ousmane Sall</b><span>Gestion Amane School</span></div>
+      </div>
+      <ul class="coord">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h3l1.8 4.6-2.2 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.2 4.6 1.8v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2z"/></svg><div><small>Téléphone</small><span class="deux"><a href="tel:+221781560158">78&nbsp;156&nbsp;01&nbsp;58</a><a href="tel:+221766195085">76&nbsp;619&nbsp;50&nbsp;85</a></span></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><div><small>E-mail</small><a href="mailto:amaneltr@gmail.com">amaneltr@gmail.com</a></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Adresse</small><p>Saint-Louis, Sénégal</p></div></li>
+      </ul>
+      <div class="ctas">
+        <a class="btn p" href="tel:+221781560158"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h3l1.8 4.6-2.2 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.2 4.6 1.8v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+        <a class="btn g" href="mailto:amaneltr@gmail.com?subject=Gestion%20Amane%20School"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Écrire un e-mail</a>
+      </div>
     </div>
   </div>
 </section>
@@ -321,14 +502,18 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
     <img src="media/logo-video.webp" width="752" height="536" loading="lazy" alt="Logo Gestion Amane School">
     <div>
       <nav aria-label="Liens du pied de page">
+        <a href="#guide">Guide vidéo</a>
         <a href="#fonctionnalites">Fonctionnalités</a>
         <a href="#caisse">Caisse et reçus</a>
         <a href="#roles">Rôles et sécurité</a>
-        <a href="#demarrer">Démarrer</a>
+        <a href="#offres">Offres</a>
+        <a href="#conseils">Conseils</a>
         <a href="app.html#reel">Se connecter</a>
         <a href="app.html#reel-inscription">Créer mon centre</a>
       </nav>
-      <small>© 2026 Gestion Amane School · Gestion des écoles et centres de formation, montants en FCFA.<br>Les captures d'écran de cette page montrent des données fictives.</small>
+      <address>Amadou Ousmane Sall · Saint-Louis, Sénégal<br>
+        <a href="tel:+221781560158">78&nbsp;156&nbsp;01&nbsp;58</a> · <a href="tel:+221766195085">76&nbsp;619&nbsp;50&nbsp;85</a> · <a href="mailto:amaneltr@gmail.com">amaneltr@gmail.com</a></address>
+      <small>© 2026 Gestion Amane School · Gestion des écoles et centres de formation, montants en FCFA.<br>Le guide vidéo montre un centre et des apprenants fictifs.</small>
     </div>
   </div>
 </footer>
@@ -345,33 +530,71 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
     bouclier: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
     cle: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M14 9l2 2"/>',
     egal: '<path d="M4 9h16M4 15h16"/><path d="m15 4-6 16"/>',
-    porte: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="m17 8 4 4-4 4M21 12H10"/>'
+    porte: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="m17 8 4 4-4 4M21 12H10"/>',
+    horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    tel: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+    tout: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
   };
-  const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+  const svg = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+  const remplir = (id, html) => { document.getElementById(id).innerHTML = html; };
+
+  // Chapitres du guide vidéo : seconde de départ, titre, explication.
+  const chapitres = [
+    [2.5, "Se connecter", "Chaque membre a son propre compte : adresse e-mail et mot de passe personnels."],
+    [12, "L'accueil", "Les chiffres du jour et ce qui attend une décision."],
+    [17.5, "Apprenants", "La liste, puis la fiche : dossier, classe, scolarité et échéances."],
+    [27.5, "Scolarité", "Qui a payé, qui est en retard, ce qui reste dû sur l'année."],
+    [31.5, "Encaisser", "Choisir l'apprenant, le montant et le mode de paiement."],
+    [42, "Le reçu", "Numéroté, montant en toutes lettres, prêt à imprimer en A5."],
+    [46, "Clôturer sa caisse", "Le soir, on compte ses espèces billet par billet, sans voir le montant attendu."],
+    [60.5, "Contrôle des caisses", "La direction contrôle et valide les caisses de l'équipe."],
+    [64, "L'équipe", "Chaque personne est invitée avec un lien personnel."]
+  ];
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  remplir("chapitres", chapitres.map(([t, titre, txt], i) => `<li><button type="button" data-i="${i}"><time datetime="PT${Math.floor(t)}S">${mmss(t)}</time><b>${titre}</b><span>${txt}</span></button></li>`).join(""));
+  const gv = document.getElementById("guide-video");
+  const boutons = [...document.querySelectorAll("#chapitres button")];
+  boutons.forEach((bt) => bt.addEventListener("click", () => {
+    gv.currentTime = chapitres[+bt.dataset.i][0];
+    gv.play().catch(() => {});
+  }));
+  const marquer = () => {
+    let actif = -1;
+    if (gv.currentTime > 0) chapitres.forEach(([t], i) => { if (gv.currentTime + 0.3 >= t) actif = i; });
+    boutons.forEach((bt, i) => bt.setAttribute("aria-current", i === actif ? "true" : "false"));
+  };
+  const cadre = document.getElementById("cadre-guide");
+  document.getElementById("lancer").addEventListener("click", () => { cadre.classList.add("joue"); gv.play().catch(() => {}); gv.focus(); });
+  gv.addEventListener("play", () => cadre.classList.add("joue"));
+  gv.addEventListener("timeupdate", marquer);
+  gv.addEventListener("seeked", marquer);
 
   const fonctions = [
-    ["eleves", "Apprenants et inscriptions", "Une fiche par apprenant avec matricule, classe et dossier. L'assistance de direction inscrit ; le surveillant et la secrétaire peuvent proposer une inscription, validée ensuite."],
-    ["classes", "Classes et frais", "Pour chaque classe : frais d'inscription, mensualité, nombre de mois et autres frais comme la tenue. Le total annuel se calcule seul."],
-    ["echeances", "Scolarité et retards", "La situation de chaque apprenant : payé, dû à ce jour, reste sur l'année. La liste des retards et le taux de recouvrement sont toujours à jour."],
-    ["recu", "Reçus imprimables", "Numérotés dans l'ordre, montant en toutes lettres, reste dû et prochaine échéance. Impression au format A5."],
-    ["caisse", "Caisse du jour", "Fond de caisse, encaissements par mode, comptage billet par billet, contrôle par une autre personne et journal de caisse imprimable en A4."],
-    ["journal", "Équipe et journal d'activité", "Invitations, désactivation immédiate d'un compte, et un journal où chaque action reste inscrite au nom de son auteur."]
+    ["eleves", "Apprenants et inscriptions", "Une fiche par apprenant, avec son dossier et sa scolarité.", ["Matricule, classe et historique", "Inscription par l'assistance de direction", "Le surveillant et la secrétaire peuvent proposer une inscription, validée ensuite"]],
+    ["classes", "Classes et frais", "Chaque classe porte ses propres frais : les échéances des apprenants en découlent.", ["Frais d'inscription, mensualité et nombre de mois", "Autres frais, comme la tenue", "Total annuel calculé automatiquement"]],
+    ["echeances", "Scolarité et retards", "La situation de tout le centre, toujours à jour.", ["Payé, dû à ce jour et reste sur l'année", "Liste des apprenants en retard", "Taux de recouvrement à date"]],
+    ["recu", "Encaissements et reçus", "Encaisser prend quelques secondes, et le reçu est aussitôt prêt.", ["Espèces, Wave, Orange Money, virement ou chèque", "Reçu numéroté, montant en toutes lettres", "Impression au format A5"]],
+    ["caisse", "Caisse du jour", "Une caisse par personne et par jour, du fond de caisse au contrôle.", ["Encaissements classés par mode", "Comptage billet par billet, puis contrôle", "Journal de caisse imprimable en A4"]],
+    ["journal", "Équipe et journal d'activité", "Vous savez toujours qui a fait quoi, et quand.", ["Invitation par lien personnel, valable 48 heures", "Désactivation immédiate d'un compte", "Chaque action inscrite au nom de son auteur"]]
   ];
-  document.getElementById("liste-fonctions").innerHTML = fonctions.map(([i, t, p]) => `<article class="carte">${svg(i)}<h3>${t}</h3><p>${p}</p></article>`).join("");
+  remplir("liste-fonctions", fonctions.map(([i, t, p, l]) => `<article class="carte">${svg(i)}<h3>${t}</h3><p>${p}</p><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></article>`).join(""));
 
-  const etapes = [
+  const etapes = (liste) => liste.map(([t, s], n) => `<li><em>${n + 1}</em><div><strong>${t}</strong><span>${s}</span></div></li>`).join("");
+  remplir("etapes-caisse", etapes([
     ["Ouverture", "avec le fond de caisse fixé par le centre"],
     ["Encaissements", "espèces, Wave, Orange Money, virement, chèque"],
     ["Comptage", "billet par billet, sans voir le montant attendu"],
     ["Contrôle", "par une autre personne, qui valide ou fait recompter"]
-  ];
-  document.getElementById("etapes-caisse").innerHTML = etapes.map(([t, s], n) => `<li><em>${n + 1}</em><div><strong>${t}</strong><span>${s}</span></div></li>`).join("");
-
-  const tels = [["tel-scolarite.webp", "Scolarité"], ["tel-caisse.webp", "Caisse du jour"], ["tel-recu.webp", "Reçu"]];
-  document.getElementById("tels").innerHTML = tels.map(([f, t]) => `<figure class="tel"><div><img src="media/${f}" width="600" height="1298" loading="lazy" alt="Écran ${t} de l'application sur téléphone"></div><figcaption>${t}</figcaption></figure>`).join("");
+  ]));
+  remplir("etapes-recu", etapes([
+    ["Encaisser", "choisir l'apprenant, le montant, le mode et sa référence"],
+    ["Imputer", "le paiement règle les échéances dans l'ordre"],
+    ["Imprimer", "le reçu numéroté par la base, au format A5"],
+    ["Annuler si besoin", "sur demande motivée ; la direction décide, et le reçu reste au registre, marqué « Annulé »"]
+  ]));
 
   const roles = ["Promoteur", "Directeur", "Assistant de direction", "Directeur des études", "Surveillant général", "Chef d'insertion", "Comptable", "Secrétaire", "Gestionnaire de stock"];
-  document.getElementById("puces-roles").innerHTML = roles.map((r, i) => `<li${i < 2 ? ' class="d"' : ""}>${r}</li>`).join("");
+  remplir("puces-roles", roles.map((r, i) => `<li${i < 2 ? ' class="d"' : ""}>${r}</li>`).join(""));
 
   const regles = [
     ["bouclier", "Règles vérifiées par la base de données", "Les droits de chaque rôle sont contrôlés à chaque accès, côté serveur, et pas seulement à l'écran."],
@@ -379,28 +602,50 @@ footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-h
     ["egal", "Personne ne se valide soi-même", "Ni sa propre caisse, ni sa propre demande d'annulation de reçu."],
     ["porte", "Accès coupé aussitôt", "Un compte désactivé perd l'accès immédiatement ; ce qu'il a fait reste au journal, à son nom."]
   ];
-  document.getElementById("regles").innerHTML = regles.map(([i, t, s]) => `<li>${svg(i)}<div><b>${t}</b><span>${s}</span></div></li>`).join("");
+  remplir("regles", regles.map(([i, t, s]) => `<li>${svg(i)}<div><b>${t}</b><span>${s}</span></div></li>`).join(""));
 
   const pas = [
     ["Créez votre centre", "Nom, ville et statut : centre privé, dont vous êtes le promoteur, ou centre public, dont vous êtes la direction. Confirmez votre adresse e-mail, puis connectez-vous."],
     ["Créez vos classes", "Pour chacune : frais d'inscription, mensualité, nombre de mois et autres frais. Les échéances des apprenants en découlent."],
     ["Invitez votre équipe", "Un lien personnel par personne, à envoyer par e-mail ou WhatsApp. Chacun crée son mot de passe et retrouve le menu de son rôle."]
   ];
-  document.getElementById("pas").innerHTML = pas.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join("");
+  remplir("pas", pas.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join(""));
 
   const bientot = ["Notes et bulletins", "Emploi du temps", "Stages et insertion", "Dépenses", "Stock", "Messagerie"];
   document.getElementById("bientot").insertAdjacentHTML("beforeend", bientot.map((b) => `<span>${b}</span>`).join(""));
+
+  const avantages = [
+    ["tout", "Tout au même endroit", "Dossiers, scolarité, reçus et caisse dans une seule application, au lieu des cahiers et des fichiers éparpillés."],
+    ["horloge", "Les retards se voient d'eux-mêmes", "La scolarité montre qui est en retard et ce qui reste dû, avec le taux de recouvrement à date."],
+    ["caisse", "Une caisse juste chaque soir", "Comptage sans voir le montant attendu, puis contrôle par une autre personne."],
+    ["recu", "Des reçus qui font foi", "Numérotés par la base et jamais supprimés : une annulation reste visible au registre."],
+    ["bouclier", "Chacun à sa place", "Chaque membre a son compte et ne voit que ce que son rôle permet. Tout reste au journal."],
+    ["tel", "Rien à installer", "L'appli s'ouvre dans le navigateur, sur ordinateur comme sur téléphone."]
+  ];
+  remplir("avantages", avantages.map(([i, t, s]) => `<li>${svg(i)}<b>${t}</b><span>${s}</span></li>`).join(""));
+
+  const astuces = [
+    ["Commencez par vos classes", "Saisissez les frais d'inscription, la mensualité et le nombre de mois avant d'inscrire les apprenants : leurs échéances en découlent."],
+    ["Un compte par personne", "Invitez chaque membre avec son propre lien. Ne partagez jamais un compte ni un mot de passe : le journal doit dire qui a fait quoi."],
+    ["Clôturez la caisse chaque soir", "Comptez les espèces billet par billet, fond de caisse compris, et remettez-les à la personne qui contrôle."],
+    ["Notez la référence des paiements", "Pour Wave, Orange Money, un virement ou un chèque, saisissez la référence lors de l'encaissement : le paiement se retrouve facilement."],
+    ["Protégez les comptes sensibles", "Exigez le code de vérification pour la direction et la comptabilité, et désactivez sans attendre le compte d'une personne qui quitte le centre."],
+    ["Pendant le mois gratuit", "Regardez le guide vidéo et parcourez chaque menu. Un reçu ne se supprime jamais : n'encaissez que de vrais paiements."]
+  ];
+  remplir("astuces", astuces.map(([t, s]) => `<li><div><b>${t}</b><span>${s}</span></div></li>`).join(""));
 
   const v = document.getElementById("intro"), b = document.getElementById("son"), t = document.getElementById("son-txt");
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (calme) t.textContent = "Lire avec le son";
   else v.play().catch(() => { t.textContent = "Lire avec le son"; });
   b.addEventListener("click", () => {
+    gv.pause();
     v.currentTime = 0; v.muted = false;
     v.play().catch(() => {});
     t.textContent = "Lecture…";
   });
   v.addEventListener("ended", () => { t.textContent = "Revoir avec le son"; });
+  gv.addEventListener("play", () => { if (!v.paused && !v.muted) { v.pause(); t.textContent = "Revoir avec le son"; } });
 }
 </script>
 </body>

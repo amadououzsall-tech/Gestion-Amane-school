@@ -4,7 +4,7 @@ Page d'accueil et application de gestion pour écoles et centres de formation (a
 
 - `index.html` : page d'accueil
 - `app.html` : l'application, reliée au projet Supabase
-- `media/` : vidéo du logo, affiche, emblème et captures (données fictives)
+- `media/` : vidéo du logo, guide vidéo rapide (données fictives), affiche et emblème
 
 ## Mise en ligne avec GitHub Pages
 
