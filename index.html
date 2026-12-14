@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion Amane School</title>
+<meta name="claude:search" content="Page d'accueil de l'application Gestion Amane School, logiciel de gestion pour écoles et centres de formation : apprenants, scolarité, reçus et caisse en FCFA. On y voit l'animation dorée du logo, des captures de l'application et les boutons pour créer son centre ou se connecter. Style sombre et doré, comme une page de lancement de produit.">
+<meta name="description" content="Gestion Amane School : inscriptions, scolarité, reçus et caisse de votre école ou centre de formation, dans une seule application. Montants en FCFA, espèces, Wave, Orange Money, virement et chèque.">
+<meta name="theme-color" content="#14120f">
+<meta property="og:title" content="Gestion Amane School">
+<meta property="og:description" content="Inscriptions, scolarité, reçus et caisse de votre centre de formation, dans une seule application.">
+<meta property="og:image" content="media/amane-affiche.jpg">
+<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--bg2:#1c1915;--bg3:#25211b;--line:#3a342b;--ink:#f4ecdc;--muted:#bdb19a;--gold:#f5b700;--gold2:#e09a00;--noir:#16120a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,4.6vw,54px);font-weight:900}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:60ch}
+.or{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 Montserrat,Arial,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.p{background:var(--gold);color:var(--noir)}
+.btn.p:hover{background:#ffc928}
+.btn.g{border-color:#5a5043;color:var(--ink);background:transparent}
+.btn.g:hover{border-color:var(--gold);color:var(--gold)}
+.btn.n{background:var(--noir);color:var(--gold)}
+.btn.n:hover{background:#000}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.n:focus-visible{outline-color:var(--noir)}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:20;background:rgba(20,18,15,.92);border-bottom:1px solid #2a251e;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:20px;min-height:72px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.marque img{width:76px;height:44px;object-fit:contain}
+.mot{display:grid;line-height:1;gap:4px}
+.mot b{font-weight:900;font-size:15px;letter-spacing:.02em}
+.pastille{display:inline-block;justify-self:start;background:var(--gold);color:var(--noir);font-weight:800;font-size:11px;letter-spacing:.32em;padding:3px 8px 3px 11px;border-radius:999px}
+.top nav{display:flex;gap:26px;margin-left:auto}
+.top nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+.top nav a:hover{color:var(--gold)}
+.top .act{display:flex;gap:10px;align-items:center}
+.top .act .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:980px){.top nav{display:none}.top .act{margin-left:auto}}
+@media(max-width:560px){.top .in{gap:12px}.top .act .g{display:none}.top .act .btn{font-size:14px;padding:0 14px;white-space:nowrap}.mot b{font-size:13px}.marque img{width:62px;height:36px}}
+@media(max-width:374px){.mot{display:none}}
+
+/* Héros */
+.hero{background:radial-gradient(60% 70% at 72% 45%,rgba(245,183,0,.16),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(224,154,0,.08),transparent 70%),var(--bg);padding-top:clamp(36px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{margin:14px 0 20px}
+.pour{font-weight:600;color:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 22px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.modes li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted)}
+.modes li:first-child{border-color:transparent;background:var(--bg3);color:var(--ink);font-weight:700}
+.ecran{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(245,183,0,.35);box-shadow:0 30px 90px rgba(245,183,0,.16),0 10px 30px rgba(0,0,0,.6);background:#2a2722;aspect-ratio:16/9}
+.ecran video{width:100%;height:100%;object-fit:cover}
+.media{position:relative}
+.son{position:absolute;right:14px;top:14px;min-height:44px;padding:0 16px;font-size:14px;background:rgba(20,18,15,.78);color:var(--ink);border:1px solid rgba(245,183,0,.5)}
+.son:hover{background:var(--gold);color:var(--noir)}
+.son svg{width:18px;height:18px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .media{order:-1}}
+@media(max-width:560px){.son{position:static;margin-top:12px}}
+
+/* Chiffres */
+.chiffres{background:var(--bg2);border-block:1px solid #2a251e;padding-block:clamp(32px,4vw,52px)}
+.chiffres .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.chiffres div{display:grid;gap:6px;align-content:start}
+.chiffres strong{font-size:clamp(44px,5vw,64px);line-height:1;font-weight:900;color:var(--gold)}
+.chiffres span{color:var(--muted);font-size:15px;max-width:24ch}
+.chiffres span b{color:var(--ink);font-weight:700}
+@media(max-width:760px){.chiffres .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Sections */
+.tete{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px);max-width:780px}
+.fenetre{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fbf8f1;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.fenetre .barre{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#2b2620;border-bottom:1px solid #3a342b}
+.fenetre .barre i{width:11px;height:11px;border-radius:50%;background:#4a4237}
+.fenetre .barre span{margin-left:10px;font-size:12.5px;color:#a89c86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:13.5px;color:#9a8f7b;margin-top:12px}
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,52px)}
+.carte{background:var(--bg2);border:1px solid #2c271f;border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}
+.carte svg{width:40px;height:40px;padding:8px;border-radius:12px;background:rgba(245,183,0,.12);stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carte p{color:var(--muted);font-size:15.5px}
+@media(max-width:960px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grille{grid-template-columns:minmax(0,1fr)}}
+
+/* Caisse */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.duo+.duo{margin-top:clamp(48px,7vw,96px)}
+.duo .txt{display:grid;gap:16px}
+.duo .txt p{color:var(--muted)}
+.duo .txt p b{color:var(--ink)}
+.etapes{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:0}
+.etapes li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:10px 0;position:relative}
+.etapes li::before{content:"";position:absolute;left:17px;top:38px;bottom:-10px;width:2px;background:var(--line)}
+.etapes li:last-child::before{display:none}
+.etapes em{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg3);border:1px solid #4a4237;color:var(--gold);font-weight:800;font-size:15px}
+.etapes li:last-child em{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+.etapes strong{display:block;font-weight:700}
+.etapes span{color:var(--muted);font-size:15px}
+.papier{border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid var(--line);background:#fff;max-width:520px;margin-inline:auto}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}.duo .vis{order:2}}
+
+/* Téléphones */
+.tels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);max-width:980px;margin:clamp(28px,4vw,48px) auto 0}
+.tel{display:grid;gap:12px;justify-items:center;margin:0}
+.tel div{border:9px solid #0d0c0a;border-radius:34px;overflow:hidden;box-shadow:0 0 0 1px #3a342b,0 24px 60px rgba(0,0,0,.55);background:#fbf8f1;width:100%;max-width:290px}
+.tel figcaption{font-weight:600;color:var(--muted);font-size:15px;text-align:center}
+.tel:nth-child(2){transform:translateY(-24px)}
+@media(max-width:700px){.tels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(-1 * max(5vw,16px));padding:4px max(5vw,16px) 12px}.tel{flex:0 0 min(72%,280px);scroll-snap-align:center}.tel:nth-child(2){transform:none}.tel div{border-width:7px;border-radius:28px}}
+
+/* Rôles et sécurité */
+.roles{background:var(--bg2);border-block:1px solid #2a251e}
+.roles .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.puces{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
+.puces li{padding:10px 16px;border-radius:12px;background:var(--bg3);border:1px solid #3a342b;font-weight:600;font-size:15px}
+.puces li.d{background:rgba(245,183,0,.14);border-color:rgba(245,183,0,.45);color:#ffd36a}
+.regles{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.regles li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px 20px;border-radius:14px;background:var(--bg);border:1px solid #2c271f}
+.regles svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.regles b{display:block;margin-bottom:2px}
+.regles span{color:var(--muted);font-size:15px}
+@media(max-width:860px){.roles .in{grid-template-columns:minmax(0,1fr)}}
+
+/* Démarrer */
+.pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0;counter-reset:p}
+.pas li{counter-increment:p;padding:28px 24px;border-radius:16px;border:1px solid #2c271f;background:var(--bg2);display:grid;gap:10px;align-content:start}
+.pas li::before{content:counter(p);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--noir);font-weight:900;font-size:22px}
+.pas p{color:var(--muted);font-size:15.5px}
+.bientot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;color:var(--muted);font-size:15px}
+.bientot b{color:var(--ink);margin-right:4px}
+.bientot span{border:1px dashed #5a5043;border-radius:999px;padding:5px 12px}
+@media(max-width:860px){.pas{grid-template-columns:minmax(0,1fr)}}
+
+/* Appel final */
+.appel{background:linear-gradient(135deg,#ffc928 0,var(--gold) 45%,var(--gold2) 100%);color:var(--noir)}
+.appel .in{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:28px;align-items:center}
+.appel h2{font-weight:900}
+.appel p{margin-top:12px;font-size:18px;font-weight:500;max-width:56ch}
+.appel .ctas{margin:0;justify-content:flex-end}
+.appel .lien{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:48px;display:inline-flex;align-items:center;padding:0 8px}
+@media(max-width:760px){.appel .in{grid-template-columns:minmax(0,1fr)}.appel .ctas{justify-content:flex-start}}
+
+/* Pied */
+footer{background:#0f0e0b;padding-top:clamp(40px,5vw,64px);padding-bottom:40px}
+footer .in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center}
+footer img{width:100%;max-width:320px;height:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:12px 28px}
+footer nav a{text-decoration:none;color:var(--muted);font-weight:600}
+footer nav a:hover{color:var(--gold)}
+footer small{display:block;margin-top:22px;color:#8a806e;font-size:13.5px;line-height:1.6}
+@media(max-width:700px){footer .in{grid-template-columns:minmax(0,1fr)}footer img{max-width:240px}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="marque" href="#haut" aria-label="Gestion Amane School, retour en haut">
+      <img src="media/embleme.webp" width="346" height="200" alt="">
+      <span class="mot"><b>GESTION AMANE</b><span class="pastille">SCHOOL</span></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#caisse">Caisse et reçus</a>
+      <a href="#roles">Rôles et sécurité</a>
+      <a href="#demarrer">Démarrer</a>
+    </nav>
+    <div class="act">
+      <a class="btn g" href="app.html#reel">Se connecter</a>
+      <a class="btn p" href="app.html#reel-inscription">Créer mon centre</a>
+    </div>
+  </div>
+</header>
+
+<main id="haut">
+<section class="band hero">
+  <div class="in">
+    <div>
+      <p class="pour">Pour les écoles et centres de formation</p>
+      <h1>Gérez votre centre de formation, de l'inscription à la caisse</h1>
+      <p class="lead">Gestion Amane School tient le dossier de chaque apprenant, l'échéancier de chaque inscription, les reçus et la caisse de chaque jour. Chaque membre de l'équipe a son propre compte et ne voit que ce que son rôle permet.</p>
+      <div class="ctas">
+        <a class="btn p" href="app.html#reel-inscription">Créer mon centre</a>
+        <a class="btn g" href="app.html#reel">Se connecter</a>
+      </div>
+      <ul class="modes" aria-label="Montants et modes de paiement">
+        <li>FCFA</li><li>Espèces</li><li>Wave</li><li>Orange Money</li><li>Virement</li><li>Chèque</li>
+      </ul>
+    </div>
+    <div class="media">
+      <div class="ecran">
+        <video id="intro" muted playsinline preload="auto" poster="media/amane-affiche.jpg" aria-label="Animation du logo Gestion Amane School">
+          <source src="media/amane-intro.mp4" type="video/mp4">
+          <source src="media/amane-intro.webm" type="video/webm">
+        </video>
+      </div>
+      <button class="btn son" id="son" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <span id="son-txt">Revoir avec le son</span>
+        </button>
+    </div>
+  </div>
+</section>
+
+<section class="chiffres band" aria-label="En bref">
+  <div class="in">
+    <div><strong>9</strong><span><b>rôles</b>, du promoteur au gestionnaire de stock</span></div>
+    <div><strong>5</strong><span><b>modes de paiement</b> enregistrés sur chaque reçu</span></div>
+    <div><strong>1</strong><span><b>caisse par personne</b> et par jour, comptée puis contrôlée</span></div>
+    <div><strong>0</strong><span><b>reçu supprimé</b> : une annulation laisse le reçu au registre</span></div>
+  </div>
+</section>
+
+<section class="band" id="fonctionnalites">
+  <div class="in">
+    <div class="tete">
+      <h2>Le quotidien du centre, au même endroit</h2>
+      <p class="lead">Dès la connexion, l'accueil montre ce qui attend une décision : caisses à contrôler, annulations à trancher, inscriptions proposées.</p>
+    </div>
+    <div class="fenetre">
+      <div class="barre"><i></i><i></i><i></i><span>Gestion Amane School · Accueil de la promotrice</span></div>
+      <img src="media/ecran-accueil.webp" width="1600" height="775" loading="lazy" alt="Accueil de l'application : apprenants inscrits, encaissé aujourd'hui, membres actifs, et la liste « À traiter » avec une caisse à contrôler et une annulation de reçu à décider.">
+    </div>
+    <p class="note">Captures de l'application avec des données fictives.</p>
+    <div class="grille" id="liste-fonctions"></div>
+  </div>
+</section>
+
+<section class="band caisse" id="caisse">
+  <div class="in">
+    <div class="duo">
+      <div class="txt">
+        <h2>Une caisse par jour, comptée à l'aveugle</h2>
+        <p>Chaque personne qui encaisse ouvre sa caisse du jour avec le fond prévu. Le soir, elle compte ses espèces <b>billet par billet</b>, sans voir le montant attendu. L'écart s'affiche ensuite ; pour clôturer avec un écart, une explication est obligatoire.</p>
+        <ol class="etapes" id="etapes-caisse"></ol>
+      </div>
+      <div class="vis">
+        <div class="papier"><img src="media/ecran-comptage.webp" width="900" height="812" loading="lazy" alt="Fenêtre de comptage : total compté 40 000 FCFA, espèces attendues 50 000 FCFA, écart « Manque 10 000 FCFA » et demande de recompter avant de clôturer."></div>
+      </div>
+    </div>
+    <div class="duo">
+      <div class="vis">
+        <div class="papier"><img src="media/ecran-recu.webp" width="1120" height="865" loading="lazy" alt="Reçu de paiement numéroté R-1 : apprenant, classe et matricule, objet, mode de paiement, montant de 40 000 FCFA écrit en toutes lettres, reste dû et prochaine échéance."></div>
+      </div>
+      <div class="txt">
+        <h2>Un reçu ne se supprime jamais</h2>
+        <p>Chaque paiement produit un <b>reçu numéroté</b> avec le montant en toutes lettres, le reste dû et la prochaine échéance, prêt à imprimer en <b>A5</b>.</p>
+        <p>Pour annuler un reçu, on en fait la demande avec un motif ; la direction décide, jamais la personne qui l'a demandé. Le reçu reste au registre, marqué « Annulé ».</p>
+        <p>L'échéancier se crée à l'inscription : <b>inscription et frais annexes au 5 octobre</b>, puis une mensualité le 5 de chaque mois. Les paiements s'imputent dans l'ordre et les retards apparaissent d'eux-mêmes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="telephone">
+  <div class="in">
+    <div class="tete" style="margin-inline:auto;text-align:center;justify-items:center">
+      <h2>Sur ordinateur comme sur téléphone</h2>
+      <p class="lead">L'application s'ouvre dans le navigateur, sans rien installer. Encaisser, consulter un reçu ou clôturer sa caisse se fait aussi depuis un téléphone.</p>
+    </div>
+    <div class="tels" id="tels"></div>
+  </div>
+</section>
+
+<section class="band roles" id="roles">
+  <div class="in">
+    <div>
+      <h2>Chacun son compte, chacun son rôle</h2>
+      <p class="lead" style="margin-top:16px">Le promoteur, ou la direction pour un centre public, invite chaque membre par un lien personnel, utilisable une seule fois et valable 48 heures. Le menu de chacun s'adapte à son rôle.</p>
+      <ul class="puces" id="puces-roles"></ul>
+    </div>
+    <ul class="regles" id="regles"></ul>
+  </div>
+</section>
+
+<section class="band" id="demarrer">
+  <div class="in">
+    <div class="tete">
+      <h2>Démarrer en trois étapes</h2>
+      <p class="lead">Il suffit d'une adresse e-mail pour créer le centre. Le reste se fait depuis l'application.</p>
+    </div>
+    <ol class="pas" id="pas"></ol>
+    <p class="bientot" id="bientot"><b>En préparation</b></p>
+  </div>
+</section>
+
+<section class="band appel">
+  <div class="in">
+    <div>
+      <h2>Ouvrez votre centre sur Gestion Amane School</h2>
+      <p>Créez votre compte, vos classes et leurs frais, puis invitez votre équipe.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn n" href="app.html#reel-inscription">Créer mon centre</a>
+      <a class="lien" href="app.html#reel">J'ai déjà un compte</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <img src="media/logo-video.webp" width="752" height="536" loading="lazy" alt="Logo Gestion Amane School">
+    <div>
+      <nav aria-label="Liens du pied de page">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#caisse">Caisse et reçus</a>
+        <a href="#roles">Rôles et sécurité</a>
+        <a href="#demarrer">Démarrer</a>
+        <a href="app.html#reel">Se connecter</a>
+        <a href="app.html#reel-inscription">Créer mon centre</a>
+      </nav>
+      <small>© 2026 Gestion Amane School · Gestion des écoles et centres de formation, montants en FCFA.<br>Les captures d'écran de cette page montrent des données fictives.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const ic = {
+    eleves: '<path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8"/>',
+    classes: '<path d="M3 6h18M3 12h18M3 18h12"/>',
+    echeances: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>',
+    recu: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    caisse: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/>',
+    journal: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 10h6M9 14h6M9 18h3"/>',
+    bouclier: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    cle: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M14 9l2 2"/>',
+    egal: '<path d="M4 9h16M4 15h16"/><path d="m15 4-6 16"/>',
+    porte: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="m17 8 4 4-4 4M21 12H10"/>'
+  };
+  const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+
+  const fonctions = [
+    ["eleves", "Apprenants et inscriptions", "Une fiche par apprenant avec matricule, classe et dossier. L'assistance de direction inscrit ; le surveillant et la secrétaire peuvent proposer une inscription, validée ensuite."],
+    ["classes", "Classes et frais", "Pour chaque classe : frais d'inscription, mensualité, nombre de mois et autres frais comme la tenue. Le total annuel se calcule seul."],
+    ["echeances", "Scolarité et retards", "La situation de chaque apprenant : payé, dû à ce jour, reste sur l'année. La liste des retards et le taux de recouvrement sont toujours à jour."],
+    ["recu", "Reçus imprimables", "Numérotés dans l'ordre, montant en toutes lettres, reste dû et prochaine échéance. Impression au format A5."],
+    ["caisse", "Caisse du jour", "Fond de caisse, encaissements par mode, comptage billet par billet, contrôle par une autre personne et journal de caisse imprimable en A4."],
+    ["journal", "Équipe et journal d'activité", "Invitations, désactivation immédiate d'un compte, et un journal où chaque action reste inscrite au nom de son auteur."]
+  ];
+  document.getElementById("liste-fonctions").innerHTML = fonctions.map(([i, t, p]) => `<article class="carte">${svg(i)}<h3>${t}</h3><p>${p}</p></article>`).join("");
+
+  const etapes = [
+    ["Ouverture", "avec le fond de caisse fixé par le centre"],
+    ["Encaissements", "espèces, Wave, Orange Money, virement, chèque"],
+    ["Comptage", "billet par billet, sans voir le montant attendu"],
+    ["Contrôle", "par une autre personne, qui valide ou fait recompter"]
+  ];
+  document.getElementById("etapes-caisse").innerHTML = etapes.map(([t, s], n) => `<li><em>${n + 1}</em><div><strong>${t}</strong><span>${s}</span></div></li>`).join("");
+
+  const tels = [["tel-scolarite.webp", "Scolarité"], ["tel-caisse.webp", "Caisse du jour"], ["tel-recu.webp", "Reçu"]];
+  document.getElementById("tels").innerHTML = tels.map(([f, t]) => `<figure class="tel"><div><img src="media/${f}" width="600" height="1298" loading="lazy" alt="Écran ${t} de l'application sur téléphone"></div><figcaption>${t}</figcaption></figure>`).join("");
+
+  const roles = ["Promoteur", "Directeur", "Assistant de direction", "Directeur des études", "Surveillant général", "Chef d'insertion", "Comptable", "Secrétaire", "Gestionnaire de stock"];
+  document.getElementById("puces-roles").innerHTML = roles.map((r, i) => `<li${i < 2 ? ' class="d"' : ""}>${r}</li>`).join("");
+
+  const regles = [
+    ["bouclier", "Règles vérifiées par la base de données", "Les droits de chaque rôle sont contrôlés à chaque accès, côté serveur, et pas seulement à l'écran."],
+    ["cle", "Code de vérification en deux étapes", "Le centre peut l'exiger pour la direction et la comptabilité."],
+    ["egal", "Personne ne se valide soi-même", "Ni sa propre caisse, ni sa propre demande d'annulation de reçu."],
+    ["porte", "Accès coupé aussitôt", "Un compte désactivé perd l'accès immédiatement ; ce qu'il a fait reste au journal, à son nom."]
+  ];
+  document.getElementById("regles").innerHTML = regles.map(([i, t, s]) => `<li>${svg(i)}<div><b>${t}</b><span>${s}</span></div></li>`).join("");
+
+  const pas = [
+    ["Créez votre centre", "Nom, ville et statut : centre privé, dont vous êtes le promoteur, ou centre public, dont vous êtes la direction. Confirmez votre adresse e-mail, puis connectez-vous."],
+    ["Créez vos classes", "Pour chacune : frais d'inscription, mensualité, nombre de mois et autres frais. Les échéances des apprenants en découlent."],
+    ["Invitez votre équipe", "Un lien personnel par personne, à envoyer par e-mail ou WhatsApp. Chacun crée son mot de passe et retrouve le menu de son rôle."]
+  ];
+  document.getElementById("pas").innerHTML = pas.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join("");
+
+  const bientot = ["Notes et bulletins", "Emploi du temps", "Stages et insertion", "Dépenses", "Stock", "Messagerie"];
+  document.getElementById("bientot").insertAdjacentHTML("beforeend", bientot.map((b) => `<span>${b}</span>`).join(""));
+
+  const v = document.getElementById("intro"), b = document.getElementById("son"), t = document.getElementById("son-txt");
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calme) t.textContent = "Lire avec le son";
+  else v.play().catch(() => { t.textContent = "Lire avec le son"; });
+  b.addEventListener("click", () => {
+    v.currentTime = 0; v.muted = false;
+    v.play().catch(() => {});
+    t.textContent = "Lecture…";
+  });
+  v.addEventListener("ended", () => { t.textContent = "Revoir avec le son"; });
+}
+</script>
+</body>
+</html>
