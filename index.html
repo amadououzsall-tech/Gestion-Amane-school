@@ -175,7 +175,7 @@ p{margin:0}
 
 /* Offres */
 .offres{background:radial-gradient(55% 60% at 70% 30%,rgba(245,183,0,.09),transparent 70%),var(--bg)}
-.formules{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:stretch;max-width:1100px;margin-inline:auto}
+.formules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;max-width:1180px;margin-inline:auto}
 .formule{border-radius:20px;padding:clamp(24px,3vw,36px);background:var(--bg2);border:1px solid #2c271f;display:flex;flex-direction:column;gap:20px}
 .formule.pro{border-color:rgba(245,183,0,.6);background:linear-gradient(160deg,rgba(245,183,0,.14),rgba(245,183,0,.02) 55%),var(--bg2);box-shadow:0 30px 80px rgba(245,183,0,.1)}
 .formule .nom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -184,22 +184,40 @@ p{margin:0}
 .pro .etiquette{background:var(--gold);color:var(--noir);border-color:var(--gold)}
 .formule>p{color:var(--muted)}
 .prix{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.prix strong{font-size:clamp(44px,4.6vw,60px);font-weight:900;line-height:1}
+.prix strong{font-size:clamp(36px,3.4vw,46px);font-weight:900;line-height:1;white-space:nowrap}
+.prix strong small{font-size:.48em;font-weight:800}
 .prix span{color:var(--muted);font-weight:600;font-size:17px}
 .inclus{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .inclus li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px}
 .inclus svg{width:22px;height:22px;color:var(--gold);margin-top:1px}
-.rythmes{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.rythmes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(15,14,11,.75);border:1px solid #3a342b}
-.rythmes b{grid-column:1;font-weight:800;font-size:17px}
-.rythmes small{grid-column:1;color:var(--muted);font-size:14px;line-height:1.45}
-.rythmes small i{font-style:normal;color:#ffd36a;font-weight:700}
-.rythmes p{grid-column:2;grid-row:1/3;text-align:right;font-weight:900;font-size:clamp(22px,2.3vw,28px);color:var(--gold);line-height:1.1;white-space:nowrap}
-.rythmes p em{display:block;font-style:normal;font-weight:600;font-size:13px;color:var(--muted);margin-top:2px}
-.formule .btn{margin-top:auto;align-self:flex-start}
-@media(max-width:860px){.formules{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:440px){.rythmes li{grid-template-columns:minmax(0,1fr)}.rythmes p{grid-column:1;grid-row:auto;text-align:left;margin-top:8px}}
-
+.formule .btn{margin-top:auto;align-self:stretch;text-align:center;justify-content:center}
+.formule.souple{border-color:#4a4134}
+.eco{align-self:flex-start;font-size:14px;font-weight:800;color:#ffd36a;background:rgba(245,183,0,.12);border:1px solid rgba(245,183,0,.35);padding:5px 12px;border-radius:999px;margin:-8px 0 0}
+.eco.calme{color:var(--muted);background:transparent;border-color:transparent;padding-inline:0;font-weight:600}
+.duree{border:0;margin:0;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;background:rgba(15,14,11,.75);border:1px solid var(--line);position:relative}
+.duree input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.duree label{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;cursor:pointer;transition:background .2s,color .2s}
+.duree label b{font-weight:800;font-size:15.5px}
+.duree label span{font-size:12.5px;color:var(--muted);font-weight:600}
+.duree label:hover{background:var(--bg3)}
+.duree input:checked+label{background:var(--gold);color:var(--noir)}
+.duree input:checked+label span{color:#4a3a10}
+.duree input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.souple .d2,.souple:has(#duree-2:checked) .d1{display:none}
+.souple:has(#duree-2:checked) .d2{display:flex}
+.souple:has(#duree-2:checked) p.d2{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.moyens{display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap;margin:30px auto 0;max-width:1180px}
+.moyens>p{color:var(--muted);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.moyen{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.moyen b{display:block;font-size:16px}
+.moyen small{color:var(--muted);font-size:13.5px}
+.moyen small a{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.moyen .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;flex:none}
+.logo.wave{background:#1dc8f2;color:#062a3a}
+.logo.om{background:#ff7900;color:#1a0d00}
+@media(max-width:980px){.formules{grid-template-columns:minmax(0,1fr);max-width:620px}}
+@media(max-width:440px){.moyen{width:100%}.moyens>p{width:100%;text-align:center}}
 /* Avantages et conseils */
 .conseils{background:var(--bg2);border-block:1px solid #2a251e}
 .conseils .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:start}
@@ -414,32 +432,52 @@ footer small{display:block;margin-top:16px;color:#8a806e;font-size:13.5px;line-h
     <div class="formules">
       <article class="formule">
         <div class="nom"><h3>Offre gratuite</h3><span class="etiquette">Découverte</span></div>
-        <div class="prix"><strong>0&nbsp;FCFA</strong><span>pendant 1 mois</span></div>
+        <div class="prix"><strong>0<small> FCFA</small></strong><span>pendant 1 mois</span></div>
         <p>Le promoteur crée son établissement sur l'appli et en découvre tous les menus et toutes les fonctions.</p>
         <ul class="inclus">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Création de votre établissement</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tous les menus à parcourir : apprenants, scolarité, caisse, équipe</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Le guide vidéo et nos conseils pour bien démarrer</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sans carte bancaire, sans engagement</li>
         </ul>
-        <a class="btn g" href="app.html#reel-inscription">Créer mon centre gratuitement</a>
+        <a class="btn g" href="app.html#reel-inscription">Commencer gratuitement</a>
       </article>
-      <article class="formule pro">
-        <div class="nom"><h3>Amane Pro</h3><span class="etiquette">Complet</span></div>
-        <p>Toute l'application pour faire tourner votre établissement au quotidien. Trois façons de payer :</p>
-        <ul class="rythmes">
-          <li><b>Chaque mois</b><small>Payé à la fin de chaque mois</small><p>21&nbsp;400&nbsp;FCFA<em>par mois</em></p></li>
-          <li><b>Tous les 2 mois</b><small>Un seul paiement pour 2 mois · <i>6&nbsp;700&nbsp;FCFA d'économie</i></small><p>36&nbsp;100&nbsp;FCFA<em>pour 2 mois</em></p></li>
-          <li><b>À l'année</b><small>Un seul paiement pour 12 mois · <i>6&nbsp;800&nbsp;FCFA d'économie</i></small><p>250&nbsp;000&nbsp;FCFA<em>par an</em></p></li>
-        </ul>
+      <article class="formule souple">
+        <div class="nom"><h3>Amane Pro</h3><span class="etiquette">Sans engagement</span></div>
+        <fieldset class="duree">
+          <legend class="sr">Durée payée</legend>
+          <input type="radio" name="duree" id="duree-1" checked><label for="duree-1"><b>1 mois</b><span>21&nbsp;400 FCFA</span></label>
+          <input type="radio" name="duree" id="duree-2"><label for="duree-2"><b>2 mois</b><span>36&nbsp;100 FCFA</span></label>
+        </fieldset>
+        <div class="prix d1"><strong>21&nbsp;400<small> FCFA</small></strong><span>par mois</span></div>
+        <div class="prix d2"><strong>36&nbsp;100<small> FCFA</small></strong><span>pour 2 mois</span></div>
+        <p class="eco d2">6&nbsp;700 FCFA d'économie sur 2 mois</p>
+        <p class="eco d1 calme">Payez mois par mois, arrêtez quand vous voulez</p>
         <ul class="inclus">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Toutes les fonctions de l'appli pour votre établissement</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Utilisateurs illimités, chacun avec son propre compte</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Conseils et aide par téléphone ou par e-mail</li>
         </ul>
-        <a class="btn p" href="#contact">Souscrire à Amane Pro</a>
+        <a class="btn g" href="app.html#abonnement">Payer Amane Pro dans l'appli</a>
+      </article>
+      <article class="formule pro">
+        <div class="nom"><h3>Amane Pro annuel</h3><span class="etiquette">Recommandé</span></div>
+        <div class="prix"><strong>250&nbsp;000<small> FCFA</small></strong><span>par an</span></div>
+        <p class="eco">6&nbsp;800 FCFA d'économie sur 12 mois</p>
+        <p>Un seul paiement pour toute l'année scolaire : vous n'y pensez plus.</p>
+        <ul class="inclus">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tout Amane Pro, pendant 12 mois</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Utilisateurs illimités, chacun avec son propre compte</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Conseils et aide prioritaires par téléphone ou par e-mail</li>
+        </ul>
+        <a class="btn p" href="app.html#abonnement">Payer l'année dans l'appli</a>
       </article>
     </div>
-    <p class="note" style="text-align:center">Économies calculées par rapport au paiement mensuel de 21&nbsp;400&nbsp;FCFA.</p>
+    <div class="moyens">
+      <p>Paiement par</p>
+      <div class="moyen"><span class="logo wave" aria-hidden="true">W</span><div><b>Wave</b><small>Confirmé tout de suite dans l'appli</small></div></div>
+      <div class="moyen"><span class="logo om" aria-hidden="true">OM</span><div><b>Orange Money</b><small>Au <a href="tel:+221781560158">78&nbsp;156&nbsp;01&nbsp;58</a>, vérifié par Amane School</small></div></div>
+    </div>
+    <p class="note" style="text-align:center">Le paiement se fait dans l'appli, menu « Abonnement » : choisissez la formule, puis glissez pour payer. Économies calculées par rapport au paiement mensuel de 21&nbsp;400&nbsp;FCFA.</p>
   </div>
 </section>
 
