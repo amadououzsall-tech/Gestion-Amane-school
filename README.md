@@ -27,4 +27,12 @@ Trois offres : gratuite (1 mois), Amane Pro (21 400 FCFA pour 1 mois ou 36 100 F
 `https://nykwnnstirqurdachjcd.supabase.co/functions/v1/wave-webhook`
 Ne jamais mettre ces clés dans `app.html` ni dans ce dépôt.
 
-**Orange Money** (vérifié à la main) : le centre envoie le montant au 78 156 01 58 puis déclare la référence du SMS. Après vérification de la réception, dans Supabase, Table Editor → `abonnement_paiements`, passer le `statut` de la ligne de `a_verifier` à `paye` : les dates de début et de fin se calculent seules.
+**Orange Money** (vérifié par Amane School) : le centre envoie le montant au 78 156 01 58 puis déclare la référence du SMS. Après avoir vérifié la réception sur le téléphone, l'administrateur confirme (glisser pour confirmer) ou refuse, avec un motif, dans l'appli, menu « Administration » : les dates de début et de fin se calculent seules.
+
+## Administration Amane School
+
+Le menu « Administration » n'apparaît qu'aux comptes désignés dans la table privée `private.admins_plateforme` (adresse e-mail confirmée du compte), et seulement après le code de vérification (application d'authentification), demandé à chaque connexion. Il montre tous les centres et l'état de leur abonnement, les paiements Wave et Orange Money, les totaux encaissés et le journal des décisions ; jamais les apprenants, les reçus ni les caisses des centres. L'appli ne peut ni lire ni modifier la liste des administrateurs.
+
+Ajouter un autre administrateur (Supabase → SQL Editor) :
+`insert into private.admins_plateforme (email) values ('adresse@exemple.sn');`
+Le retirer : `delete from private.admins_plateforme where email = 'adresse@exemple.sn';`
