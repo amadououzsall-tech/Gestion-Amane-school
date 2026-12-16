@@ -21,7 +21,7 @@ La clé présente dans `app.html` est la clé publique (publishable) : elle est 
 
 ## Abonnement Amane Pro : Wave et Orange Money
 
-Trois offres : gratuite (1 mois), Amane Pro (21 400 FCFA pour 1 mois ou 36 100 FCFA pour 2 mois), Amane Pro annuel (250 000 FCFA). Le paiement se fait dans l'appli, menu « Abonnement » (promoteur ou direction).
+Trois offres : gratuite (1 mois), Amane Pro (1 mois ou 2 mois), Amane Pro annuel (12 mois). Les prix sont fixés dans la console (Abonnements → Modifier les tarifs, au départ 21 400, 36 100 et 250 000 FCFA) et lus par la base à chaque paiement : la page d'accueil et la page Abonnement des centres affichent toujours les prix en vigueur. Le paiement se fait dans l'appli, menu « Abonnement » (promoteur ou direction).
 
 **Wave** (confirmé automatiquement) : dans Supabase, Edge Functions → Secrets, ajouter `WAVE_API_KEY` (clé de l'API Wave Business, avec l'API Checkout activée) et, conseillé, `WAVE_WEBHOOK_SECRET`. Dans le portail Wave Business, déclarer l'adresse de notification :
 `https://nykwnnstirqurdachjcd.supabase.co/functions/v1/wave-webhook`
@@ -35,10 +35,34 @@ Un compte désigné dans la table privée `private.admins_plateforme` (adresse e
 
 Pour se connecter la première fois : créer un compte avec l'adresse administrateur depuis `app.html`, confirmer l'adresse e-mail, se connecter, puis scanner le code QR avec Google Authenticator ou Microsoft Authenticator.
 
-La console comprend : Vue d'ensemble (chiffres clés, revenu mensuel récurrent, paiements à vérifier, derniers centres, échéances de la semaine), Établissements, Abonnements, Paiements (confirmer ou refuser un paiement Orange Money), Visites du site et Journal des décisions. Elle ne montre jamais les apprenants, les reçus ni les caisses des centres. L'appli ne peut ni lire ni modifier la liste des administrateurs.
+La console comprend : Vue d'ensemble (chiffres clés, revenu mensuel récurrent, paiements à vérifier, changements de titulaire et centres gelés, derniers centres, échéances de la semaine), Établissements (et la fiche de chaque centre : accès, gel, dérogation, titulaire, successeur, équipe, paiements), Abonnements (et tarifs), Paiements (confirmer ou refuser un paiement Orange Money), Visites du site et Journal des décisions. Elle ne montre jamais les apprenants, les reçus ni les caisses des centres. L'appli ne peut ni lire ni modifier la liste des administrateurs.
 
 **Visites du site** : la page d'accueil et l'appli enregistrent chaque visite dans la table privée `private.visites`, avec un identifiant aléatoire propre au navigateur, sans adresse IP, nom ni e-mail ; une même page n'est comptée qu'une fois par demi-heure. Pour suivre une campagne, partager le lien avec `?utm_source=nom` (par exemple `?utm_source=whatsapp`).
 
 Ajouter un autre administrateur (Supabase → SQL Editor) :
 `insert into private.admins_plateforme (email) values ('adresse@exemple.sn');`
 Le retirer : `delete from private.admins_plateforme where email = 'adresse@exemple.sn';`
+
+## Accès selon l'abonnement
+
+La base décide de l'accès de chaque centre, à chaque requête :
+
+| État | Quand | Ce que le centre peut faire |
+| --- | --- | --- |
+| Accès complet | essai gratuit ou Amane Pro en cours | tout |
+| Délai de grâce | 7 jours après l'échéance | tout, avec un bandeau « Renouvelez » |
+| Lecture seule | après le délai de grâce | consulter, imprimer, exporter, payer l'abonnement ; la direction peut encore désactiver un compte |
+| Dérogation | accordée par Amane School jusqu'à une date | tout, même sans paiement |
+| Gelé | posé par Amane School (litige, fraude, compte compromis) | consulter, imprimer, exporter, payer |
+
+Dès qu'un paiement est confirmé (Wave automatiquement, Orange Money par l'administrateur), le centre retrouve toutes ses fonctions : un essai en cours n'est pas raccourci, la période payée s'ajoute à la suite.
+
+Depuis la console, **Établissements → fiche du centre** : geler ou lever le gel, accorder, prolonger ou retirer une dérogation. Chaque décision est notée dans le journal du centre (au nom d'« Amane School ») et dans le journal des décisions de la console.
+
+## Sécurité : promoteur absent, décès ou départ
+
+- **Code de vérification obligatoire** pour le promoteur, la direction et la comptabilité, dans tous les centres : sans lui, la base ne leur montre rien du centre. Le code est demandé à la connexion suivante (scanner le code QR avec Google Authenticator ou Microsoft Authenticator).
+- **Successeur de confiance** : le promoteur (ou la direction d'un établissement public) désigne, page Sécurité, une personne active de l'équipe. Elle ne reçoit aucun droit de plus ; Amane School sait seulement à qui s'adresser.
+- **Changement de titulaire** (console, fiche du centre → « Changer de titulaire… ») : uniquement sur justificatifs (acte de décès, acte de cession, procès-verbal, pièce d'identité), notés dans le dossier. Hors décès, un délai d'au moins 72 heures permet au titulaire actuel de contester : il voit un bandeau rouge avec la date d'effet et le numéro d'Amane School. Le centre peut être gelé pendant ce délai. À l'échéance, « Exécuter le changement » donne le rôle au nouveau titulaire, coupe l'accès des personnes choisies et affiche une seule fois un lien d'accès personnel valable 7 jours (à envoyer par e-mail ou WhatsApp). En cas de décès, le changement peut être immédiat.
+
+Conseils : garder au moins deux administrateurs Amane School, protéger le compte Supabase et le compte GitHub par un code de vérification, et activer dans Supabase la protection contre les mots de passe divulgués (« Leaked password protection », réglages des mots de passe de l'authentification ; offre payante de Supabase).

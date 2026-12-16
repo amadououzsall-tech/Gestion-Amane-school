@@ -885,5 +885,27 @@ try{
   fetch("https://nykwnnstirqurdachjcd.supabase.co/rest/v1/rpc/noter_visite",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_G20ZozJlkTEQokFCKlb1gg_zHG53dnj","Content-Type":"application/json"},body:JSON.stringify({p_visiteur:id,p_page:"accueil",p_source:src||"direct",p_appareil:app})}).catch(()=>{});
 }catch(e){}
 </script>
+<script>
+/* Tarifs d'Amane Pro : relus dans la base (fixés par Amane School), les prix écrits ci-dessus servent si le réseau manque. */
+try{
+  fetch("https://nykwnnstirqurdachjcd.supabase.co/rest/v1/rpc/tarifs_abonnement",{method:"POST",headers:{apikey:"sb_publishable_G20ZozJlkTEQokFCKlb1gg_zHG53dnj","Content-Type":"application/json"},body:"{}"})
+  .then(r=>r.ok?r.json():null).then(t=>{
+    const m=t&&+t.mensuel?.prix,b=t&&+t.bimestriel?.prix,a=t&&+t.annuel?.prix;
+    if(!(m>0&&b>0&&a>0))return;
+    const f=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
+    const q=(sel,fn)=>document.querySelectorAll(sel).forEach(fn);
+    const fort=(el,n)=>{const x=el.firstChild;if(x&&x.nodeType===3)x.textContent=f(n)};
+    q('label[for="duree-1"] span',e=>e.textContent=f(m)+" FCFA");
+    q('label[for="duree-2"] span',e=>e.textContent=f(b)+" FCFA");
+    q(".formule.souple .prix.d1 strong",e=>fort(e,m));
+    q(".formule.souple .prix.d2 strong",e=>fort(e,b));
+    q(".formule.pro .prix strong",e=>fort(e,a));
+    const e2=2*m-b,e12=12*m-a;
+    q(".formule.souple .eco.d2",e=>e.textContent=e2>0?f(e2)+" FCFA d'économie sur 2 mois":"Deux mois réglés d'un coup");
+    q(".formule.pro .eco",e=>e.textContent=e12>0?f(e12)+" FCFA d'économie sur 12 mois":"Toute l'année réglée d'un coup");
+    q(".moyens + .note",e=>{e.innerHTML=e.innerHTML.replace(/paiement mensuel de .*?FCFA/,"paiement mensuel de "+f(m)+"&nbsp;FCFA")});
+  }).catch(()=>{});
+}catch(e){}
+</script>
 </body>
 </html>
