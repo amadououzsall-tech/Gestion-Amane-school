@@ -873,5 +873,17 @@ footer nav a{font-size:14.5px;transition:color .25s}
   gv.addEventListener("play", () => { if (!v.paused && !v.muted) { v.pause(); t.textContent = "Revoir avec le son"; } });
 }
 </script>
+<script>
+/* Compteur de visites anonyme : identifiant aléatoire du navigateur, sans adresse IP, nom ni e-mail. */
+try{
+  const cle="amane-visiteur";let id=localStorage.getItem(cle);
+  if(!id){id=crypto.randomUUID();localStorage.setItem(cle,id)}
+  let src=new URLSearchParams(location.search).get("utm_source")||"";
+  if(!src&&document.referrer){try{const h=new URL(document.referrer).hostname.replace(/^www\./,"");if(h!==location.hostname)src=h}catch(e){}}
+  const l=Math.min(screen.width,innerWidth);
+  const app=l<768?"mobile":l<1100&&matchMedia("(pointer:coarse)").matches?"tablette":"ordinateur";
+  fetch("https://nykwnnstirqurdachjcd.supabase.co/rest/v1/rpc/noter_visite",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_G20ZozJlkTEQokFCKlb1gg_zHG53dnj","Content-Type":"application/json"},body:JSON.stringify({p_visiteur:id,p_page:"accueil",p_source:src||"direct",p_appareil:app})}).catch(()=>{});
+}catch(e){}
+</script>
 </body>
 </html>

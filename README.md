@@ -31,7 +31,13 @@ Ne jamais mettre ces clés dans `app.html` ni dans ce dépôt.
 
 ## Administration Amane School
 
-Le menu « Administration » n'apparaît qu'aux comptes désignés dans la table privée `private.admins_plateforme` (adresse e-mail confirmée du compte), et seulement après le code de vérification (application d'authentification), demandé à chaque connexion. Il montre tous les centres et l'état de leur abonnement, les paiements Wave et Orange Money, les totaux encaissés et le journal des décisions ; jamais les apprenants, les reçus ni les caisses des centres. L'appli ne peut ni lire ni modifier la liste des administrateurs.
+Un compte désigné dans la table privée `private.admins_plateforme` (adresse e-mail confirmée) ouvre une **console d'administration** à la place des menus d'un centre : il n'a besoin d'aucun centre. Le code de vérification (application d'authentification) est demandé à chaque connexion.
+
+Pour se connecter la première fois : créer un compte avec l'adresse administrateur depuis `app.html`, confirmer l'adresse e-mail, se connecter, puis scanner le code QR avec Google Authenticator ou Microsoft Authenticator.
+
+La console comprend : Vue d'ensemble (chiffres clés, revenu mensuel récurrent, paiements à vérifier, derniers centres, échéances de la semaine), Établissements, Abonnements, Paiements (confirmer ou refuser un paiement Orange Money), Visites du site et Journal des décisions. Elle ne montre jamais les apprenants, les reçus ni les caisses des centres. L'appli ne peut ni lire ni modifier la liste des administrateurs.
+
+**Visites du site** : la page d'accueil et l'appli enregistrent chaque visite dans la table privée `private.visites`, avec un identifiant aléatoire propre au navigateur, sans adresse IP, nom ni e-mail ; une même page n'est comptée qu'une fois par demi-heure. Pour suivre une campagne, partager le lien avec `?utm_source=nom` (par exemple `?utm_source=whatsapp`).
 
 Ajouter un autre administrateur (Supabase → SQL Editor) :
 `insert into private.admins_plateforme (email) values ('adresse@exemple.sn');`
