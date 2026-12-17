@@ -138,6 +138,13 @@
 td .badge[title]{cursor:help}
 .cs-sem .r-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 @media(max-width:640px){.cs-sem li{grid-template-columns:40px minmax(0,1fr)}.cs-sem .r-actions{grid-column:2;justify-content:flex-start}}
+.cs-etat li{align-items:start}
+.cs-etat li>.badge,.cs-etat li>.btn{margin-top:8px}
+.cs-etat b,.cs-etat small{white-space:normal;overflow:visible;text-overflow:clip}
+.cs-etat small{line-height:1.45;margin-top:2px}
+.cs-adresse{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;color:var(--encre)}
+.cs-etat .badge{white-space:nowrap}
+@media(max-width:520px){.cs-etat li{grid-template-columns:40px minmax(0,1fr);row-gap:8px}.cs-etat li>.badge,.cs-etat li>.btn{grid-column:2;justify-self:start;margin-top:0}}
 </style>
 </head>
 <body>
@@ -433,6 +440,49 @@ V.admabos = {
   }
 };
 
+/* État des moyens de paiement : jamais les clés, seulement présentes ou absentes (fonction « etat-paiements »). */
+const adresseWave = () => `${M.url}/functions/v1/wave-webhook`;
+async function chargerEtatPaiements() {
+  const { data, error } = await j.sb.functions.invoke("etat-paiements", { body: {} });
+  if (error) {
+    let m = "";
+    try { m = (await error.context?.json())?.message || ""; } catch {}
+    throw new Error(m || "État des paiements indisponible pour le moment. Réessayez dans un instant.");
+  }
+  return data;
+}
+function etatPaiementsHtml(e) {
+  const titre = (heure) => `<div class="cs-pan-t"><h2>État des moyens de paiement</h2>${heure ? `<span class="note" style="margin:0">vérifié à ${heure}</span>` : ""}</div>`;
+  if (e === undefined || e === null) return `<section class="pan cs-pan">${titre()}${attenteHtml("Vérification des clés de paiement…")}</section>`;
+  if (e.erreur) return `<section class="pan cs-pan">${titre()}<p class="err" role="alert" style="margin:0">${esc(e.erreur)}</p></section>`;
+  const w = e.wave || {}, b = e.base || {};
+  const bd = (cls, txt) => `<span class="badge ${cls}">${txt}</span>`;
+  const ligne = (icone, nom, detail, badge) => `<li><span class="av cs-av">${ic(icone)}</span><div><b>${nom}</b><small>${detail}</small></div>${badge}</li>`;
+  const cle = !w.cle
+    ? ligne("cadenas", "Clé API Wave", "Absente : les centres voient « Le paiement Wave n'est pas encore activé » et paient par Orange Money.", bd("ko", "Absente"))
+    : w.acceptee === false ? ligne("cadenas", "Clé API Wave", esc(w.detail), bd("ko", "Refusée"))
+    : w.acceptee === null ? ligne("cadenas", "Clé API Wave", `Présente. ${esc(w.detail)}`, bd("at", "Non vérifiée"))
+    : ligne("cadenas", "Clé API Wave", "Présente et acceptée par Wave : les centres peuvent payer par Wave.", bd("ok", "Active"));
+  const secret = w.secret
+    ? ligne("bouclier", "Secret de notification", "Présent : Wave signe chaque notification, les fausses sont rejetées dès l'entrée.", bd("ok", "Présent"))
+    : ligne("bouclier", "Secret de notification", "Absent : chaque notification est quand même revérifiée auprès de Wave avant de compter un paiement, mais ajoutez-le pour rejeter les fausses dès l'entrée.", bd("at", "Absent"));
+  const dn = b.derniere_notification ? new Date(b.derniere_notification) : null, dr = b.derniere_refusee ? new Date(b.derniere_refusee) : null;
+  const notif = dr && (!dn || dr > dn)
+    ? ligne("message", "Notifications de Wave", `Refusée le ${horo(dr)} : signature invalide. Le secret enregistré dans Supabase ne correspond pas à celui du portail Wave${dn ? ` (dernière notification acceptée le ${horo(dn)})` : ""}.`, bd("ko", "Refusées"))
+    : dn ? ligne("message", "Notifications de Wave", `Dernière reçue le ${horo(dn)}, ${b.derniere_signee ? "signée par Wave" : "sans signature"}.`, bd("ok", "Reçues"))
+    : ligne("message", "Notifications de Wave", w.cle ? "Aucune reçue pour l'instant : la première arrivera avec le premier paiement Wave." : "Aucune pour l'instant.", bd("", "Aucune"));
+  const n = Number(b.wave_bloques || 0);
+  const bloques = n ? ligne("attention", "Paiements Wave sans nouvelles", `${nb(n)} paiement${n > 1 ? "s" : ""} Wave ouvert${n > 1 ? "s" : ""} depuis plus d'une heure ${n > 1 ? "attendent" : "attend"} toujours la notification de Wave : vérifiez l'adresse de notification dans le portail Wave.`, bd("at", nb(n))) : "";
+  const adresse = `<li><span class="av cs-av">${ic("lien")}</span><div><b>Adresse de notification à déclarer chez Wave</b><small class="cs-adresse">${esc(adresseWave())}</small></div><button type="button" class="btn l" id="cs-copier-wave">Copier</button></li>`;
+  const om = ligne("paiement", "Orange Money", `Aucune clé : vous vérifiez chaque paiement sur le ${ce} avant de le confirmer.`, bd("ok", "Manuel"));
+  return `<section class="pan cs-pan" id="cs-etat-paiements">${titre(e.verifie_le ? hm(new Date(e.verifie_le)) : "")}<ul class="cs-flux cs-etat">${cle}${secret}${notif}${bloques}${adresse}${om}</ul>
+    <p class="note" style="margin-bottom:0">Les clés ne s'affichent jamais ici et ne se modifient pas depuis la console : elles se règlent dans Supabase → Edge Functions → Secrets (WAVE_API_KEY et WAVE_WEBHOOK_SECRET).</p></section>`;
+}
+const lierEtatPaiements = () => $("#cs-copier-wave")?.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(adresseWave()); toast("Adresse copiée."); }
+  catch { toast("Copie impossible : sélectionnez l'adresse et copiez-la.", true); }
+});
+
 /* Paiements */
 V.admpaiements = {
   rendu() {
@@ -448,6 +498,7 @@ V.admpaiements = {
       ${kpiC("À vérifier", nb(aVerif.length), aVerif.length ? "en attente de votre décision" : "rien en attente", aVerif.length ? "mis" : "", "attention")}
     </div>
     ${aVerif.length ? `<section class="pan cs-pan cs-alerte"><div class="cs-pan-t"><h2>À vérifier (${aVerif.length})</h2></div>${aVerifierHtml(aVerif)}<p class="note" style="margin-bottom:0">Orange Money : vérifiez la réception sur le ${ce} avant de confirmer. Wave : les paiements confirmés par Wave s'enregistrent tout seuls ; seuls les cas douteux arrivent ici.</p></section>` : ""}
+    ${etatPaiementsHtml(j.donnees.admetat)}
     <section class="pan cs-pan"><div class="cs-pan-t"><h2>Historique</h2></div>
       <div class="filtres" role="radiogroup" aria-label="Statut des paiements">${fe.map(([e, l]) => `<button class="puce" type="button" role="radio" aria-checked="${ve.statut === e}" data-adm-f="${e}">${l}</button>`).join("")}</div>
       ${liste.length ? tableau(["Date", "Centre", "Formule", "Moyen", ">Montant", "Statut", "Période"], lignesPaiementsAdm(liste)) : '<p class="vide">Aucun paiement pour ce filtre.</p>'}
@@ -455,7 +506,9 @@ V.admpaiements = {
   },
   lier() {
     besoin("admin", chargerAdminCs);
-    lierRelire("admin");
+    besoin("admetat", chargerEtatPaiements);
+    lierRelire("admin", "admetat");
+    lierEtatPaiements();
     const d = j.donnees.admin;
     if (!d?.centres) return;
     $$("[data-adm-f]").forEach((b) => b.addEventListener("click", () => { ve.statut = b.dataset.admF; rendre(); $(`[data-adm-f="${ve.statut}"]`)?.focus(); }));

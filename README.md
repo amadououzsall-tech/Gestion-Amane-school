@@ -27,6 +27,8 @@ Trois offres : gratuite (1 mois), Amane Pro (1 mois ou 2 mois), Amane Pro annuel
 `https://nykwnnstirqurdachjcd.supabase.co/functions/v1/wave-webhook`
 Ne jamais mettre ces clés dans `app.html` ni dans ce dépôt.
 
+**État des moyens de paiement** (console → Paiements) : indique si `WAVE_API_KEY` et `WAVE_WEBHOOK_SECRET` sont enregistrées et si Wave accepte la clé, la date de la dernière notification reçue de Wave (ou refusée pour signature invalide : le secret ne correspond pas à celui du portail Wave), les paiements Wave restés plus d'une heure sans nouvelles, et l'adresse de notification à copier. Les clés n'y sont jamais affichées et ne s'y modifient pas : elles se règlent seulement dans Supabase → Edge Functions → Secrets. Ces informations viennent de la fonction serveur `etat-paiements`, réservée à l'administration avec code de vérification.
+
 **Orange Money** (vérifié par Amane School) : le centre envoie le montant au 78 156 01 58 puis déclare la référence du SMS. Après avoir vérifié la réception sur le téléphone, l'administrateur confirme (glisser pour confirmer) ou refuse, avec un motif, dans l'appli, menu « Administration » : les dates de début et de fin se calculent seules.
 
 ## Administration Amane School
