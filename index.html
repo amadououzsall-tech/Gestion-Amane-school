@@ -15,7 +15,12 @@
 <meta property="og:description" content="Inscriptions, scolarité, reçus et caisse de votre centre de formation, dans une seule application. Un mois gratuit pour découvrir l'appli.">
 <meta property="og:image" content="media/amane-affiche.jpg">
 <link rel="icon" type="image/png" href="media/favicon.png">
-<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="media/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Amane School">
+<meta name="application-name" content="Amane School">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -827,7 +832,7 @@ footer nav a{font-size:14.5px;transition:color .25s}
 
   const regles = [
     ["bouclier", "Règles vérifiées par la base de données", "Les droits de chaque rôle sont contrôlés à chaque accès, côté serveur, et pas seulement à l'écran."],
-    ["cle", "Code de vérification en deux étapes", "Le centre peut l'exiger pour la direction et la comptabilité."],
+    ["cle", "Sur ordinateur et sur téléphone", "Connexion par e-mail et mot de passe. Sur le téléphone, ajoutez l'application à l'écran d'accueil, sans passer par un magasin d'applications."],
     ["egal", "Personne ne se valide soi-même", "Ni sa propre caisse, ni sa propre demande d'annulation de reçu."],
     ["porte", "Accès coupé aussitôt", "Un compte désactivé perd l'accès immédiatement ; ce qu'il a fait reste au journal, à son nom."]
   ];
@@ -858,7 +863,7 @@ footer nav a{font-size:14.5px;transition:color .25s}
     ["Un compte par personne", "Invitez chaque membre avec son propre lien. Ne partagez jamais un compte ni un mot de passe : le journal doit dire qui a fait quoi."],
     ["Clôturez la caisse chaque soir", "Comptez les espèces billet par billet, fond de caisse compris, et remettez-les à la personne qui contrôle."],
     ["Notez la référence des paiements", "Pour Wave, Orange Money, un virement ou un chèque, saisissez la référence lors de l'encaissement : le paiement se retrouve facilement."],
-    ["Protégez les comptes sensibles", "Exigez le code de vérification pour la direction et la comptabilité, et désactivez sans attendre le compte d'une personne qui quitte le centre."],
+    ["Protégez les comptes", "Gardez votre mot de passe pour vous, déconnectez-vous sur un appareil partagé, et désactivez sans attendre le compte d'une personne qui quitte le centre."],
     ["Pendant le mois gratuit", "Regardez le guide vidéo et parcourez chaque menu. Un reçu ne se supprime jamais : n'encaissez que de vrais paiements."]
   ];
   remplir("astuces", astuces.map(([t, s]) => `<li><div><b>${t}</b><span>${s}</span></div></li>`).join(""));

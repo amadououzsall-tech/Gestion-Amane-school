@@ -68,11 +68,21 @@ Depuis la console, **Établissements → fiche du centre** : geler ou lever le g
 ## Sécurité : promoteur absent, décès ou départ
 
 - **Connexion par e-mail et mot de passe**, sans code à scanner : chacun arrive directement dans son espace. Restent en place : mots de passe de 10 caractères au moins avec lettres et chiffres, blocage temporaire après plusieurs essais manqués, règles d'accès de la base à chaque requête, et « Déconnecter tous mes appareils » (page Sécurité) en cas de doute.
-- **Code de vérification facultatif** : chacun peut l'activer pour son propre compte (page Sécurité). Le promoteur (ou la direction d'un établissement public) peut, s'il l'a d'abord activé pour lui-même, l'exiger pour le promoteur, la direction et la comptabilité de son centre (« Règles du centre ») ; sans lui, la base ne leur montre alors rien du centre. L'administration Amane School garde le code à chaque connexion.
+- **Pas de code de vérification pour les centres** : la page Sécurité ne propose plus de l'activer ni de l'exiger. Un compte qui en aurait encore un peut le retirer lui-même (page Sécurité) ; un centre qui l'exigeait encore voit, dans « Règles du centre », une case à décocher. L'administration Amane School garde le code à chaque connexion.
 - **Successeur de confiance** : le promoteur (ou la direction d'un établissement public) désigne, page Sécurité, une personne active de l'équipe. Elle ne reçoit aucun droit de plus ; Amane School sait seulement à qui s'adresser.
 - **Changement de titulaire** (console, fiche du centre → « Changer de titulaire… ») : uniquement sur justificatifs (acte de décès, acte de cession, procès-verbal, pièce d'identité), notés dans le dossier. Hors décès, un délai d'au moins 72 heures permet au titulaire actuel de contester : il voit un bandeau rouge avec la date d'effet et le numéro d'Amane School. Le centre peut être gelé pendant ce délai. À l'échéance, « Exécuter le changement » donne le rôle au nouveau titulaire, coupe l'accès des personnes choisies et affiche une seule fois un lien d'accès personnel valable 7 jours (à envoyer par e-mail ou WhatsApp). En cas de décès, le changement peut être immédiat.
 
 Conseils : garder au moins deux administrateurs Amane School, protéger le compte Supabase et le compte GitHub par un code de vérification, et activer dans Supabase la protection contre les mots de passe divulgués (« Leaked password protection », réglages des mots de passe de l'authentification ; offre payante de Supabase).
+
+## Application sur le téléphone
+
+L'appli s'installe sur l'écran d'accueil, sans magasin d'applications (fichier `manifest.webmanifest`, icônes `media/icone-*.png`) :
+
+- **Android** : ouvrir l'appli dans Chrome, menu ⋮ → « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
+- **iPhone / iPad** : ouvrir l'appli dans Safari, bouton Partager → « Sur l'écran d'accueil » → « Ajouter ».
+- **Ordinateur** : dans Chrome ou Edge, icône d'installation à droite de la barre d'adresse.
+
+La page Sécurité a une ligne « Application sur le téléphone » avec un bouton « Installer » (installation directe quand le navigateur le permet, sinon les étapes ci-dessus). Il n'y a pas de « service worker » : l'appli installée charge toujours la dernière version publiée et a besoin d'Internet, comme dans le navigateur. Après l'installation, on se connecte une fois depuis l'icône.
 
 ## Photo, fiche de renseignements et délégations
 
