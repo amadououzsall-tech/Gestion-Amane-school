@@ -122,6 +122,16 @@ La page Sécurité a une ligne « Application sur le téléphone » avec un bout
 - **Dossier de l'apprenant** : un onglet « Documents » liste ses documents et factures, et permet d'en rédiger un nouveau directement.
 - **Délégation** : « Documents », « Stages » et « Factures » se confient à une autre personne pour une durée choisie (menu « Délégations »).
 
+## Appel et assiduité
+
+- **Appel** (menu « Appel ») : le surveillant ou l'assistant(e) de direction fait l'appel de chaque cours de l'emploi du temps. Tout le monde est présent par défaut : on touche A pour un absent, R pour un retard, puis on valide. Les heures d'absence sont donc exactes, cours par cours. Un cours qui n'est pas à l'emploi du temps (remplacement, rattrapage) s'ajoute avec « Autre cours ». Un apprenant en stage ce jour-là, d'après sa convention, est affiché « En entreprise » : ni présent ni absent au centre.
+- **Délai** : l'appel se fait ou se corrige dans les 7 jours qui suivent le cours, jamais pour un jour à venir. Au-delà, seules les justifications restent possibles. La base applique ces règles même hors de l'appli, et note au journal chaque appel, correction et suppression.
+- **Prévenir les parents** : après l'appel, un message prêt s'affiche pour chaque contact qui reçoit les absences (case « absences » du dossier). Un clic ouvre WhatsApp, ou les SMS, avec le message rempli : il reste à l'envoyer. WhatsApp n'est proposé qu'avec l'accord du contact. Le message se modifie et peut être gardé pour tout le centre. L'envoi automatique viendra avec le module Relances WhatsApp.
+- **Justifications** (onglet « Absences et justifications ») : le surveillant ou l'assistant(e) de direction justifie une absence ou un retard avec un motif, une par une ou plusieurs d'un coup. Une justification se retire si besoin. Chaque justification est notée au journal.
+- **Alerte d'absences** : la direction fixe un seuil en heures d'absence non justifiées sur l'année (10 h par défaut), ou désactive l'alerte. Les apprenants au-delà du seuil sont signalés sur l'accueil et dans l'appel.
+- **Consultation** : le promoteur, la direction et la direction des études voient l'appel, les absences et l'alerte, sans saisir. L'accueil montre l'appel du jour par classe (cours faits, absents, retards). Le dossier de chaque apprenant a un onglet « Assiduité » : heures d'absence, part justifiée, retards et détail cours par cours.
+- **Délégation** : « Faire l'appel et justifier les absences » se confie à une autre personne pour une durée choisie (menu « Délégations »).
+
 ## Protection de la page et journal
 
 - **Anti-cadre et règles du navigateur** : `index.html` et `app.html` refusent de s'afficher dans le cadre d'un autre site (clic piégé), et une règle de sécurité du contenu (balise `Content-Security-Policy` en tête de page) n'autorise que le projet Supabase, la bibliothèque Supabase de jsDelivr et les polices Google. Ajouter un nouveau service externe (images, scripts, API) demande de l'ajouter aussi à cette règle, sinon le navigateur le bloque.
