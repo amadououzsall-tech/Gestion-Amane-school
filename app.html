@@ -10076,15 +10076,19 @@ function etatAttRelR(r) {
 async function rpcRelR(nom, args) {
   const r = await j.sb.rpc(nom, args);
   if (r.error && absentBaseR(r.error)) return { indisponible: true };
-  return verifierR(r);
+  const d = verifierR(r);
+  return d && typeof d === "object" ? d : { indisponible: true };
 }
-const chargerRelImpR = () => rpcRelR("relances_impayes", { p_etab: j.centre.etablissement_id });
+async function chargerRelImpR() {
+  const d = await rpcRelR("relances_impayes", { p_etab: j.centre.etablissement_id });
+  return d.indisponible || Array.isArray(d.liste) ? d : { indisponible: true };
+}
 const chargerRelWaR = () => rpcRelR("whatsapp_centre", { p_etab: j.centre.etablissement_id });
 const COLS_REL_R = "id,n,type,apprenant_id,nom_contact,telephone,canal,texte,montant,echeance,palier,statut,erreur,prepare_par,prepare_le,envoye_le,apprenant:apprenants(prenom,nom,matricule)";
 async function chargerRelAttR() {
   const r = await j.sb.from("relances").select(COLS_REL_R).eq("etablissement_id", j.centre.etablissement_id).in("statut", ["a_envoyer", "echec", "envoi"]).order("prepare_le", { ascending: false }).limit(500);
   if (r.error && absentBaseR(r.error)) return { indisponible: true };
-  return { liste: verifierR(r) };
+  return { liste: verifierR(r) || [] };
 }
 const chargerRelHistR = (mois) => async () => {
   const [du, au] = bornesMoisR(mois);
@@ -10176,6 +10180,9 @@ function alertesAbsencesR() {
     const b = api.length ? await envoyerWaR(api) : null;
     const restent = (A.liens || 0) + (b ? api.length - b.envoyes : 0);
     toast(`Seuil d'absences atteint : ${pl(A.familles, "famille")}${b?.envoyes ? `, ${pl(b.envoyes, "message envoyé", "messages envoyés")} par le WhatsApp du centre` : ""}${restent ? ` · ${pl(restent, "message")} à envoyer depuis Relances → Absences` : ""}.`, !!restent);
+    relireRelR();
+  }).catch(() => {
+    toast("Seuil d'absences atteint : les messages aux familles sont à reprendre depuis Relances → Absences.", true);
     relireRelR();
   });
 }
