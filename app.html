@@ -2324,7 +2324,7 @@ V.delegations = {
     const histo = liste.filter((x) => !enCoursDelegR(x));
     const recues = liste.filter((x) => x.beneficiaire.id === d.moi && x.statut === "active");
     const regles = d.direction
-      ? "Vous accordez une délégation directement : elle commence aussitôt (ou à la date choisie). Vous pouvez l'annuler à tout moment."
+      ? "Vous accordez directement les fonctions de votre poste : la délégation commence aussitôt (ou à la date choisie) et vous pouvez l'annuler à tout moment. Les fonctions des autres postes, comme les notes, l'appel ou les finances, se délèguent seulement par les personnes qui les exercent."
       : "Vous pouvez confier les fonctions de votre poste à un collègue : il doit d'abord accepter, puis le directeur ou la directrice valide ou refuse.";
     return (
       tete("Délégations", intro, peut ? `<button class="btn p" type="button" id="dg-nouvelle" data-ecrit>${ic("plus")}Nouvelle délégation</button>` : "") +
