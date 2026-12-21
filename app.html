@@ -497,7 +497,7 @@ tr.st-retire td{color:var(--doux)}
 .st-l-info{flex-basis:100%;margin:-2px 0 0}
 .st-lignes-pied{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 .st-total{font-variant-numeric:tabular-nums}
-.st-inv-in{width:7.5rem;text-align:right}
+.in.st-inv-in{width:7.5rem;min-width:0;max-width:7.5rem;text-align:right}
 .st-moins{color:#c0392b}
 .st-plus{color:var(--acc)}
 .st-ecarts{margin:0 0 10px;padding-left:1.2rem;line-height:1.5}
@@ -509,7 +509,7 @@ tr.st-retire td{color:var(--doux)}
 .st-rappel p{margin:0;flex:1 1 16rem}
 @media (max-width:560px){
   .st-l-q,.st-l-p{flex:1 1 7rem}
-  .st-inv-in{width:6rem}
+  .in.st-inv-in{width:6rem;max-width:6rem}
   .st-barre>.champ{max-width:none}
 }
 </style>
