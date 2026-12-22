@@ -82,7 +82,7 @@ L'appli s'installe sur l'écran d'accueil, sans magasin d'applications (fichier 
 - **iPhone / iPad** : ouvrir l'appli dans Safari, bouton Partager → « Sur l'écran d'accueil » → « Ajouter ».
 - **Ordinateur** : dans Chrome ou Edge, icône d'installation à droite de la barre d'adresse.
 
-La page Sécurité a une ligne « Application sur le téléphone » avec un bouton « Installer » (installation directe quand le navigateur le permet, sinon les étapes ci-dessus). Il n'y a pas de « service worker » : l'appli installée charge toujours la dernière version publiée et a besoin d'Internet, comme dans le navigateur. Après l'installation, on se connecte une fois depuis l'icône.
+La page Sécurité a une ligne « Application sur le téléphone » avec un bouton « Installer » (installation directe quand le navigateur le permet, sinon les étapes ci-dessus). Avec du réseau, l'appli installée charge toujours la dernière version publiée ; sans réseau, elle s'ouvre quand même en consultation (voir « Mode hors ligne »). Après l'installation, on se connecte une fois depuis l'icône.
 
 ## Photo, fiche de renseignements et délégations
 
@@ -195,6 +195,14 @@ La page Sécurité a une ligne « Application sur le téléphone » avec un bout
 - **Jamais inclus** : les messages privés de la messagerie.
 - **Prévenu** : le promoteur reçoit une notification dès qu'un membre de l'équipe commence une sauvegarde, et voit sur la page l'historique des 30 dernières (qui, quand, quoi, combien de lignes et de photos). Les téléchargements ne sont pas écrits au journal du centre. Limite : 20 sauvegardes par personne et par 24 heures.
 - **Toujours possible** : même quand le centre est en lecture seule (abonnement à renouveler), les données restent au centre.
+
+## Mode hors ligne
+
+- **Consulter sans réseau** : l'appli s'ouvre même sans Internet (téléphone, tablette ou ordinateur) et montre les données gardées sur l'appareil, avec la date de leur dernière mise à jour : apprenants et contacts des tuteurs, emploi du temps, agenda, et chaque page déjà ouverte avec du réseau. Un bandeau « Hors ligne » le signale. Rien ne peut être ajouté ni modifié sans réseau : les boutons d'écriture sont grisés (consultation uniquement), et la sauvegarde attend le réseau.
+- **Préparé à l'avance** : avec du réseau, l'appareil garde en arrière-plan les pages du poste de la personne connectée (ses listes, l'emploi du temps, l'agenda…), au plus toutes les 6 heures, et pas en mode « économie de données ». La messagerie n'est pas préparée à l'avance (ouvrir une annonce la marque comme lue) : elle reste consultable si elle a été ouverte. Les photos des apprenants ne sont pas gardées.
+- **Retour du réseau** : l'appli le voit seule (vérification toutes les 20 secondes), renouvelle la connexion, relit les droits auprès de la base et recharge la page avec les données à jour. Sur un réseau très lent (plus de 20 secondes), la page montre la copie de l'appareil avec un bouton « Réessayer ».
+- **Sécurité** : les copies sont gardées au nom du compte connecté seulement, dans le navigateur de l'appareil. Elles sont effacées à la déconnexion (même sans réseau, la session est alors retirée de l'appareil), quand un autre compte se connecte sur le même appareil, quand le poste de la personne change, et après 7 jours sans réseau. La base reste seule juge : une copie que la base refuse désormais est oubliée.
+- **Technique** : le service worker (`sw.js`) garde la page `app.html`, la bibliothèque Supabase (version fixe, vérifiée par son empreinte), les icônes et les modules ; avec du réseau, la page vient toujours du site (la copie ne sert que si le site ne répond pas, ou après 6 secondes). Les données du centre ne passent jamais par le service worker : l'appli garde les réponses de lecture de la base (requêtes de lecture et fonctions déclarées de lecture seule) dans une base IndexedDB de l'appareil, `amane-hors-ligne`.
 
 ## Protection de la page et journal
 
