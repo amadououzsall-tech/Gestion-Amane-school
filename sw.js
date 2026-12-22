@@ -5,9 +5,9 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
 const texte = (v, n) => (typeof v === "string" ? v : "").slice(0, n);
-const TAG = /^(conv|annonce)-[0-9a-f-]{36}$/;
-// Page à ouvrir : la conversation, les annonces ou la messagerie (jamais une autre adresse)
-const ancre = (tag) => (TAG.test(tag) ? (tag.startsWith("conv-") ? `#messagerie-${tag}` : "#messagerie-annonces") : "#messagerie");
+const TAG = /^(conv|annonce|evt)-[0-9a-f-]{36}$/;
+// Page à ouvrir : la conversation, les annonces, l'agenda ou la messagerie (jamais une autre adresse)
+const ancre = (tag) => (!TAG.test(tag) ? "#messagerie" : tag.startsWith("conv-") ? `#messagerie-${tag}` : tag.startsWith("evt-") ? "#agenda" : "#messagerie-annonces");
 
 self.addEventListener("push", (e) => {
   let d = {};
@@ -42,7 +42,7 @@ self.addEventListener("push", (e) => {
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   const a = (e.notification.data && e.notification.data.ancre) || "#messagerie";
-  const cible = new URL("app.html" + (/^#messagerie(-[a-z0-9-]+)?$/.test(a) ? a : "#messagerie"), self.registration.scope);
+  const cible = new URL("app.html" + (/^#(messagerie(-[a-z0-9-]+)?|agenda)$/.test(a) ? a : "#messagerie"), self.registration.scope);
   e.waitUntil(
     (async () => {
       const fen = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
