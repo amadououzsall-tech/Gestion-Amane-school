@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style id="anti-cadre">html{display:none!important}</style>
+<script>/* Anti-cadre : la page refuse de s'afficher dans le cadre d'un autre site (protection contre le « clickjacking »). */(function(){if(window.self===window.top){var s=document.getElementById("anti-cadre");if(s)s.parentNode.removeChild(s)}else{try{window.top.location.replace(window.self.location.href)}catch(e){}}})();</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U6JcUwWogEHtFKR7RSGWKMZywIXWxsc/n2X1s6XMfU4=' 'sha256-Y2XduwR9rRpMDJUO0MFMEm+U7zyHr+Jm7RR9bCZCfBA='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://nykwnnstirqurdachjcd.supabase.co; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fdfcf9">
+<meta name="claude:search" content="Espace familles d'un centre de formation : les parents et les apprenants consultent ce qui reste à payer, les reçus, les absences, les résultats et l'agenda, avec le nom, le prénom et le matricule de l'apprenant.">
+<title>Espace familles</title>
+<link rel="icon" type="image/png" href="media/favicon.png">
+<style>
+:root{--fond:#f6f4ef;--surf:#fff;--texte:#1d1b18;--doux:#6b665e;--bord:#e4dfd5;--acc:#1f6f5c;--sur-acc:#fff;--vert:#1e7a46;--vert-f:#e6f4ea;--rouge:#b3261e;--rouge-f:#fbe9e7;--ambre:#9a6700;--ambre-f:#fff4d6;--r:14px;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--acc)}
+button,input{font:inherit}
+.page{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+.centre{display:flex;gap:12px;align-items:center;margin:4px 0 16px}
+.sigle{flex:none;width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--sur-acc);display:grid;place-items:center;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.centre h1{font-size:1.15rem;margin:0;line-height:1.25}
+.centre p{margin:0;color:var(--doux);font-size:.92rem}
+.carte{background:var(--surf);border:1px solid var(--bord);border-radius:var(--r);padding:16px;margin:0 0 14px}
+.carte h2{font-size:1.05rem;margin:0 0 10px}
+.carte h3{font-size:.98rem;margin:16px 0 8px}
+.note{color:var(--doux);font-size:.9rem}
+.err{color:var(--rouge);font-weight:600;min-height:1.2em;margin:8px 0 0}
+.champ{display:grid;gap:4px;margin:0 0 12px}
+.champ label{font-weight:600;font-size:.94rem}
+.champ input{width:100%;padding:12px;border:1px solid #cfc8ba;border-radius:10px;background:#fff;color:var(--texte);font-size:1rem}
+.champ input:focus{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;border:0;padding:0}
+.choix legend{font-weight:600;font-size:.94rem;margin:0 0 6px;padding:0}
+.choix label{display:flex;gap:8px;align-items:center;padding:11px 12px;border:1px solid #cfc8ba;border-radius:10px;background:#fff;cursor:pointer}
+.choix label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.coche{display:flex;gap:8px;align-items:flex-start;margin:2px 0 14px;font-size:.94rem}
+.coche input{margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:10px;border:1px solid var(--bord);background:#fff;color:var(--texte);font-weight:600;text-decoration:none;cursor:pointer;min-height:44px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--sur-acc)}
+.btn.plein{width:100%}
+.btn.l{border-color:transparent;background:transparent;color:var(--acc);padding-inline:6px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.ligne{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tete{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin:0 0 12px}
+.tete h1{font-size:1.25rem;margin:0}
+.tete p{margin:2px 0 0;color:var(--doux);font-size:.92rem}
+.onglets{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--fond);padding:6px 0 10px;margin:0 0 4px}
+.onglets button{border:1px solid var(--bord);background:#fff;border-radius:10px;padding:9px 4px;font-weight:600;font-size:.9rem;color:var(--texte);cursor:pointer;min-height:44px}
+.onglets button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--sur-acc)}
+.solde{display:grid;gap:2px}
+.solde b{font-size:1.9rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.solde.ok b{color:var(--vert)}
+.pastille{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700;background:#efece5;color:var(--doux);white-space:nowrap}
+.pastille.ok{background:var(--vert-f);color:var(--vert)}
+.pastille.ko{background:var(--rouge-f);color:var(--rouge)}
+.pastille.at{background:var(--ambre-f);color:var(--ambre)}
+.alerte{padding:10px 12px;border-radius:10px;background:var(--rouge-f);color:var(--rouge);font-weight:600;margin:10px 0 0}
+.info{padding:10px 12px;border-radius:10px;background:#f1efe9;margin:10px 0 0}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--bord)}
+.liste li:first-child{border-top:0}
+.liste .d{text-align:right;flex:none}
+.num{font-variant-numeric:tabular-nums}
+.barre{text-decoration:line-through;color:var(--doux)}
+.payer{display:grid;gap:8px;margin:10px 0 0}
+.payer .moyen{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--bord);border-radius:10px}
+.payer .moyen b{display:block}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:8px 6px;border-top:1px solid var(--bord);text-align:left;vertical-align:top}
+th{font-size:.82rem;color:var(--doux);font-weight:600;border-top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{border:1px solid var(--bord);border-radius:10px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:1.4rem}
+.kpi span{font-size:.82rem;color:var(--doux)}
+.gen{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:10px 0 0}
+.gen b{font-size:1.3rem}
+details{border-top:1px solid var(--bord);padding:10px 0 0;margin:12px 0 0}
+summary{cursor:pointer;font-weight:600}
+.pied{text-align:center;margin:22px 0 0}
+@media (max-width:540px){.tete{flex-direction:column;gap:6px}.tete .ligne{flex-direction:row-reverse;justify-content:flex-end}}
+.cache{display:none!important}
+.charge{text-align:center;color:var(--doux);padding:30px 0}
+@media (prefers-reduced-motion:no-preference){.carte{animation:monte .25s ease-out}@keyframes monte{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<main class="page" id="page"><p class="charge" role="status">Chargement…</p></main>
+<noscript><p style="text-align:center">Activez JavaScript pour ouvrir l'espace familles.</p></noscript>
+<script>
+"use strict";
+/* Espace familles : le parent (ou tuteur) et l'apprenant consultent la scolarité avec le nom, le prénom et le
+   matricule de l'apprenant. La base vérifie tout (verrous après erreurs, centre ouvert, accès suspendu) ; cette page
+   n'a que la clé publique et un jeton de session aléatoire, gardé sur l'appareil. Rien ne s'écrit ici. */
+(function () {
+  const URL_SB = "https://nykwnnstirqurdachjcd.supabase.co/rest/v1/rpc/";
+  const CLE = "sb_publishable_G20ZozJlkTEQokFCKlb1gg_zHG53dnj";
+  const CLE_JETON = "amane-famille-jeton";
+  const page = document.getElementById("page");
+  const params = new URLSearchParams(location.search);
+  const codeLien = (params.get("c") || "").trim().slice(0, 20);
+  let centre = null, espace = null, onglet = "paiements", chargeLe = 0;
+
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const nb = (n) => Number(n || 0).toLocaleString("fr-FR");
+  const fcfa = (n) => `${nb(n)} FCFA`;
+  const jourIso = (iso) => { const [a, m, d] = String(iso || "").slice(0, 10).split("-").map(Number); return new Date(a, (m || 1) - 1, d || 1); };
+  const dateC = (iso) => (iso ? jourIso(iso).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—");
+  const dateL = (iso) => (iso ? jourIso(iso).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) : "—");
+  const dateH = (t) => (t ? new Date(t).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—");
+  const heure = (h) => (h ? String(h).slice(0, 5).replace(":", " h ") : "");
+  const telAff = (v) => { const m = /^\+221(\d{2})(\d{3})(\d{2})(\d{2})$/.exec(v || ""); return m ? `+221 ${m[1]} ${m[2]} ${m[3]} ${m[4]}` : v || ""; };
+  const chiffres = (v) => String(v || "").replace(/\D/g, "");
+
+  function lireJeton() {
+    try { return localStorage.getItem(CLE_JETON) || sessionStorage.getItem(CLE_JETON) || ""; } catch (e) { return ""; }
+  }
+  function garderJeton(j, rester) {
+    try {
+      localStorage.removeItem(CLE_JETON); sessionStorage.removeItem(CLE_JETON);
+      if (j) (rester ? localStorage : sessionStorage).setItem(CLE_JETON, j);
+    } catch (e) { /* stockage refusé : la session dure le temps de la page */ }
+  }
+
+  async function rpc(nom, corps) {
+    let r;
+    try {
+      r = await fetch(URL_SB + nom, { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: JSON.stringify(corps), cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+    } catch (e) {
+      throw new Error("Connexion impossible : vérifiez votre réseau puis réessayez.");
+    }
+    if (!r.ok) throw new Error(r.status === 404 ? "L'espace familles n'est pas encore disponible." : "Le service ne répond pas pour le moment : réessayez dans quelques minutes.");
+    return r.json();
+  }
+
+  // Couleur du centre : texte blanc ou foncé selon la clarté de la couleur.
+  function couleur(hex) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex || "")) return;
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    const l = 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+    document.documentElement.style.setProperty("--acc", hex);
+    document.documentElement.style.setProperty("--sur-acc", l > 0.45 ? "#1d1b18" : "#fff");
+  }
+  const sigle = (nom) => esc(String(nom || "").split(/\s+/).filter((m) => m.length > 2 || /^[A-Z]/.test(m)).map((m) => m[0]).slice(0, 2).join("").toUpperCase() || "EF");
+  function enteteCentre(c, sous) {
+    if (!c) return "";
+    return `<header class="centre"><div class="sigle" aria-hidden="true">${sigle(c.nom)}</div><div><h1>${esc(c.nom)}</h1><p>${esc(sous || [c.ville, "Espace familles"].filter(Boolean).join(" · "))}</p></div></header>`;
+  }
+
+  /* ---------- Connexion ---------- */
+  async function demarrer() {
+    const j = lireJeton();
+    if (/^[0-9a-f]{64}$/.test(j)) {
+      try {
+        const e = await rpc("famille_espace", { p_jeton: j });
+        if (e && e.ok) { espace = e; chargeLe = Date.now(); couleur(e.centre.couleur); return afficherEspace(); }
+        garderJeton("");
+        if (e && e.message && !/expiré|Connectez-vous/.test(e.message)) return afficherConnexion(e.message);
+      } catch (err) {
+        return afficherErreur(err.message);
+      }
+    }
+    afficherConnexion();
+  }
+
+  async function afficherConnexion(messageAvant) {
+    document.title = "Espace familles";
+    if (codeLien && !centre) {
+      try { centre = await rpc("famille_centre", { p_code: codeLien }); } catch (err) { return afficherErreur(err.message); }
+      if (centre && centre.trouve) couleur(centre.couleur);
+    }
+    const c = centre && centre.trouve ? centre : null;
+    if (c) document.title = `Espace familles · ${c.nom}`;
+    let h = c ? enteteCentre(c) : `<header class="centre"><div class="sigle" aria-hidden="true">EF</div><div><h1>Espace familles</h1><p>Parents, tuteurs et apprenants</p></div></header>`;
+    if (codeLien && !c) h += `<div class="carte"><p style="margin:0"><b>Centre introuvable.</b> Vérifiez le lien donné par le centre, ou écrivez son code ci-dessous.</p></div>`;
+    if (c && !c.ouvert) {
+      h += `<div class="carte"><h2>L'espace n'est pas encore ouvert</h2><p style="margin:0">L'espace familles de ce centre n'est pas ouvert pour le moment. Renseignez-vous auprès du secrétariat du centre.</p></div>`;
+      page.innerHTML = h;
+      return;
+    }
+    h += `<form class="carte" id="f" novalidate>
+      <h2>Consulter la scolarité</h2>
+      <p class="note" style="margin:-4px 0 14px">Écrivez le nom, le prénom et le matricule de l'apprenant, comme sur la fiche d'inscription ou le reçu.</p>
+      <fieldset class="choix"><legend>Vous êtes</legend>
+        <label><input type="radio" name="qui" value="parent" checked> Parent ou tuteur</label>
+        <label><input type="radio" name="qui" value="apprenant"> L'apprenant(e)</label>
+      </fieldset>
+      ${c ? "" : `<div class="champ"><label for="f-code">Code du centre <span class="note">(facultatif)</span></label><input id="f-code" autocomplete="off" autocapitalize="characters" maxlength="20" value="${esc(codeLien)}"></div>`}
+      <div class="champ"><label for="f-nom">Nom de l'apprenant</label><input id="f-nom" autocomplete="off" autocapitalize="words" maxlength="120" required></div>
+      <div class="champ"><label for="f-prenom">Prénom(s) de l'apprenant</label><input id="f-prenom" autocomplete="off" autocapitalize="words" maxlength="120" required></div>
+      <div class="champ"><label for="f-mat">Matricule</label><input id="f-mat" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="Ex. : AC-26-014" required></div>
+      <label class="coche"><input type="checkbox" id="f-rester" checked><span>Rester connecté sur ce téléphone (30 jours). Décochez sur un appareil partagé.</span></label>
+      <button class="btn p plein" id="f-ok">Ouvrir l'espace</button>
+      <p class="err" id="f-err" role="alert">${esc(messageAvant || "")}</p>
+    </form>
+    <p class="note pied">Vous n'avez pas le matricule ? Demandez-le au secrétariat du centre.<br>Vos informations ne sont visibles que par vous et par le centre.</p>`;
+    page.innerHTML = h;
+    const f = document.getElementById("f");
+    f.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const err = document.getElementById("f-err"), bt = document.getElementById("f-ok");
+      const v = (id) => (document.getElementById(id)?.value || "").trim();
+      err.textContent = "";
+      if (!v("f-nom") || !v("f-prenom") || !v("f-mat")) { err.textContent = "Écrivez le nom, le prénom et le matricule de l'apprenant."; return; }
+      bt.disabled = true; bt.textContent = "Vérification…";
+      try {
+        const r = await rpc("famille_ouvrir", { p_code: c ? c.code : v("f-code") || null, p_nom: v("f-nom"), p_prenom: v("f-prenom"), p_matricule: v("f-mat"), p_qui: f.qui.value });
+        if (!r || !r.ok) { err.textContent = (r && r.message) || "Accès refusé."; return; }
+        garderJeton(r.jeton, document.getElementById("f-rester").checked);
+        const e = await rpc("famille_espace", { p_jeton: r.jeton });
+        if (!e || !e.ok) { err.textContent = (e && e.message) || "Accès refusé."; return; }
+        espace = e; chargeLe = Date.now(); onglet = "paiements"; couleur(e.centre.couleur);
+        afficherEspace();
+        window.scrollTo(0, 0);
+      } catch (x) {
+        err.textContent = x.message;
+      } finally {
+        if (bt.isConnected) { bt.disabled = false; bt.textContent = "Ouvrir l'espace"; }
+      }
+    });
+    document.getElementById(c ? "f-nom" : "f-code")?.focus({ preventScroll: true });
+  }
+
+  function afficherErreur(msg) {
+    page.innerHTML = `<div class="carte"><h2>Espace familles</h2><p style="margin:0 0 12px">${esc(msg)}</p><button class="btn p" id="re">Réessayer</button></div>`;
+    document.getElementById("re").onclick = () => { page.innerHTML = `<p class="charge" role="status">Chargement…</p>`; demarrer(); };
+  }
+
+  /* ---------- Espace ---------- */
+  const ETATS = { payee: ["Payée", "ok"], partielle: ["Partielle", "at"], "en-retard": ["En retard", "ko"], "a-venir": ["À venir", ""], annulee: ["Annulée", ""] };
+  const pastille = (lib, cls) => `<span class="pastille ${cls || ""}">${esc(lib)}</span>`;
+
+  function afficherEspace() {
+    const E = espace, a = E.apprenant, c = E.centre;
+    const ins = E.inscriptions.find((i) => i.courante) || E.inscriptions[0];
+    document.title = `${a.prenom} ${a.nom} · ${c.nom}`;
+    const sous = [ins ? ins.classe : "", c.annee ? `Année ${c.annee}` : ""].filter(Boolean).join(" · ");
+    const ong = [["paiements", "Paiements"], ["absences", "Absences"], ["resultats", "Résultats"], ["agenda", "Agenda"]];
+    let corps = "";
+    if (onglet === "absences") corps = vueAbsences(E);
+    else if (onglet === "resultats") corps = vueResultats(E, ins);
+    else if (onglet === "agenda") corps = vueAgenda(E);
+    else corps = vuePaiements(E, ins);
+    page.innerHTML = `${enteteCentre(c)}
+      <div class="tete"><div><h1>${esc(a.prenom)} ${esc(a.nom)}</h1><p>${esc(sous)}<br>Matricule ${esc(a.matricule)}</p></div>
+        <div class="ligne"><button class="btn l" id="actu" title="Actualiser">Actualiser</button><button class="btn" id="sortir">Se déconnecter</button></div></div>
+      <nav class="onglets" role="tablist" aria-label="Rubriques">${ong.map(([k, l]) => `<button role="tab" data-o="${k}" aria-selected="${onglet === k}">${l}</button>`).join("")}</nav>
+      <div role="tabpanel">${corps}</div>${vueContact(E)}`;
+    page.querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => { onglet = b.dataset.o; afficherEspace(); }));
+    document.getElementById("sortir").onclick = sortir;
+    document.getElementById("actu").onclick = () => actualiser(true);
+    page.querySelectorAll("[data-copie]").forEach((b) => b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copie); b.textContent = "Copié"; } catch (e) { b.textContent = b.dataset.copie; }
+      setTimeout(() => { if (b.isConnected) b.textContent = "Copier"; }, 2000);
+    }));
+  }
+
+  async function actualiser(montrer) {
+    const j = lireJeton();
+    if (!j) return afficherConnexion();
+    const bt = document.getElementById("actu");
+    if (bt && montrer) { bt.disabled = true; bt.textContent = "…"; }
+    try {
+      const e = await rpc("famille_espace", { p_jeton: j });
+      if (e && e.ok) { espace = e; chargeLe = Date.now(); afficherEspace(); return; }
+      garderJeton(""); espace = null;
+      afficherConnexion(e && e.message);
+    } catch (err) {
+      if (bt && bt.isConnected) { bt.disabled = false; bt.textContent = "Actualiser"; }
+      if (montrer) alert(err.message);
+    }
+  }
+
+  async function sortir() {
+    const j = lireJeton();
+    garderJeton(""); espace = null;
+    if (j) rpc("famille_fermer", { p_jeton: j }).catch(() => {});
+    afficherConnexion();
+  }
+
+  function vuePaiements(E, ins) {
+    if (!ins) return `<div class="carte"><p style="margin:0">Aucune inscription trouvée.</p></div>`;
+    const t = ins.totaux, c = E.centre;
+    let h = `<section class="carte"><div class="solde${t.reste > 0 ? "" : " ok"}"><span class="note">${ins.courante ? "Reste à payer cette année" : `Reste à payer · ${esc(ins.annee)}`}</span><b class="num">${t.reste > 0 ? fcfa(t.reste) : "Tout est réglé"}</b><span class="note">Payé : ${fcfa(t.paye)} sur ${fcfa(t.du)}</span></div>`;
+    if (t.retard > 0) h += `<p class="alerte">En retard : ${fcfa(t.retard)}</p>`;
+    if (t.prochaine && t.reste > 0) h += `<p class="info">Prochaine échéance : <b>${esc(t.prochaine.libelle)}</b> le ${esc(dateC(t.prochaine.echeance))} · ${fcfa(t.prochaine.reste)}</p>`;
+    if (t.reste > 0 && (c.wave || c.orange_money)) {
+      const moyen = (nom, num) => num ? `<div class="moyen"><span><b>${nom}</b><span class="num">${esc(telAff(num))}</span></span><button class="btn" type="button" data-copie="${esc(chiffres(num).replace(/^221/, ""))}">Copier</button></div>` : "";
+      h += `<h3>Payer depuis votre téléphone</h3><div class="payer">${moyen("Wave", c.wave)}${moyen("Orange Money", c.orange_money)}</div><p class="note" style="margin:8px 0 0">Après le paiement, envoyez au centre la référence de la transaction avec le matricule <b>${esc(E.apprenant.matricule)}</b>. Le reçu apparaîtra ici dès que le centre l'aura établi.</p>`;
+    }
+    h += `</section>`;
+    const L = ins.echeancier || [];
+    if (L.length) h += `<section class="carte"><h2>Échéancier</h2><table><thead><tr><th>Échéance</th><th class="n">Montant</th><th class="n">État</th></tr></thead><tbody>${L.map((l) => { const [lib, cls] = ETATS[l.etat] || [l.etat, ""]; return `<tr><td>${esc(l.libelle)}<br><span class="note num">${esc(dateC(l.echeance))}</span></td><td class="n">${nb(l.montant)}${l.etat === "partielle" ? `<br><span class="note">réglé ${nb(l.regle)}</span>` : ""}</td><td class="n">${pastille(lib, cls)}</td></tr>`; }).join("")}</tbody></table></section>`;
+    const R = ins.recus || [];
+    h += `<section class="carte"><h2>Reçus</h2>${R.length ? `<ul class="liste">${R.map((r) => `<li><span><b class="${r.annule ? "barre" : ""}">Reçu n° ${esc(r.numero)}</b>${r.annule ? " " + pastille("Annulé", "ko") : ""}<br><span class="note">${esc(dateH(r.le))} · ${esc(r.mode || "")}${r.lignes && r.lignes.length ? ` · ${esc(r.lignes.join(", "))}` : ""}</span></span><span class="d num ${r.annule ? "barre" : ""}">${fcfa(r.montant)}</span></li>`).join("")}</ul>` : `<p class="note" style="margin:0">Aucun reçu pour le moment.</p>`}</section>`;
+    const anciennes = E.inscriptions.filter((i) => i !== ins && i.totaux && i.totaux.reste > 0);
+    if (anciennes.length) h += `<section class="carte"><h2>Années précédentes</h2><ul class="liste">${anciennes.map((i) => `<li><span>${esc(i.annee)} · ${esc(i.classe || "")}</span><span class="d num"><b>${fcfa(i.totaux.reste)}</b><br><span class="note">reste à payer</span></span></li>`).join("")}</ul></section>`;
+    return h;
+  }
+
+  function vueAbsences(E) {
+    const A = E.absences;
+    const L = A.liste || [];
+    let h = `<section class="carte"><h2>Assiduité · cette année</h2><div class="kpis"><div class="kpi"><b>${nb(A.absences)}</b><span>absence${A.absences > 1 ? "s" : ""}</span></div><div class="kpi"><b>${nb(A.non_justifiees)}</b><span>non justifiée${A.non_justifiees > 1 ? "s" : ""}</span></div><div class="kpi"><b>${nb(A.retards)}</b><span>retard${A.retards > 1 ? "s" : ""}</span></div></div></section>`;
+    h += `<section class="carte"><h2>Détail</h2>${L.length ? `<ul class="liste">${L.map((b) => `<li><span><b>${b.type === "retard" ? "Retard" : "Absence"}</b> · ${esc(dateL(b.jour))}<br><span class="note">${esc([heure(b.debut) && `${heure(b.debut)} – ${heure(b.fin)}`, b.matiere].filter(Boolean).join(" · "))}${b.justifiee && b.motif ? ` · ${esc(b.motif)}` : ""}</span></span><span class="d">${b.type === "retard" ? "" : b.justifiee ? pastille("Justifiée", "ok") : pastille("Non justifiée", "ko")}</span></li>`).join("")}</ul>` : `<p class="note" style="margin:0">Aucune absence ni aucun retard. Bravo !</p>`}<p class="note" style="margin:10px 0 0">Pour justifier une absence, adressez-vous au centre.</p></section>`;
+    return h;
+  }
+
+  // Résultats : mêmes calculs que les bulletins du centre (périodes clôturées seulement).
+  const fille = () => /^f/i.test(espace.apprenant.sexe || "");
+  const rang = (r, exa) => (r ? `${r === 1 ? (fille() ? "1re" : "1er") : `${r}e`}${exa ? " ex æquo" : ""}` : "—");
+  const libPeriode = (p, type) => `${p === 1 ? "1er" : `${p}e`} ${type === "trimestres" ? "trimestre" : "semestre"}`;
+  const appreciation = (m) => (m == null ? "" : m >= 18 ? "Excellent" : m >= 16 ? "Très bien" : m >= 14 ? "Bien" : m >= 12 ? "Assez bien" : m >= 10 ? "Passable" : m >= 7 ? "Insuffisant" : "Faible");
+  const NIV = { acquis: ["Acquise", "ok"], en_cours: ["En cours", "at"], non_acquis: ["Non acquise", "ko"] };
+  const ETAT_MOD = { valide: ["Validé", "ok"], encours: ["En cours", "at"], nonevalue: ["Non évalué", ""], vide: ["Sans compétence", ""] };
+
+  function vueResultats(E, ins) {
+    const R = ins && ins.resultats;
+    if (!R || !R.bulletins || !R.bulletins.length)
+      return `<section class="carte"><h2>Résultats</h2><p style="margin:0">Les résultats apparaissent ici dès que le centre a clôturé une période (trimestre ou semestre).</p></section>`;
+    const pct = R.notation === "pourcentage";
+    const ech = (m) => (m == null ? "—" : pct ? `${(Number(m) * 5).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %` : `${Number(m).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+    const sur = pct ? "" : " / 20";
+    let h = "";
+    if (R.annuel && R.annuel.moy != null)
+      h += `<section class="carte"><h2>Moyenne de l'année</h2><div class="gen"><b class="num">${ech(R.annuel.moy)}${sur}</b><span>${esc(appreciation(Number(R.annuel.moy)))}</span><span class="note">Rang : ${rang(R.annuel.rang, R.annuel.ex_aequo)} sur ${nb(R.annuel.effectif)}</span></div></section>`;
+    for (const b of [...R.bulletins].reverse()) {
+      h += `<section class="carte"><h2>${esc(libPeriode(b.periode, R.periodes))}</h2>`;
+      if (R.evaluation === "apc") {
+        h += `<p style="margin:0 0 6px"><b>${nb(b.valides)}</b> module${b.valides > 1 ? "s" : ""} validé${b.valides > 1 ? "s" : ""} sur ${nb(b.nb_modules)} · ${nb(b.acquises)} compétence${b.acquises > 1 ? "s" : ""} acquise${b.acquises > 1 ? "s" : ""} sur ${nb(b.total)}</p>`;
+        for (const m of b.modules) {
+          const [lib, cls] = ETAT_MOD[m.etat] || [m.etat, ""];
+          h += `<h3>${esc(m.nom)} ${pastille(lib, cls)}</h3>${m.competences.length ? `<ul class="liste">${m.competences.map((k) => { const [l2, c2] = NIV[k.niveau] || ["Non évaluée", ""]; return `<li><span>${esc(k.libelle)}</span><span class="d">${pastille(l2, c2)}</span></li>`; }).join("")}</ul>` : ""}`;
+        }
+      } else {
+        h += `<div class="gen"><b class="num">${ech(b.gen)}${b.gen != null ? sur : ""}</b><span>${esc(appreciation(b.gen == null ? null : Number(b.gen)))}</span><span class="note">Rang : ${rang(b.rang, b.ex_aequo)} sur ${nb(b.effectif)}</span></div>`;
+        if (b.classe && b.classe.moy != null) h += `<p class="note" style="margin:6px 0 0">Classe : moyenne ${ech(b.classe.moy)} · plus faible ${ech(b.classe.min)} · plus forte ${ech(b.classe.max)}</p>`;
+        h += `<table style="margin-top:10px"><thead><tr><th>Matière</th><th class="n">Coef.</th><th class="n">Moyenne</th><th class="n">Classe</th></tr></thead><tbody>${b.matieres.map((m) => `<tr><td>${esc(m.nom)}</td><td class="n">${esc(m.coef)}</td><td class="n"><b>${ech(m.moy)}</b></td><td class="n note">${ech(m.classe)}</td></tr>`).join("")}</tbody></table>`;
+      }
+      if (b.observation) h += `<p class="info"><b>Observation :</b> ${esc(b.observation)}</p>`;
+      h += `</section>`;
+    }
+    return h;
+  }
+
+  function vueAgenda(E) {
+    const L = E.agenda || [];
+    if (!L.length) return `<section class="carte"><h2>Agenda</h2><p style="margin:0">Rien de prévu dans les trois prochains mois.</p></section>`;
+    return `<section class="carte"><h2>À venir</h2><ul class="liste">${L.map((ev) => {
+      const meme = !ev.fin || ev.fin === ev.debut;
+      const quand = meme ? dateL(ev.debut) : `du ${dateL(ev.debut)} au ${dateL(ev.fin)}`;
+      const h = ev.heure_debut ? ` · ${heure(ev.heure_debut)}${ev.heure_fin ? ` – ${heure(ev.heure_fin)}` : ""}` : "";
+      return `<li><span><b>${esc(ev.titre)}</b><br><span class="note">${esc(quand)}${esc(h)}${ev.lieu ? ` · ${esc(ev.lieu)}` : ""}</span></span><span class="d">${pastille(ev.type_lib || "")}</span></li>`;
+    }).join("")}</ul></section>`;
+  }
+
+  function vueContact(E) {
+    const c = E.centre, a = E.apprenant;
+    const tels = [c.telephone, c.telephone2].filter(Boolean);
+    if (!tels.length) return "";
+    const msg = `Bonjour, je vous écris au sujet de ${a.prenom} ${a.nom} (matricule ${a.matricule}). `;
+    return `<section class="carte"><h2>Contacter le centre</h2><div class="ligne">${tels.map((t) => `<a class="btn" href="tel:${esc(t)}">Appeler ${esc(telAff(t))}</a>`).join("")}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${chiffres(tels[0])}?text=${encodeURIComponent(msg)}">WhatsApp</a></div></section>`;
+  }
+
+  // Retour sur la page après un moment : les données sont relues (paiement validé, nouvelle absence…).
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && espace && Date.now() - chargeLe > 5 * 60 * 1000) actualiser(false);
+  });
+  demarrer();
+})();
+</script>
+</body>
+</html>
