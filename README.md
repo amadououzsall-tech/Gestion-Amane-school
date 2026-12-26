@@ -39,13 +39,15 @@ Pour se connecter la première fois : créer un compte avec l'adresse administra
 
 La console comprend : Vue d'ensemble (chiffres clés, revenu mensuel récurrent, paiements à vérifier, changements de titulaire et centres gelés, derniers centres, échéances de la semaine), Établissements (et la fiche de chaque centre : accès, gel, dérogation, titulaire, successeur, équipe, paiements), Abonnements (et tarifs), Paiements (confirmer ou refuser un paiement Orange Money), Visites du site et Journal des décisions. Elle ne montre jamais les apprenants, les reçus ni les caisses des centres. L'appli ne peut ni lire ni modifier la liste des administrateurs.
 
+**Un compte, un seul rôle** : un compte administrateur n'est membre d'aucun centre. La base refuse qu'il crée un centre, accepte une invitation ou soit rattaché à une équipe, et refuse de nommer administrateur une adresse déjà liée à un centre (compte rattaché, même désactivé, ou invitation en cours). Personne ne décide donc dans la console (paiement, gel, dérogation, transfert) pour un centre dont il fait partie. Pour diriger aussi un centre, utiliser une autre adresse e-mail.
+
 **Visites du site** : la page d'accueil et l'appli enregistrent chaque visite dans la table privée `private.visites`, avec un identifiant aléatoire propre au navigateur, sans nom ni e-mail ; une même page n'est comptée qu'une fois par demi-heure. Pour freiner les robots, au plus 300 visites par jour et par réseau sont comptées : l'adresse IP n'est jamais enregistrée, seulement une empreinte brouillée qui change chaque jour. Pour suivre une campagne, partager le lien avec `?utm_source=nom` (par exemple `?utm_source=whatsapp`).
 
 **Téléphone des centres** : demandé à l'inscription (et à la création du centre), puis modifiable page Sécurité → « Coordonnées du centre » par le promoteur ou la direction, avec un second numéro facultatif. Les centres inscrits avant voient un bandeau « Ajoutez le téléphone du centre ». La base vérifie et met chaque numéro au même format (`77 123 45 67` devient `+221771234567`). Le numéro n'apparaît que dans l'appli du centre et dans la console, jamais sur une page publique ; la fiche du centre propose l'appel direct et WhatsApp.
 
 **Essais en double** : la console signale les centres qui partagent le même téléphone, le même nom dans la même ville ou le même compte créateur (filtre « Doublons possibles », étiquette « Doublon possible » et section « Centres semblables » de la fiche). Un même compte qui crée plusieurs centres peut être un vrai réseau d'écoles : appeler le centre avant toute décision. La recherche accepte aussi un numéro de téléphone.
 
-Ajouter un autre administrateur (Supabase → SQL Editor) :
+Ajouter un autre administrateur (Supabase → SQL Editor), avec une adresse qui n'appartient à aucun centre :
 `insert into private.admins_plateforme (email) values ('adresse@exemple.sn');`
 Le retirer : `delete from private.admins_plateforme where email = 'adresse@exemple.sn';`
 
