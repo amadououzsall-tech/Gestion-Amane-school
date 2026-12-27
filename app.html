@@ -649,6 +649,10 @@ tr.rl-fait td{color:var(--doux)}
 .rl-accueil ul{margin:8px 0 0;padding-left:1.2rem;line-height:1.5}
 /* Étape 23 : agenda du centre */
 .ag-reunion{--agf:var(--accd);--agt:var(--acct)}
+.ag-rendezvous{--agf:light-dark(#f3e8ff,#2e1065);--agt:light-dark(#7e22ce,#d8b4fe)}
+.ag-rappels{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 8px}
+.ag-rap-autre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ag-rap-autre .in{width:auto;flex:0 1 8.5rem;min-width:0}
 .ag-examen{--agf:var(--rouged);--agt:var(--rouge)}
 .ag-conseil{--agf:light-dark(#efe9fd,#261d3d);--agt:light-dark(#5b21b6,#c4b5fd)}
 .ag-sortie{--agf:var(--ambred);--agt:var(--ambre)}
@@ -2477,20 +2481,21 @@ const INCOMPAT_POSTES_R = ["assistant_direction/directeur", "assistant_direction
 const incompatPosteR = (x, y) => INCOMPAT_POSTES_R.includes([x, y].sort().join("/"));
 const noteEquipeProR = () =>
   aRoleR("promoteur")
-    ? `<p class="note pd-info">Vous consultez le travail de chaque poste sans le modifier, et vous donnez les accès. Un poste est toujours confié à une autre personne de l'équipe, jamais à vous-même : la base le refuse. Pour confier une fonction pour un temps, passez par les ${lienPageR("delegations", "délégations")}.</p>`
+    ? `<p class="note pd-info">Vous consultez le travail de chaque poste sans le modifier, et vous donnez les accès : vous seul décidez qu'une personne tient un poste en plus de son poste principal. Un poste est toujours confié à une autre personne de l'équipe, jamais à vous-même : la base le refuse. Pour confier une fonction pour un temps, passez par les ${lienPageR("delegations", "délégations")}.</p>`
     : "";
 function postesMembreR(a) {
   const moi = a.id === j.centre.membre_id, tenus = a.roles || [];
   const direction = (r) => r === "directeur" || r === "promoteur";
-  const retirable = (r, i) => i > 0 && r !== "promoteur" && (!direction(r) || estMaitreReel());
+  // Étape 31 : un poste en plus du poste principal (ajout ou retrait) est décidé par le promoteur (la direction d'un centre public).
+  const retirable = (r, i) => i > 0 && r !== "promoteur" && estMaitreReel();
   // Étape 30 : on ne s'attribue jamais un poste ; sur sa propre fiche, on peut seulement en retirer un.
-  const ajout = moi ? [] : Object.keys(h).filter((r) => r !== "promoteur" && !tenus.includes(r) && !tenus.some((t) => incompatPosteR(t, r)) && (!direction(r) || estMaitreReel()));
+  const ajout = moi || !estMaitreReel() ? [] : Object.keys(h).filter((r) => r !== "promoteur" && !tenus.includes(r) && !tenus.some((t) => incompatPosteR(t, r)) && (!direction(r) || estMaitreReel()));
   const lib = (r) => intitule(r, a.civilite);
   dialogue(
     moi ? "Mes postes" : `Postes de ${esc(a.nom)}`,
-    `<p class="note" style="margin-top:0">${moi ? "Un poste est toujours confié à une autre personne de l'équipe : vous ne pouvez pas vous en attribuer un vous-même. Vous pouvez retirer un poste que vous tenez en plus de votre poste principal ; c'est inscrit au journal." : "Un poste ajouté donne ses fonctions en plus du poste principal. Chaque ajout ou retrait est inscrit au journal."}</p>
+    `<p class="note" style="margin-top:0">${moi ? "Un poste est toujours confié à une autre personne de l'équipe : vous ne pouvez pas vous en attribuer un vous-même. Vous pouvez retirer un poste que vous tenez en plus de votre poste principal ; c'est inscrit au journal." : estMaitreReel() ? "Un poste ajouté donne ses fonctions en plus du poste principal : c'est vous qui en décidez. Chaque ajout ou retrait est inscrit au journal." : `Qu'une personne tienne un poste en plus de son poste principal, c'est ${maitreLibR()} qui le décide (ajout ou retrait). Chaque changement est inscrit au journal.`}</p>
 <ul class="fi-paye">${tenus.map((r, i) => `<li><span>${esc(lib(r))}${i === 0 ? ' <small class="note">(poste principal)</small>' : ""}</span>${retirable(r, i) ? `<button class="btn l" type="button" data-pm-retirer="${esc(r)}" data-ecrit>Retirer</button>` : ""}</li>`).join("") || '<li><span class="note">Aucun poste</span></li>'}</ul>
-${moi ? "" : ajout.length ? `<div class="champ" style="margin-top:12px"><label for="pm-role">Ajouter un poste</label><select class="in" id="pm-role"><option value="">Choisissez un poste…</option>${ajout.map((r) => `<option value="${r}">${esc(lib(r))}</option>`).join("")}</select></div>` : `<p class="note">Aucun autre poste ne peut être ajouté.</p>`}<p id="pm-err" class="err" role="alert"></p>`,
+${moi || !estMaitreReel() ? "" : ajout.length ? `<div class="champ" style="margin-top:12px"><label for="pm-role">Ajouter un poste</label><select class="in" id="pm-role"><option value="">Choisissez un poste…</option>${ajout.map((r) => `<option value="${r}">${esc(lib(r))}</option>`).join("")}</select></div>` : `<p class="note">Aucun autre poste ne peut être ajouté.</p>`}<p id="pm-err" class="err" role="alert"></p>`,
     `<button class="btn" data-ferme>Fermer</button>${ajout.length ? `<button class="btn p" id="pm-ok" data-ecrit>Ajouter le poste</button>` : ""}`,
     (dl) => {
       $("[data-ferme]", dl).onclick = fermer;
@@ -10777,11 +10782,11 @@ function lierAccueilRelR() {
 // leur téléphone à chaque changement, puis la veille au soir.
 const menusAgR = () => (j.centre && !j.centre.console ? ["agenda"] : []);
 const TYPES_AG_R = {
-  reunion: "Réunion", examen: "Examen", conseil: "Conseil de classe", sortie: "Sortie", stage: "Stage",
+  reunion: "Réunion", rendezvous: "Rendez-vous", examen: "Examen", conseil: "Conseil de classe", sortie: "Sortie", stage: "Stage",
   paiement: "Date de paiement", conge: "Congés ou fermeture", ferie: "Jour férié", autre: "Autre",
 };
 const EXEMPLES_AG_R = {
-  reunion: "Ex. : Réunion pédagogique, Réunion de direction…", examen: "Ex. : Examen de fin de semestre – Comptabilité",
+  reunion: "Ex. : Réunion pédagogique, Réunion de direction…", rendezvous: "Ex. : Rendez-vous avec les parents d'Awa Diop", examen: "Ex. : Examen de fin de semestre – Comptabilité",
   conseil: "Ex. : Conseil de classe du 1er semestre", sortie: "Ex. : Visite de l'usine de la SAR",
   stage: "Ex. : Visite de stage d'Awa Diop (Hôtel Téranga)", paiement: "Ex. : Dernier délai de la mensualité de janvier",
   conge: "Ex. : Vacances de Noël", ferie: "Ex. : Korité", autre: "Ex. : Journée portes ouvertes",
@@ -10810,6 +10815,7 @@ function quandAgR(e) {
 }
 function pourQuiAgR(e) {
   if (e.visibilite === "tous") return "Tout le personnel";
+  if (e.visibilite === "moi") return "Vous seul(e)";
   if (e.visibilite === "postes") return (e.postes || []).map((r) => intitule(r)).join(", ");
   return (e.invites || []).map((m) => m.nom).join(", ") || "Personnes invitées";
 }
@@ -10864,16 +10870,16 @@ V.agenda = {
   rendu() {
     const vue = vueAgR(), [du, au] = bornesAgR(vue.mois), A = j.donnees[`ag:${du}`];
     const titre = "Agenda";
-    const intro = "Réunions, examens, conseils de classe, sorties, stages, dates de paiement et congés. Chacun voit les événements auxquels il est invité ; les jours fériés du Sénégal sont ajoutés d'office.";
+    const intro = "Réunions, rendez-vous, examens, conseils de classe, sorties, stages, dates de paiement et congés. Chacun voit les événements auxquels il est invité et choisit quand son téléphone le lui rappelle ; les jours fériés du Sénégal sont ajoutés d'office.";
     if (!A || A.erreur) return tete(titre, intro) + enCoursR(A);
     if (A.indisponible) return tete(titre, intro) + indispoAgR;
     const act = ecritAgR(A) ? `<button class="btn p" type="button" id="ag-nouveau" data-ecrit>${ic("plus")}Nouvel événement</button>` : "";
-    const domaine = ecritAgR(A) && A.peut_creer.length < 9 ? `<p class="note pd-info">Vous inscrivez : ${esc(A.peut_creer.map((t) => TYPES_AG_R[t].toLowerCase()).join(", "))}. Les autres événements sont inscrits par leurs responsables ou la direction.</p>` : "";
+    const domaine = ecritAgR(A) && A.peut_creer.length < 10 ? `<p class="note pd-info">Vous inscrivez : ${esc(A.peut_creer.map((t) => TYPES_AG_R[t].toLowerCase()).join(", "))}. Les autres événements sont inscrits par leurs responsables ou la direction.</p>` : "";
     const lecture = ecritReel() ? "" : `<p class="note pd-info">Compte en lecture seule : l'agenda est seulement consultable.</p>`;
     const types = ["", ...Object.keys(TYPES_AG_R).filter((t) => t !== "autre"), "autre"];
     const barre = `<div class="ag-barre"><div class="ag-nav"><button class="btn l" type="button" data-ag-mois="-1" aria-label="Mois précédent">‹</button><h2 aria-live="polite">${esc(majR(moisLongR(vue.mois)))}</h2><button class="btn l" type="button" data-ag-mois="1" aria-label="Mois suivant">›</button>${vue.mois !== moisCourantR() ? `<button class="btn l" type="button" id="ag-auj">Aujourd'hui</button>` : ""}</div>
 <div class="ag-outils"><label class="sr" for="ag-type">Type d'événement</label><select class="in" id="ag-type">${types.map((t) => `<option value="${t}"${vue.type === t ? " selected" : ""}>${t ? esc(TYPES_AG_R[t]) : "Tous les événements"}</option>`).join("")}</select><div class="ag-modes" role="group" aria-label="Affichage"><button type="button" class="btn l" data-ag-mode="mois" aria-pressed="${vue.mode === "mois"}">Mois</button><button type="button" class="btn l" data-ag-mode="liste" aria-pressed="${vue.mode === "liste"}">Liste</button></div></div></div>`;
-    return tete(titre, intro, act) + lecture + domaine + `<section class="pan ag-pan">${barre}${vue.mode === "liste" ? listeAgR(A, vue) : grilleAgR(A, vue)}</section>`;
+    return tete(titre, intro, act) + lecture + domaine + `<div id="ag-notif"></div><section class="pan ag-pan">${barre}${vue.mode === "liste" ? listeAgR(A, vue) : grilleAgR(A, vue)}</section>`;
   },
   lier() {
     const vue = vueAgR(), [du, au] = bornesAgR(vue.mois);
@@ -10892,6 +10898,7 @@ V.agenda = {
     $$("[data-ag-mode]").forEach((b) => b.addEventListener("click", () => ((vue.mode = b.dataset.agMode), rendre())));
     $("#ag-nouveau")?.addEventListener("click", () => formAgR(A, null, {}));
     lierElementsAgR(A, document);
+    majNotifAgR();
     $$("[data-ag-jour]").forEach((b) => b.addEventListener("click", () => jourAgR(A, b.dataset.agJour, vue)));
   },
 };
@@ -10971,17 +10978,20 @@ function ficheAgR(A, e) {
   const annule = e.annule_le ? `<p class="note ag-motif"><span class="badge ko">Annulé</span> ${e.motif ? esc(e.motif) : "Sans motif indiqué."}</p>` : "";
   const modif = e.modifie_le ? ` · modifié le ${esc(dhRelR(e.modifie_le))}` : "";
   const peutM = ecritReel() && e.peut_modifier, peutA = ecritReel() && e.peut_annuler;
+  const rappelsOk = Array.isArray(e.rappels) && !e.annule_le && e.fin >= (A.aujourdhui || isoLocalR());
+  const mesRap = rappelsOk ? `${esc(texteRappelsR(e.mes_rappels ?? e.rappels, !e.heure_debut))}${e.mes_rappels ? ' <small class="note">(choisis par vous)</small>' : ""}` : "";
   dialogue(
     e.titre,
     `<p class="ag-type-fiche"><span class="ag-puce ag-${esc(e.type)}">${esc(TYPES_AG_R[e.type] || "Événement")}</span></p>${annule}
-<div class="ag-fiche">${ligne("Quand", esc(quandAgR(e)))}${ligne("Lieu", esc(e.lieu || ""))}${ligne("Classe", esc(e.classe || ""))}${ligne("Invités", esc(pourQuiAgR(e)))}${ligne("Inscrit par", `${esc(e.auteur || "")}<br><small class="note">le ${esc(dhRelR(e.cree_le))}${modif}</small>`)}</div>
+<div class="ag-fiche">${ligne("Quand", esc(quandAgR(e)))}${ligne("Lieu", esc(e.lieu || ""))}${ligne("Classe", esc(e.classe || ""))}${ligne("Invités", esc(pourQuiAgR(e)))}${ligne("Mes rappels", mesRap)}${ligne("Inscrit par", `${esc(e.auteur || "")}<br><small class="note">le ${esc(dhRelR(e.cree_le))}${modif}</small>`)}</div>
 ${e.details ? `<p class="ag-details">${esc(e.details)}</p>` : ""}
 ${!e.annule_le && !peutM && ecritReel() ? `<p class="note" style="margin:10px 0 0">Seul son auteur${A.peut_creer.includes("reunion") ? " (ou la direction, pour un événement inscrit par la direction)" : ""} peut le modifier ou l'annuler.</p>` : ""}`,
-    `<button class="btn" data-ferme>Fermer</button>${peutA ? `<button class="btn r" id="ag-annuler" data-ecrit>Annuler l'événement</button>` : ""}${peutM ? `<button class="btn p" id="ag-modifier" data-ecrit>Modifier</button>` : ""}`,
+    `<button class="btn" data-ferme>Fermer</button>${rappelsOk ? `<button class="btn l" id="ag-mes-rappels">${ic("cloche")}Mes rappels</button>` : ""}${peutA ? `<button class="btn r" id="ag-annuler" data-ecrit>Annuler l'événement</button>` : ""}${peutM ? `<button class="btn p" id="ag-modifier" data-ecrit>Modifier</button>` : ""}`,
     (dl) => {
       $("[data-ferme]", dl).onclick = fermer;
       $("#ag-modifier", dl)?.addEventListener("click", () => (fermer(), formAgR(A, e, {})));
       $("#ag-annuler", dl)?.addEventListener("click", () => (fermer(), annulerAgR(e)));
+      $("#ag-mes-rappels", dl)?.addEventListener("click", () => (fermer(), mesRappelsAgR(A, e)));
     },
   );
 }
@@ -11005,10 +11015,98 @@ function stageAgR(A, s) {
   );
 }
 
+/* --- Étape 31 : rappels sur le téléphone (minutes avant le début ; -1 = la veille à 18 h) --- */
+const RAPPELS_AG_R = [-1, 15, 30, 60, 120, 1440, 10080];
+function libRappelR(v) {
+  v = Number(v);
+  if (v === -1) return "La veille à 18 h";
+  if (v === 0) return "Au début";
+  if (v % 10080 === 0) return `${v / 10080} semaine${v > 10080 ? "s" : ""} avant`;
+  const jr = Math.floor(v / 1440), h = Math.floor((v % 1440) / 60), mn = v % 60;
+  return [jr ? `${jr} jour${jr > 1 ? "s" : ""}` : "", h ? `${h} h` : "", mn ? `${mn} min` : ""].filter(Boolean).join(" ") + " avant";
+}
+const rangerRappelsR = (l) => [...new Set((l || []).map(Number))].sort((a, b) => (a === -1 ? -1 : b === -1 ? 1 : b - a));
+const texteRappelsR = (l, sansHeure = false) =>
+  !l?.length ? "Aucun rappel" : rangerRappelsR(l).map(libRappelR).join(", ") + (sansHeure && l.some((v) => Number(v) >= 0) ? " (à partir de 8 h)" : "");
+const puceRappelR = (v, coche) => `<label class="case ag-rap"><input type="checkbox" value="${v}"${coche ? " checked" : ""}> ${esc(libRappelR(v).replace(/ avant$/, ""))}</label>`;
+function choixRappelsR(id, l) {
+  const sel = rangerRappelsR(l), tous = rangerRappelsR([...RAPPELS_AG_R, ...sel]);
+  return `<div class="ag-rappels" id="${id}" role="group" aria-label="Rappels avant le début">${tous.map((v) => puceRappelR(v, sel.includes(v))).join("")}</div>
+<div class="ag-rap-autre"><label class="sr" for="${id}-n">Autre délai</label><input class="in" id="${id}-n" type="number" min="1" max="999" inputmode="numeric" placeholder="Autre délai"><label class="sr" for="${id}-u">Unité</label><select class="in" id="${id}-u"><option value="1">minutes</option><option value="60">heures</option><option value="1440">jours</option></select><button class="btn l" type="button" id="${id}-plus">${ic("plus")}Ajouter</button></div>
+<p class="err" id="${id}-err" role="alert"></p>`;
+}
+// Relie le choix des rappels (trois au plus) ; renvoie la fonction qui lit les rappels cochés.
+function lierRappelsR(dl, id) {
+  const zone = $(`#${id}`, dl), err = $(`#${id}-err`, dl);
+  const limite = () => {
+    const n = $$("input:checked", zone).length;
+    $$("input", zone).forEach((x) => (x.disabled = !x.checked && n >= 3));
+  };
+  zone.addEventListener("change", () => ((err.textContent = ""), limite()));
+  $(`#${id}-plus`, dl).addEventListener("click", () => {
+    err.textContent = "";
+    const n = Number($(`#${id}-n`, dl).value), v = Math.round(n * Number($(`#${id}-u`, dl).value));
+    if (!Number.isFinite(n) || n <= 0 || v < 1 || v > 43200) return void (err.textContent = "Indiquez un délai entre 1 minute et 30 jours.");
+    let c = $(`input[value="${v}"]`, zone);
+    if (!c?.checked && $$("input:checked", zone).length >= 3) return void (err.textContent = "Trois rappels au plus : décochez-en un.");
+    if (!c) {
+      zone.insertAdjacentHTML("beforeend", puceRappelR(v, false));
+      c = $(`input[value="${v}"]`, zone);
+    }
+    c.checked = true;
+    $(`#${id}-n`, dl).value = "";
+    limite();
+  });
+  limite();
+  return () => rangerRappelsR($$("input:checked", zone).map((x) => Number(x.value)));
+}
+// Bandeau de l'agenda : les rappels n'arrivent que si les notifications sont activées sur l'appareil.
+async function majNotifAgR() {
+  const z = $("#ag-notif");
+  if (!z) return;
+  const e = await etatPushR().catch(() => "non");
+  if (!z.isConnected) return;
+  const ligne = (icone, texte, bouton = "") => `<section class="pan mg-notif mg-notif-${e}">${ic(icone)}<p>${texte}</p>${bouton}</section>`;
+  z.innerHTML = {
+    inactif: ligne("cloche", "Activez les notifications pour recevoir vos rappels de réunions et de rendez-vous sur ce téléphone ou cet ordinateur, même appli fermée.", `<button class="btn" type="button" id="ag-push-on">${ic("cloche")}Activer les notifications</button>`),
+    refuse: ligne("attention", "Les notifications sont bloquées pour ce site : vos rappels ne peuvent pas s'afficher. Autorisez-les dans les réglages du navigateur (icône à gauche de l'adresse, ou Réglages → Notifications), puis revenez ici."),
+    ios: ligne("cloche", "Sur iPhone ou iPad, les rappels arrivent avec l'appli installée : touchez <b>Partager</b> puis <b>« Sur l'écran d'accueil »</b>, ouvrez Amane School depuis la nouvelle icône, puis activez les notifications.", `<button class="btn l" type="button" id="ag-push-inst">Comment faire ?</button>`),
+  }[e] || "";
+  $("#ag-push-on", z)?.addEventListener("click", (ev) => agirR(ev.currentTarget, async () => (await activerPushR(), await majNotifAgR())));
+  $("#ag-push-inst", z)?.addEventListener("click", () => installerR());
+}
+// Chacun choisit ses propres rappels pour un événement qu'il voit.
+function mesRappelsAgR(A, e) {
+  const prevus = e.rappels || [-1];
+  const deQui = e.auteur_id === A.moi ? "vous, pour tous ceux qui le voient" : esc(e.auteur || "l'auteur");
+  dialogue(
+    "Mes rappels",
+    `<p class="note" style="margin-top:0">« ${esc(e.titre)} » · ${esc(quandAgR(e))}. Choisissez quand votre téléphone vous le rappelle : jusqu'à trois rappels, rien que pour vous.${e.heure_debut ? "" : " Sans heure, le délai se compte à partir de 8 h."}</p>
+${choixRappelsR("ag-mr", e.mes_rappels ?? prevus)}
+<p class="note">Rappels prévus par ${deQui} : ${esc(texteRappelsR(prevus, !e.heure_debut).toLowerCase())}.</p><p id="ag-mr-e" class="err" role="alert"></p>`,
+    `<button class="btn" data-ferme>Annuler</button>${e.mes_rappels ? `<button class="btn l" id="ag-mr-defaut">Revenir aux rappels prévus</button>` : ""}<button class="btn p" id="ag-mr-ok">Enregistrer</button>`,
+    (dl) => {
+      $("[data-ferme]", dl).onclick = fermer;
+      const lire = lierRappelsR(dl, "ag-mr");
+      const envoyer = (bouton, rappels) =>
+        agirDlgR(bouton, $("#ag-mr-e", dl), async () => {
+          verifierR(await j.sb.rpc("mon_rappel_evenement", { p_id: e.id, p_rappels: rappels }));
+          fermer();
+          toast(rappels === null ? `Vous recevrez les rappels prévus : ${texteRappelsR(prevus).toLowerCase()}.` : rappels.length ? `Vos rappels : ${texteRappelsR(rappels).toLowerCase()}.` : "Aucun rappel pour vous sur cet événement.");
+          relireAgR(true);
+        });
+      $("#ag-mr-ok", dl).onclick = (ev) => envoyer(ev.currentTarget, lire());
+      $("#ag-mr-defaut", dl)?.addEventListener("click", (ev) => envoyer(ev.currentTarget, null));
+    },
+  );
+}
+
 /* --- Ajouter ou modifier --- */
 function formAgR(A, e, pre) {
-  const moi = A.moi, types = e && !A.peut_creer.includes(e.type) ? [e.type] : A.peut_creer;
-  const v = e || { type: pre.type && types.includes(pre.type) ? pre.type : types[0], titre: pre.titre || "", lieu: pre.lieu || "", debut: pre.jour || A.aujourdhui || isoLocalR(), fin: null, heure_debut: null, heure_fin: null, classe_id: null, details: "", visibilite: "tous", postes: null, invites: null };
+  const moi = A.moi, peut = e ? A.peut_creer.filter((t) => (t === "rendezvous") === (e.type === "rendezvous")) : A.peut_creer;
+  const types = e && !peut.includes(e.type) ? [e.type] : peut;
+  const v = e || { type: pre.type && types.includes(pre.type) ? pre.type : types.find((t) => t !== "rendezvous") || types[0], titre: pre.titre || "", lieu: pre.lieu || "", debut: pre.jour || A.aujourdhui || isoLocalR(), fin: null, heure_debut: null, heure_fin: null, classe_id: null, details: "", visibilite: "tous", postes: null, invites: null };
+  if (!e && v.type === "rendezvous") v.visibilite = "moi";
   // L'auteur voit toujours son événement : il n'est pas dans la liste des invités (les autres, oui, même celui qui modifie).
   const auteur = e ? e.auteur_id : moi, autres = A.equipe.filter((m) => m.id !== auteur);
   const invites = new Set((v.invites || []).map((m) => m.id));
@@ -11024,10 +11122,11 @@ function formAgR(A, e, pre) {
 <p class="note" style="margin:-4px 0 8px">Sans heure, l'événement dure toute la journée.</p>
 <div class="champs"><div class="champ"><label for="ag-lieu">Lieu (facultatif)</label><input class="in" id="ag-lieu" maxlength="120" value="${esc(v.lieu || "")}" placeholder="Ex. : Salle 2"></div>${A.classes.length ? `<div class="champ"><label for="ag-cl">Classe (facultatif)</label><select class="in" id="ag-cl"><option value="">—</option>${A.classes.map((c) => `<option value="${esc(c.id)}"${v.classe_id === c.id ? " selected" : ""}>${esc(c.nom)}</option>`).join("")}</select></div>` : ""}</div>
 <div class="champ"><label for="ag-det">Détails (facultatif)</label><textarea class="in" id="ag-det" rows="3" maxlength="1000" placeholder="Ordre du jour, consignes, matériel…">${esc(v.details || "")}</textarea></div>
-<fieldset class="mg-dest"><legend>Qui le voit</legend>${radio("tous", "Tout le personnel")}${radio("postes", "Certains postes")}${radio("personnes", "Certaines personnes")}
+<fieldset class="mg-dest"><legend>Qui le voit</legend>${radio("tous", "Tout le personnel")}${radio("postes", "Certains postes")}${radio("personnes", "Certaines personnes")}${radio("moi", "Moi seulement")}
 <div class="mg-postes" id="ag-postes" hidden>${postes.map((r) => `<label class="case"><input type="checkbox" value="${r}"${choisis.has(r) ? " checked" : ""}> ${esc(intitule(r))}</label>`).join("") || '<p class="note">Personne d\'autre dans l\'équipe.</p>'}</div>
 <div class="ag-personnes" id="ag-pers" hidden>${autres.map((m) => `<label class="case"><input type="checkbox" value="${esc(m.id)}"${invites.has(m.id) ? " checked" : ""}> ${esc(m.nom)}<small class="note"> · ${esc((m.postes || []).map((r) => intitule(r)).join(", "))}</small></label>`).join("") || '<p class="note">Personne d\'autre dans l\'équipe.</p>'}</div></fieldset>
-<p class="note" style="margin:8px 0 0">Les invités le voient dans leur agenda, sont prévenus sur leur téléphone (s'ils ont activé les notifications) et reçoivent un rappel la veille vers 18 h.</p>
+<fieldset class="mg-dest ag-rap-fs"><legend>Rappels sur le téléphone</legend>${choixRappelsR("ag-rap", e ? e.rappels || [-1] : [-1])}<p class="note" style="margin:0">Jusqu'à trois rappels, pour vous et pour chaque invité ; chacun peut choisir les siens dans la fiche de l'événement. Sans heure, le délai se compte à partir de 8 h.</p></fieldset>
+<p class="note" id="ag-note-inv" style="margin:8px 0 0">Les invités le voient dans leur agenda et sont prévenus sur leur téléphone s'ils ont activé les notifications.</p>
 <p id="ag-err" class="err" role="alert"></p>`,
     `<button class="btn" data-ferme>Annuler</button><button class="btn p" id="ag-ok">${e ? "Enregistrer" : "Ajouter à l'agenda"}</button>`,
     (dl) => {
@@ -11037,16 +11136,26 @@ function formAgR(A, e, pre) {
         ti.placeholder = EXEMPLES_AG_R[t] || "";
         if (t === "ferie") ti.setAttribute("list", "ag-fetes");
         else ti.removeAttribute("list");
+        // Un rendez-vous est pour soi seul ou pour les personnes choisies.
+        const rdv = t === "rendezvous";
+        ["tous", "postes"].forEach((x) => {
+          const r = $(`[name="ag-pour"][value="${x}"]`, dl);
+          r.closest("label").hidden = rdv;
+          if (rdv && r.checked) $('[name="ag-pour"][value="moi"]', dl).checked = true;
+        });
+        majPour();
       };
       const majPour = () => {
         const p = $('[name="ag-pour"]:checked', dl).value;
         $("#ag-postes", dl).hidden = p !== "postes";
         $("#ag-pers", dl).hidden = p !== "personnes";
+        $("#ag-note-inv", dl).hidden = p === "moi";
       };
       $("#ag-t", dl).addEventListener("change", majType);
       $$('[name="ag-pour"]', dl).forEach((r) => r.addEventListener("change", majPour));
       majType();
       majPour();
+      const lireRappels = lierRappelsR(dl, "ag-rap");
       $("#ag-ok", dl).onclick = (ev) =>
         agirDlgR(ev.currentTarget, $("#ag-err", dl), async () => {
           const titre = $("#ag-titre", dl).value.trim(), du = $("#ag-du", dl).value, au = $("#ag-au", dl).value;
@@ -11065,9 +11174,17 @@ function formAgR(A, e, pre) {
             p_heure_debut: hd || null, p_heure_fin: hd && hf ? hf : null, p_classe: $("#ag-cl", dl)?.value || null,
             p_visibilite: pour, p_postes: pour === "postes" ? lp : null, p_invites: pour === "personnes" ? li : null,
           }));
-          notifierPushR("evenement", r?.id);
+          // Rappels de l'événement (la base met « la veille à 18 h » par défaut) : pas de nouvelle notification aux invités.
+          const lr = lireRappels();
+          let rapOk = true;
+          if (r?.id && JSON.stringify(lr) !== JSON.stringify(rangerRappelsR(e ? e.rappels || [-1] : [-1]))) {
+            const rr = await j.sb.rpc("definir_rappels_evenement", { p_id: r.id, p_rappels: lr });
+            rapOk = !rr.error || absentBaseR(rr.error);
+          }
+          if (pour !== "moi") notifierPushR("evenement", r?.id);
           fermer();
-          toast(e ? "Événement modifié : les invités sont prévenus." : "Événement ajouté à l'agenda : les invités sont prévenus.");
+          const quoi = pour === "moi" ? (e ? "Modifié dans votre agenda" : "Ajouté à votre agenda") : e ? "Événement modifié : les invités sont prévenus" : "Événement ajouté à l'agenda : les invités sont prévenus";
+          toast(`${quoi}. ${rapOk ? `Rappels : ${texteRappelsR(lr).toLowerCase()}.` : "Les rappels n'ont pas pu être changés : réessayez depuis la fiche."}`);
           vueAgR().mois = du.slice(0, 7);
           relireAgR(true);
         });
