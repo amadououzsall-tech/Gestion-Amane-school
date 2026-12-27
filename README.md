@@ -243,9 +243,17 @@ La page Sécurité a une ligne « Application sur le téléphone » avec un bout
 - **Règle** : même le promoteur ne modifie pas le travail des autres postes. Il consulte tout, mais n'écrit plus dans les classes et les tarifs, les inscriptions et réinscriptions, les dossiers des apprenants (fiche, contacts, photo, abandon, changement de classe), l'emploi du temps, le programme, les clôtures et les observations des bulletins, le seuil et le message d'absence, les documents et les stages, les factures, l'agenda et l'ouverture de la nouvelle année ; il ne suspend pas l'accès d'une famille. La base le refuse même hors de l'appli.
 - **Ce qu'il garde** : tout ce qui sert à donner l'accès et à régler le centre : l'équipe (inviter, désactiver, attribuer ou retirer un poste), les délégations (accorder, valider, annuler), les coordonnées et règles du centre, la personnalisation, l'abonnement, le successeur, l'ouverture de l'espace familles, le WhatsApp du centre, les annonces à l'équipe et le journal.
 - **Il ne reçoit pas de délégation** : la base refuse d'en accorder une au promoteur et ignore celles qu'il aurait reçues avant ; il n'apparaît plus dans la liste des collègues à qui déléguer.
-- **Prendre un poste, ouvertement** (menu « Équipe », bouton « Mes postes ») : dans un petit centre où le promoteur dirige lui-même, il se donne le poste de directeur (ou un autre poste compatible) et en a aussitôt les fonctions, sous son nom ; toute l'équipe le voit dans l'Équipe et l'ajout figure au journal. Il retire le poste de la même façon quand il n'en a plus besoin.
+- **Pas de poste pour soi-même** : depuis l'étape 30, le promoteur ne se donne plus de poste (voir « Un poste, une personne » ci-dessous).
 - **Postes des membres** (menu « Équipe », bouton « Postes ») : la direction ajoute ou retire un poste à un membre, en plus de son poste principal ; les postes de direction sont attribués par le promoteur seulement, et les cumuls interdits (par exemple assistant(e) de direction et directeur, ou comptable et gestionnaire de stock) restent refusés.
 - **Centre public** : il n'a pas de promoteur ; la direction reste maîtresse du centre et rien ne change pour elle.
+
+## Un poste, une personne
+
+- **Règle** : personne ne s'attribue un poste, pas même le promoteur (ni la direction maîtresse d'un établissement public). Un poste est toujours confié par le promoteur ou la direction à une autre personne de l'équipe. Sans cette règle, le promoteur aurait pu se donner le poste de comptable, puis modifier ou annuler le travail du (de la) comptable. La base le refuse même hors de l'appli, avec le message « Vous ne pouvez pas vous attribuer vous-même un poste ».
+- **Ce qui reste possible** : confier un poste à une autre personne, retirer un poste, choisir son poste principal, et accorder des délégations (jamais à soi-même). La création du centre (le créateur reçoit son poste de promoteur, ou de directeur pour un établissement public) et le changement de promoteur ou de direction depuis la console Amane ne sont pas touchés.
+- **Petit centre** : le promoteur invite la personne qui dirige (menu « Équipe », « Inviter un membre ») ; chaque attribution est inscrite au journal, au nom de celui qui l'a faite.
+- **Ancien cumul** : un promoteur qui s'était donné un poste avant cette règle le garde jusqu'à ce qu'il le retire ; le bouton « Mes postes » de sa ligne ne sert plus qu'à ce retrait, puis disparaît.
+- **Espace familles** : les tables internes des connexions et des essais des familles ont aussi leur verrou de lignes (en plus de n'être lisibles par aucun compte), par précaution.
 
 ## Protection de la page et journal
 
