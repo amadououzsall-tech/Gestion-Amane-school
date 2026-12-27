@@ -6,13 +6,13 @@
 <script>/* Anti-cadre : la page refuse de s'afficher dans le cadre d'un autre site (protection contre le « clickjacking »). */(function(){if(window.self===window.top){var s=document.getElementById("anti-cadre");if(s)s.parentNode.removeChild(s)}else{try{window.top.location.replace(window.self.location.href)}catch(e){}}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://nykwnnstirqurdachjcd.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestion Amane School</title>
-<meta name="claude:search" content="Page d'accueil de l'application Gestion Amane School, logiciel de gestion pour écoles et centres de formation au Sénégal : apprenants, scolarité, reçus et caisse en FCFA. On y trouve l'animation dorée du logo, une vidéo guide d'une minute sur l'appli, les offres (un mois gratuit, puis Amane Pro à 21 400 FCFA par mois, 36 100 FCFA pour 2 mois ou 250 000 FCFA par an), des conseils d'utilisation et les coordonnées d'Amadou Ousmane Sall à Saint-Louis. Style sombre et doré, comme une page de lancement de produit.">
-<meta name="description" content="Gestion Amane School : inscriptions, scolarité, reçus et caisse de votre école ou centre de formation, dans une seule application. Un mois gratuit pour découvrir l'appli, puis Amane Pro. Montants en FCFA, espèces, Wave, Orange Money, virement et chèque.">
-<meta name="theme-color" content="#14120f">
-<meta property="og:title" content="Gestion Amane School">
-<meta property="og:description" content="Inscriptions, scolarité, reçus et caisse de votre centre de formation, dans une seule application. Un mois gratuit pour découvrir l'appli.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestion Amane School · Votre centre de formation, piloté en temps réel</title>
+<meta name="claude:search" content="Page d'accueil de Gestion Amane School, application de gestion pour écoles et centres de formation au Sénégal. Style sombre et doré, futuriste : aperçu animé du tableau de bord, explorateur des modules (scolarité, reçus, caisses et fonds, dépenses et paie, notes et bulletins, emploi du temps, appel, documents, stages, passage d'année, espace familles, relances WhatsApp, agenda, stock, messagerie, mode hors ligne, sauvegarde, délégations), explorateur des 9 rôles, espace familles sur téléphone, guide vidéo d'une minute, offres (un mois gratuit, puis Amane Pro à 21 400 FCFA par mois, 36 100 FCFA pour 2 mois ou 250 000 FCFA par an), questions fréquentes et coordonnées d'Amadou Ousmane Sall à Saint-Louis.">
+<meta name="description" content="Gestion Amane School réunit tout votre centre de formation dans une seule appli : inscriptions, scolarité, reçus, caisses et fonds, notes et bulletins, emploi du temps, appel, espace familles, relances WhatsApp. Sur ordinateur et téléphone, même sans réseau. Un mois gratuit.">
+<meta name="theme-color" content="#08080b">
+<meta property="og:title" content="Gestion Amane School · Votre centre de formation, piloté en temps réel">
+<meta property="og:description" content="Inscriptions, scolarité, caisses, notes, appel, familles : tout le centre dans une seule appli, sur ordinateur et téléphone. Un mois gratuit.">
 <meta property="og:image" content="media/amane-affiche.jpg">
 <link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="apple-touch-icon" href="media/icone-180.png">
@@ -23,700 +23,878 @@
 <meta name="application-name" content="Amane School">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#14120f;--bg2:#1c1915;--bg3:#25211b;--line:#3a342b;--ink:#f4ecdc;--muted:#bdb19a;--gold:#f5b700;--gold2:#e09a00;--noir:#16120a}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-img,video{max-width:100%;display:block}
+:root{
+  color-scheme:dark;
+  --noir:#08080b;--nuit:#0d0d12;--nuit2:#13131a;--verre:rgba(255,255,255,.035);--verre2:rgba(255,255,255,.06);
+  --bord:rgba(255,255,255,.08);--bord2:rgba(255,255,255,.14);
+  --texte:#f5f1e8;--doux:#b5ad9f;--pale:#7f786d;
+  --or:#f6c344;--or2:#ffe08a;--ambre:#e89a12;--cuivre:#b8740b;
+  --vif:#2ee6c5;--vif2:#14b8a6;--rouge:#ff6b6b;
+  --r:22px;--r2:14px;--ombre:0 30px 80px -30px rgba(0,0,0,.8);
+  --titre:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --corps:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --l:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--texte);font:16px/1.6 var(--corps);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.08;font-weight:800;letter-spacing:-.01em}
-h1{font-size:clamp(34px,4.6vw,54px);font-weight:900}
-h2{font-size:clamp(30px,3.6vw,46px)}
-h3{font-size:19px;line-height:1.25;font-weight:700}
-p{margin:0}
-.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin-inline:auto}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:62ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:6px 22px;border-radius:999px;font:700 16px/1.2 Montserrat,Arial,sans-serif;text-align:center;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn svg{width:18px;height:18px;flex:none}
-.btn.p{background:var(--gold);color:var(--noir)}
-.btn.p:hover{background:#ffc928}
-.btn.g{border-color:#5a5043;color:var(--ink);background:transparent}
-.btn.g:hover{border-color:var(--gold);color:var(--gold)}
-.btn.n{background:var(--noir);color:var(--gold)}
-.btn.n:hover{background:#000}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.btn.n:focus-visible{outline-color:var(--noir)}
-.ico{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.sur{font-weight:700;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+button{font:inherit;color:inherit}
+::selection{background:var(--or);color:#1a1300}
+:focus-visible{outline:2px solid var(--or2);outline-offset:3px;border-radius:8px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saut{position:fixed;left:16px;top:-60px;z-index:100;background:var(--or);color:#1a1300;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .2s}
+.saut:focus{top:12px}
+.in{width:min(var(--l),100% - 40px);margin-inline:auto}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-variant-numeric:tabular-nums}
 
-/* En-tête */
-.top{position:sticky;top:0;z-index:20;background:rgba(20,18,15,.92);border-bottom:1px solid #2a251e;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.top .in{display:flex;align-items:center;gap:20px;min-height:72px}
-.marque{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.marque img{width:76px;height:44px;object-fit:contain}
-.mot{display:grid;line-height:1;gap:4px}
-.mot b{font-weight:900;font-size:15px;letter-spacing:.02em}
-.pastille{display:inline-block;justify-self:start;background:var(--gold);color:var(--noir);font-weight:800;font-size:11px;letter-spacing:.32em;padding:3px 8px 3px 11px;border-radius:999px}
-.top nav{display:flex;gap:24px;margin-left:auto}
-.top nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap}
-.top nav a:hover{color:var(--gold)}
-.top .act{display:flex;gap:10px;align-items:center}
-.top .act .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
-@media(max-width:1120px){.top nav{display:none}.top .act{margin-left:auto}}
-@media(max-width:560px){.top .in{gap:12px}.top .act .g{display:none}.top .act .btn{font-size:14px;padding:0 14px}.mot b{font-size:13px}.marque img{width:62px;height:36px}}
-@media(max-width:374px){.mot{display:none}}
+/* ---------- Fond : aurores, grille et grain ---------- */
+.fond{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fond::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60vmax 40vmax at 78% -8%,rgba(246,195,68,.16),transparent 60%),
+  radial-gradient(50vmax 36vmax at -10% 18%,rgba(46,230,197,.07),transparent 60%),
+  radial-gradient(70vmax 50vmax at 50% 120%,rgba(232,154,18,.10),transparent 60%)}
+.fond::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grille-fond{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%)}
 
-/* Héros */
-.hero{background:radial-gradient(60% 70% at 72% 45%,rgba(245,183,0,.16),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(224,154,0,.08),transparent 70%),var(--bg);padding-top:clamp(36px,5vw,72px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
-.hero h1{margin:14px 0 20px}
-.pour{font-weight:600;color:var(--gold)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 18px}
-.essai{margin:0 0 22px;font-size:15px;line-height:1.9;color:var(--muted)}
-.essai b{display:inline-block;line-height:1.4;margin-right:6px;color:var(--noir);background:var(--gold);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
-.essai a{color:var(--gold);font-weight:700;text-underline-offset:3px}
-.modes{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.modes li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted)}
-.modes li:first-child{border-color:transparent;background:var(--bg3);color:var(--ink);font-weight:700}
-.ecran{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(245,183,0,.35);box-shadow:0 30px 90px rgba(245,183,0,.16),0 10px 30px rgba(0,0,0,.6);background:#2a2722;aspect-ratio:16/9}
-.ecran video{width:100%;height:100%;object-fit:cover}
-.media{position:relative}
-.son{position:absolute;right:14px;top:14px;min-height:44px;padding:0 16px;font-size:14px;background:rgba(20,18,15,.78);color:var(--ink);border:1px solid rgba(245,183,0,.5)}
-.son:hover{background:var(--gold);color:var(--noir)}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .media{order:-1}}
-@media(max-width:560px){.son{position:static;margin-top:12px}}
+/* ---------- Boutons ---------- */
+.btn{--h:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--h);padding:0 22px;border-radius:999px;font-weight:650;font-size:15.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;position:relative;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn.p{color:#1d1400;background:linear-gradient(135deg,var(--or2),var(--or) 45%,var(--ambre));box-shadow:0 10px 30px -8px rgba(246,195,68,.55),inset 0 1px 0 rgba(255,255,255,.55);overflow:hidden}
+.btn.p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 18px 44px -10px rgba(246,195,68,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.p:hover::after{transform:translateX(120%)}
+.btn.g{background:var(--verre2);border-color:var(--bord2);backdrop-filter:blur(10px)}
+.btn.g:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
+.btn.xl{--h:58px;padding:0 26px;font-size:16.5px}
+.btn.lecture{padding:0 10px 0 4px;background:none;border:0;gap:12px;font-size:15.5px}
+.btn.lecture .play{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--bord2);background:var(--verre2);transition:box-shadow .3s,border-color .3s,transform .3s}
+.btn.lecture .play svg{width:16px;height:16px;fill:var(--or2);stroke:none;margin-left:3px}
+.btn.lecture:hover .play{border-color:rgba(246,195,68,.6);box-shadow:0 0 0 6px rgba(246,195,68,.1),0 0 30px -4px rgba(246,195,68,.5);transform:scale(1.05)}
+.btn .fl{transition:transform .25s}
+.btn:hover .fl{transform:translateX(4px)}
+.lien{color:var(--or2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,224,138,.4)}
+.lien:hover{text-decoration-color:var(--or2)}
+
+/* ---------- En-tête ---------- */
+.top{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.top.fige{background:rgba(8,8,11,.72);backdrop-filter:blur(18px) saturate(140%);border-bottom-color:var(--bord)}
+.top .in{display:flex;align-items:center;gap:20px;height:76px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.marque img{width:52px;height:auto;filter:drop-shadow(0 4px 14px rgba(246,195,68,.35))}
+.marque b{display:block;font:800 15px/1 var(--titre);letter-spacing:.06em}
+.marque small{display:block;font:700 10px/1 var(--corps);letter-spacing:.42em;color:var(--or);margin-top:5px}
+.menu{display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--verre);border:1px solid var(--bord)}
+.menu a{padding:8px 14px;border-radius:999px;font-size:14px;color:var(--doux);text-decoration:none;transition:color .2s,background .2s}
+.menu a:hover{color:var(--texte)}
+.menu a.actif{color:var(--texte);background:rgba(255,255,255,.08)}
+.top .act{display:flex;gap:10px}
+.top .btn{--h:42px;padding:0 18px;font-size:14.5px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--bord2);background:var(--verre2);cursor:pointer;align-items:center;justify-content:center}
+.tiroir{display:none}
+
+/* ---------- Héros ---------- */
+.heros{padding:56px 0 40px;position:relative}
+.heros .in{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--verre2);border:1px solid var(--bord2);font-size:13.5px;color:var(--doux);text-decoration:none}
+.badge b{padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,var(--vif),var(--vif2));color:#022620;font-size:12px;letter-spacing:.02em}
+.badge:hover{color:var(--texte)}
+h1{font:800 clamp(40px,5.6vw,76px)/1.02 var(--titre);letter-spacing:-.035em;margin:22px 0 20px}
+.dore{background:linear-gradient(100deg,var(--or2) 0%,var(--or) 35%,#fff4cf 50%,var(--or) 65%,var(--ambre) 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 7s linear infinite}
+@keyframes reflet{to{background-position:-220% center}}
+.chapo{font-size:clamp(17px,1.5vw,19.5px);color:var(--doux);max-width:36em;margin:0 0 30px}
+.chapo b{color:var(--texte);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.garanties{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:var(--doux)}
+.garanties li{display:flex;align-items:center;gap:7px}
+.garanties .ico{width:17px;height:17px;color:var(--vif)}
+
+/* Tableau de bord animé (aperçu fictif) */
+.scene{position:relative;perspective:1400px}
+.pilote{position:relative;border-radius:24px;padding:1px;background:linear-gradient(160deg,rgba(255,224,138,.55),rgba(255,255,255,.08) 30%,rgba(46,230,197,.35) 100%);box-shadow:var(--ombre),0 0 120px -30px rgba(246,195,68,.35);transform:rotateY(-9deg) rotateX(5deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.scene:hover .pilote{transform:rotateY(-3deg) rotateX(2deg)}
+.fen{border-radius:23px;background:linear-gradient(180deg,rgba(22,22,30,.94),rgba(11,11,16,.96));overflow:hidden}
+.fen-tete{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bord);font-size:12.5px;color:var(--doux)}
+.fen-tete i{width:10px;height:10px;border-radius:50%;background:#3a3a46}
+.fen-tete i:first-child{background:#ff6159}.fen-tete i:nth-child(2){background:#ffbd2e}.fen-tete i:nth-child(3){background:#28c941}
+.fen-tete span{margin-left:8px}
+.direct{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:999px;background:rgba(46,230,197,.1);color:var(--vif);font-weight:600;font-size:11.5px}
+.direct::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--vif);box-shadow:0 0 0 0 rgba(46,230,197,.6);animation:pouls 1.8s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 9px rgba(46,230,197,0)}100%{box-shadow:0 0 0 0 rgba(46,230,197,0)}}
+.fen-corps{padding:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kpi{border-radius:16px;padding:14px;background:var(--verre);border:1px solid var(--bord)}
+.kpi small{display:block;font-size:11.5px;color:var(--pale);text-transform:uppercase;letter-spacing:.08em}
+.kpi strong{display:block;font:750 26px/1.15 var(--titre);letter-spacing:-.02em;margin-top:6px}
+.kpi em{font-style:normal;font-size:12px;color:var(--vif)}
+.kpi .barre{height:6px;border-radius:9px;background:rgba(255,255,255,.07);margin-top:10px;overflow:hidden}
+.kpi .barre i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--vif2),var(--vif));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.anneau{display:flex;align-items:center;gap:12px}
+.anneau svg{width:58px;height:58px;transform:rotate(-90deg)}
+.anneau circle{fill:none;stroke-width:7}
+.anneau .f{stroke:rgba(255,255,255,.08)}
+.anneau .v{stroke:url(#degOr);stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
+.courbe{grid-column:1/-1;padding:14px 14px 6px}
+.courbe svg{width:100%;height:84px}
+.courbe .l{fill:none;stroke:var(--or);stroke-width:2.2;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2.4s ease}
+.fil{grid-column:1/-1;list-style:none;margin:0;padding:6px 4px 2px;height:132px;overflow:hidden;position:relative;mask-image:linear-gradient(#000 70%,transparent)}
+.fil li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;font-size:13px;color:var(--doux);animation:entree .6s cubic-bezier(.2,.8,.2,1) both}
+.fil li b{color:var(--texte);font-weight:600}
+.fil li .pt{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(246,195,68,.12);color:var(--or);flex:none}
+.fil li .pt.v{background:rgba(46,230,197,.12);color:var(--vif)}
+.fil li .pt .ico{width:16px;height:16px}
+.fil li time{margin-left:auto;font-size:11.5px;color:var(--pale)}
+@keyframes entree{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.puce-flot{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:14px;font-size:13px;background:rgba(16,16,22,.82);border:1px solid var(--bord2);backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(0,0,0,.8);animation:flotte 6s ease-in-out infinite}
+.puce-flot b{font-weight:650}
+.puce-flot .ico{width:18px;height:18px;color:var(--or)}
+.puce-flot.a{top:-18px;left:-26px}
+.puce-flot.b{bottom:42px;right:-30px;animation-delay:-2s}
+.puce-flot.b .ico{color:var(--vif)}
+.puce-flot.c{top:46%;right:-40px;animation-delay:-4s}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+.legende{text-align:center;font-size:12px;color:var(--pale);margin:30px 0 0}
+
+/* ---------- Bandeau des nouveautés ---------- */
+.defile{border-block:1px solid var(--bord);background:rgba(255,255,255,.015);overflow:hidden;padding:16px 0;margin-top:30px}
+.defile .piste{display:flex;gap:40px;width:max-content;animation:defile 42s linear infinite}
+.defile:hover .piste{animation-play-state:paused}
+.defile span{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--titre);color:var(--doux);white-space:nowrap}
+.defile span::before{content:"";width:6px;height:6px;border-radius:2px;transform:rotate(45deg);background:var(--or)}
+.defile span.n{color:var(--texte)}
+.defile span.n::after{content:"Nouveau";font:700 10.5px var(--corps);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(46,230,197,.12);color:var(--vif)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+.bloc{padding:120px 0;position:relative}
+.tete{max-width:760px;margin:0 0 56px}
+.tete.c{margin-inline:auto;text-align:center}
+.sur{display:inline-flex;align-items:center;gap:10px;font:700 12.5px var(--corps);letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin:0 0 16px}
+.sur::before{content:"";width:22px;height:1px;background:currentColor}
+.tete.c .sur::after{content:"";width:22px;height:1px;background:currentColor}
+h2{font:780 clamp(32px,4vw,54px)/1.06 var(--titre);letter-spacing:-.03em;margin:0 0 18px}
+h3{font:700 19px/1.3 var(--titre);letter-spacing:-.01em;margin:0}
+.lead{font-size:18px;color:var(--doux);margin:0}
 
 /* Chiffres */
-.chiffres{background:var(--bg2);border-block:1px solid #2a251e;padding-block:clamp(32px,4vw,52px)}
-.chiffres .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.chiffres div{display:grid;gap:6px;align-content:start}
-.chiffres strong{font-size:clamp(44px,5vw,64px);line-height:1;font-weight:900;color:var(--gold)}
-.chiffres span{color:var(--muted);font-size:15px;max-width:24ch}
-.chiffres span b{color:var(--ink);font-weight:700}
-@media(max-width:760px){.chiffres .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border-radius:var(--r);overflow:hidden;background:var(--bord);border:1px solid var(--bord)}
+.chiffres div{background:var(--nuit);padding:30px 26px}
+.chiffres strong{display:block;font:800 clamp(40px,4.4vw,58px)/1 var(--titre);letter-spacing:-.04em}
+.chiffres span{display:block;margin-top:10px;color:var(--doux);font-size:15px}
+.chiffres span b{color:var(--texte)}
 
-/* En-têtes de section */
-.tete{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px);max-width:780px}
-.tete.c{margin-inline:auto;text-align:center;justify-items:center}
-.note{font-size:13.5px;color:#9a8f7b;margin-top:12px}
+/* Cartes en verre avec projecteur */
+.verre{position:relative;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--bord);overflow:hidden;isolation:isolate}
+.verre::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(246,195,68,.12),transparent 45%)}
+.verre:hover::before{opacity:1}
+
+/* Explorateur des modules */
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.onglets button{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;border:1px solid var(--bord2);background:var(--verre);cursor:pointer;font-weight:600;font-size:15px;color:var(--doux);transition:all .25s}
+.onglets button:hover{color:var(--texte);border-color:rgba(255,255,255,.26)}
+.onglets button[aria-selected="true"]{color:#1d1400;background:linear-gradient(135deg,var(--or2),var(--or));border-color:transparent;box-shadow:0 10px 26px -10px rgba(246,195,68,.6)}
+.onglets small{font-size:12px;opacity:.7}
+.groupe{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.groupe + .groupe{margin-top:16px}
+.js .groupe[hidden]{display:none}
+.groupe h3.g{grid-column:1/-1;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);margin:12px 0 0}
+.js .groupe h3.g{display:none}
+.module{padding:26px;display:flex;flex-direction:column;gap:12px;min-height:200px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.module:hover{transform:translateY(-4px);border-color:var(--bord2)}
+.module .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(246,195,68,.2),rgba(246,195,68,.04));color:var(--or2);border:1px solid rgba(246,195,68,.2)}
+.module.vif .ic{background:linear-gradient(145deg,rgba(46,230,197,.2),rgba(46,230,197,.04));color:var(--vif);border-color:rgba(46,230,197,.22)}
+.module p{margin:0;color:var(--doux);font-size:15px}
+.module .tag{position:absolute;top:22px;right:22px;font:700 10.5px var(--corps);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(46,230,197,.12);color:var(--vif)}
+.module.large{grid-column:span 2}
+.module.large > :not(.viz):not(.tag){max-width:56%}
+.viz{position:absolute;right:26px;top:26px;bottom:26px;width:36%;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--bord);padding:16px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--doux);overflow:hidden}
+.viz small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pale)}
+.viz .cols{flex:1;display:flex;align-items:flex-end;gap:7px;min-height:70px}
+.viz .cols i{flex:1;height:var(--h);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--or2),rgba(232,154,18,.35))}
+.viz .cols i.r{background:linear-gradient(180deg,#ff8a8a,rgba(255,107,107,.3))}
+.viz .mois{display:flex;gap:7px}.viz .mois span{flex:1;text-align:center;font-size:10px;color:var(--pale)}
+.viz .ln{display:grid;grid-template-columns:1fr 70px 34px;gap:8px;align-items:center}
+.viz .ln i{height:6px;border-radius:9px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.viz .ln i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:9px;background:linear-gradient(90deg,var(--vif2),var(--vif))}
+.viz .ln b{text-align:right;color:var(--texte);font-weight:650}
+.viz .tr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--bord)}
+.viz .tr:last-child{border:0;color:var(--texte);font-weight:700}
+.viz .pil{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--bord)}
+.viz .pil b{color:var(--texte)}
+.viz .av{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;align-content:center}
+.viz .av span{aspect-ratio:1;max-height:44px;border-radius:12px;display:grid;place-items:center;font:800 12px var(--titre);background:rgba(255,255,255,.05);border:1px solid var(--bord);color:var(--doux)}
+.viz .av span.o{background:linear-gradient(135deg,var(--or2),var(--ambre));color:#1d1400;border:0}
+.mini-liste{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding:0;list-style:none}
+.mini-liste li{font-size:12.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--bord);color:var(--doux)}
 
 /* Guide vidéo */
-.guide{background:radial-gradient(50% 55% at 50% 0,rgba(245,183,0,.11),transparent 70%),var(--bg)}
-.lecteur{max-width:1040px;margin-inline:auto}
-.cadre{position:relative}
-.lancer{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;border:0;border-radius:16px;background:linear-gradient(rgba(15,14,11,.15),rgba(15,14,11,.6));color:var(--ink);font:700 17px/1.3 Montserrat,Arial,sans-serif;cursor:pointer}
-.lancer .rond{display:grid;place-items:center;width:clamp(64px,9vw,92px);height:clamp(64px,9vw,92px);border-radius:50%;background:var(--gold);box-shadow:0 12px 44px rgba(245,183,0,.5);transition:transform .2s}
-.lancer:hover .rond{transform:scale(1.07)}
-.lancer .rond svg{width:38%;height:38%;fill:var(--noir);margin-left:6%}
-.lancer .lib{background:rgba(20,18,15,.88);padding:8px 18px;border-radius:999px;border:1px solid rgba(245,183,0,.45)}
-.lancer:focus-visible{outline-offset:-4px}
-.cadre.joue .lancer{display:none}
-@media(max-width:480px){.lancer .lib{font-size:14px;padding:6px 14px}}
-.lecteur video{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid rgba(245,183,0,.4);background:#0b0a08;box-shadow:0 30px 90px rgba(245,183,0,.12),0 10px 30px rgba(0,0,0,.6)}
-.lecteur .note{text-align:center}
-.chapitres{list-style:none;padding:0;margin:26px auto 0;max-width:1040px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.chapitres button{appearance:none;font:inherit;color:inherit;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-content:start;width:100%;height:100%;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid #2c271f;cursor:pointer;transition:border-color .2s,background .2s}
-.chapitres button:hover{border-color:#5a5043}
-.chapitres button[aria-current="true"]{border-color:var(--gold);background:rgba(245,183,0,.1)}
-.chapitres time{grid-row:span 2;font-variant-numeric:tabular-nums;font-weight:800;color:var(--gold);font-size:14px;padding-top:1px}
-.chapitres b{font-weight:700;font-size:15.5px;line-height:1.3}
-.chapitres span{color:var(--muted);font-size:14px;line-height:1.45}
-@media(max-width:900px){.chapitres{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.chapitres{grid-template-columns:minmax(0,1fr)}}
+.guide .in{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.guide .tete{grid-column:1/-1;margin-bottom:24px}
+.cadre{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--bord2);box-shadow:var(--ombre);background:#000;aspect-ratio:16/9}
+.cadre video{width:100%;height:100%;object-fit:cover}
+.lancer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;border:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));transition:opacity .3s}
+.cadre.joue .lancer{opacity:0;pointer-events:none}
+.rond{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--or2),var(--or));box-shadow:0 0 0 12px rgba(246,195,68,.18),0 20px 50px -10px rgba(246,195,68,.7);transition:transform .3s}
+.lancer:hover .rond{transform:scale(1.08)}
+.rond svg{width:30px;height:30px;fill:#1d1400;margin-left:5px}
+.lancer .lib{font:700 18px var(--titre);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.note{font-size:13px;color:var(--pale);margin:12px 0 0}
+.chapitres{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:2px;max-height:520px;overflow:auto}
+.chapitres button{width:100%;display:grid;grid-template-columns:52px 1fr;gap:2px 12px;text-align:left;padding:12px 14px;border:0;border-radius:14px;background:transparent;cursor:pointer;transition:background .2s}
+.chapitres button:hover{background:rgba(255,255,255,.05)}
+.chapitres button[aria-current="true"]{background:rgba(246,195,68,.1)}
+.chapitres button[aria-current="true"] time{color:var(--or)}
+.chapitres time{grid-row:span 2;font:600 13px var(--corps);color:var(--pale);padding-top:2px;font-variant-numeric:tabular-nums}
+.chapitres b{font-weight:650;font-size:15px}
+.chapitres span{font-size:13.5px;color:var(--doux)}
 
-/* Fonctionnalités */
-.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.carte{background:var(--bg2);border:1px solid #2c271f;border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}
-.carte>svg{width:40px;height:40px;padding:8px;border-radius:12px;background:rgba(245,183,0,.12);color:var(--gold)}
-.carte p{color:var(--muted);font-size:15.5px}
-.carte ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:7px}
-.carte li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.5;color:#dcd2bf}
-.carte li::before{content:"";position:absolute;left:3px;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
-@media(max-width:960px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grille{grid-template-columns:minmax(0,1fr)}}
+/* Rôles */
+.roles .in{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.puces button{padding:10px 16px;border-radius:999px;border:1px solid var(--bord2);background:var(--verre);cursor:pointer;font-weight:600;font-size:14.5px;color:var(--doux);transition:all .25s}
+.puces button:hover{color:var(--texte);border-color:rgba(255,255,255,.28)}
+.puces button[aria-pressed="true"]{color:var(--texte);border-color:rgba(246,195,68,.6);background:rgba(246,195,68,.12);box-shadow:inset 0 0 0 1px rgba(246,195,68,.3)}
+.fiche-role{padding:32px;min-height:420px}
+.fiche-role .haut{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.avatar{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:800 18px var(--titre);color:#1d1400;background:linear-gradient(135deg,var(--or2),var(--ambre));flex:none}
+.fiche-role .devise{font-size:17px;color:var(--doux);margin:14px 0 22px}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.deux-col h4{margin:0 0 10px;font:700 12.5px var(--corps);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.deux-col h4.v{color:var(--vif)}
+.deux-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.deux-col li{display:flex;gap:10px;font-size:14.5px;color:var(--doux)}
+.deux-col li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:2px;transform:rotate(45deg);background:var(--or)}
+.deux-col ul.v li::before{background:var(--vif)}
+.regle-role{margin:24px 0 0;padding:14px 16px;border-radius:14px;background:rgba(46,230,197,.06);border:1px solid rgba(46,230,197,.18);font-size:14px;color:var(--doux)}
+.regle-role b{color:var(--texte)}
+.js .fiche-role .contenu{animation:fondu .45s ease both}
+@keyframes fondu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* Caisse et reçus */
-.caisse{background:var(--bg2);border-block:1px solid #2a251e}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.duo .txt{display:grid;gap:16px;align-content:start}
-.duo .txt p{color:var(--muted)}
-.duo .txt p b{color:var(--ink)}
-.duo h3{font-size:clamp(22px,2.2vw,28px);font-weight:800}
-.etapes{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:0}
-.etapes li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:10px 0;position:relative}
-.etapes li::before{content:"";position:absolute;left:17px;top:38px;bottom:-10px;width:2px;background:var(--line)}
-.etapes li:last-child::before{display:none}
-.etapes em{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg3);border:1px solid #4a4237;color:var(--gold);font-weight:800;font-size:15px}
-.etapes li:last-child em{background:var(--gold);color:var(--noir);border-color:var(--gold)}
-.etapes strong{display:block;font-weight:700}
-.etapes span{color:var(--muted);font-size:15px}
-.encadre{margin-top:clamp(36px,5vw,56px);padding:22px 24px;border-radius:16px;border:1px solid rgba(245,183,0,.35);background:rgba(245,183,0,.07);display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
-.encadre svg{width:44px;height:44px;padding:10px;border-radius:12px;background:rgba(245,183,0,.14);color:var(--gold)}
-.encadre p{color:var(--muted)}
-.encadre b{color:var(--ink)}
-@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+/* Espace familles */
+.familles .in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.telephone{width:min(330px,100%);margin-inline:auto;border-radius:46px;padding:12px;background:linear-gradient(160deg,#2a2a33,#0c0c10);box-shadow:var(--ombre),0 0 0 1px rgba(255,255,255,.08),0 0 90px -20px rgba(46,230,197,.35);position:relative}
+.telephone::before{content:"";position:absolute;top:22px;left:50%;width:92px;height:26px;border-radius:20px;background:#000;transform:translateX(-50%);z-index:2}
+.ecran-tel{border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#101018,#0a0a0f);padding:56px 16px 20px;display:flex;flex-direction:column;gap:10px;min-height:600px}
+.ecran-tel .ctr{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--doux)}
+.ecran-tel .ctr i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:grid;place-items:center;font:800 12px var(--titre);color:#fff;font-style:normal}
+.ecran-tel .enfant{font:750 20px/1.2 var(--titre);margin:6px 0 2px}
+.ecran-tel .cls{font-size:13px;color:var(--pale);margin:0 0 6px}
+.c-tel{border-radius:18px;padding:14px;background:rgba(255,255,255,.04);border:1px solid var(--bord)}
+.c-tel small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--pale)}
+.c-tel strong{display:block;font:750 24px/1.2 var(--titre);margin-top:4px}
+.c-tel .barre{height:7px;border-radius:9px;background:rgba(255,255,255,.07);margin:10px 0 6px;overflow:hidden}
+.c-tel .barre i{display:block;height:100%;width:68%;border-radius:9px;background:linear-gradient(90deg,#1d4ed8,#60a5fa)}
+.c-tel p{margin:0;font-size:12.5px;color:var(--doux)}
+.ligne-tel{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px solid var(--bord)}
+.ligne-tel:last-child{border:0}
+.ligne-tel span{color:var(--doux)}
+.ok{color:var(--vif);font-weight:600}
+.deux-tel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.connexion{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.connexion span{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--verre2);border:1px solid var(--bord2);font-weight:600;font-size:14.5px}
+.connexion span i{font-style:normal;font:700 11px var(--corps);color:var(--or);letter-spacing:.06em}
+.connexion .plus{background:none;border:0;color:var(--pale);padding:10px 2px}
+.txt-fam{order:2}
+.coches{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-direction:column;gap:14px}
+.coches li{display:flex;gap:14px;color:var(--doux)}
+.coches li b{color:var(--texte);font-weight:600}
+.coches .ico{color:var(--vif);margin-top:2px}
 
-/* Rôles et sécurité */
-.roles .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.puces{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:24px 0 0}
-.puces li{padding:10px 16px;border-radius:12px;background:var(--bg3);border:1px solid #3a342b;font-weight:600;font-size:15px}
-.puces li.d{background:rgba(245,183,0,.14);border-color:rgba(245,183,0,.45);color:#ffd36a}
-.regles{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.regles li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px 20px;border-radius:14px;background:var(--bg2);border:1px solid #2c271f}
-.regles svg{width:28px;height:28px;color:var(--gold)}
-.regles b{display:block;margin-bottom:2px}
-.regles span{color:var(--muted);font-size:15px}
-@media(max-width:860px){.roles .in{grid-template-columns:minmax(0,1fr)}}
+/* Argent */
+.argent .grille-a{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.etape-a{padding:26px;display:flex;flex-direction:column;gap:12px}
+.etape-a em{font:800 13px var(--corps);font-style:normal;color:var(--or);letter-spacing:.1em}
+.etape-a p{margin:0;color:var(--doux);font-size:15px}
+.releve{margin-top:16px;padding:28px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.releve h3{font-size:24px;margin-bottom:10px}
+.releve p{margin:0;color:var(--doux)}
+.tab-rel{width:100%;border-collapse:collapse;font-size:14px}
+.tab-rel th{font:600 11.5px var(--corps);text-transform:uppercase;letter-spacing:.08em;color:var(--pale);text-align:left;padding:8px 10px;border-bottom:1px solid var(--bord)}
+.tab-rel td{padding:10px;border-bottom:1px solid var(--bord);color:var(--doux)}
+.tab-rel td:last-child,.tab-rel th:last-child{text-align:right}
+.tab-rel tr:last-child td{border:0;color:var(--texte);font-weight:650}
+.neg{color:var(--rouge)!important}
+
+/* Confiance */
+.confiance{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.conf{padding:26px;display:flex;flex-direction:column;gap:10px}
+.conf .ico{width:28px;height:28px;color:var(--or2)}
+.conf p{margin:0;color:var(--doux);font-size:15px}
 
 /* Démarrer */
-.demarrer{background:var(--bg2);border-block:1px solid #2a251e}
-.pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0;counter-reset:p}
-.pas li{counter-increment:p;padding:28px 24px;border-radius:16px;border:1px solid #2c271f;background:var(--bg);display:grid;gap:10px;align-content:start}
-.pas li::before{content:counter(p);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--noir);font-weight:900;font-size:22px}
-.pas p{color:var(--muted);font-size:15.5px}
-.bientot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;color:var(--muted);font-size:15px}
-.bientot b{color:var(--ink);margin-right:4px}
-.bientot span{border:1px dashed #5a5043;border-radius:999px;padding:5px 12px}
-@media(max-width:860px){.pas{grid-template-columns:minmax(0,1fr)}}
+.pas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.pas li{padding:30px;counter-increment:p}
+.pas li::after{content:"0" counter(p);position:absolute;right:22px;top:14px;font:800 64px/1 var(--titre);color:rgba(255,255,255,.05)}
+.pas p{margin:10px 0 0;color:var(--doux);font-size:15px}
+.installe{margin-top:16px;padding:22px 26px;display:flex;align-items:center;gap:18px}
+.installe .ico{width:30px;height:30px;color:var(--vif)}
+.installe p{margin:0;color:var(--doux)}
+.installe b{color:var(--texte)}
 
 /* Offres */
-.offres{background:radial-gradient(55% 60% at 70% 30%,rgba(245,183,0,.09),transparent 70%),var(--bg)}
-.formules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;max-width:1180px;margin-inline:auto}
-.formule{border-radius:20px;padding:clamp(24px,3vw,36px);background:var(--bg2);border:1px solid #2c271f;display:flex;flex-direction:column;gap:20px}
-.formule.pro{border-color:rgba(245,183,0,.6);background:linear-gradient(160deg,rgba(245,183,0,.14),rgba(245,183,0,.02) 55%),var(--bg2);box-shadow:0 30px 80px rgba(245,183,0,.1)}
-.formule .nom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.formule h3{font-size:clamp(24px,2.4vw,30px);font-weight:900}
-.etiquette{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--bg3);color:var(--muted);border:1px solid #3a342b}
-.pro .etiquette{background:var(--gold);color:var(--noir);border-color:var(--gold)}
-.formule>p{color:var(--muted)}
-.prix{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.prix strong{font-size:clamp(36px,3.4vw,46px);font-weight:900;line-height:1;white-space:nowrap}
-.prix strong small{font-size:.48em;font-weight:800}
-.prix span{color:var(--muted);font-weight:600;font-size:17px}
-.inclus{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.inclus li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px}
-.inclus svg{width:22px;height:22px;color:var(--gold);margin-top:1px}
-.formule .btn{margin-top:auto;align-self:stretch;text-align:center;justify-content:center}
-.formule.souple{border-color:#4a4134}
-.eco{align-self:flex-start;font-size:14px;font-weight:800;color:#ffd36a;background:rgba(245,183,0,.12);border:1px solid rgba(245,183,0,.35);padding:5px 12px;border-radius:999px;margin:-8px 0 0}
-.eco.calme{color:var(--muted);background:transparent;border-color:transparent;padding-inline:0;font-weight:600}
-.duree{border:0;margin:0;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;background:rgba(15,14,11,.75);border:1px solid var(--line);position:relative}
-.duree input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.duree label{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;cursor:pointer;transition:background .2s,color .2s}
-.duree label b{font-weight:800;font-size:15.5px}
-.duree label span{font-size:12.5px;color:var(--muted);font-weight:600}
-.duree label:hover{background:var(--bg3)}
-.duree input:checked+label{background:var(--gold);color:var(--noir)}
-.duree input:checked+label span{color:#4a3a10}
-.duree input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
-.souple .d2,.souple:has(#duree-2:checked) .d1{display:none}
-.souple:has(#duree-2:checked) .d2{display:flex}
-.souple:has(#duree-2:checked) p.d2{display:block}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.moyens{display:flex;align-items:center;justify-content:center;gap:14px 22px;flex-wrap:wrap;margin:30px auto 0;max-width:1180px}
-.moyens>p{color:var(--muted);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-.moyen{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
-.moyen b{display:block;font-size:16px}
-.moyen small{color:var(--muted);font-size:13.5px}
-.moyen small a{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
-.moyen .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff;flex:none}
-.logo.wave{background:#1dc8f2;color:#062a3a}
-.logo.om{background:#ff7900;color:#1a0d00}
-@media(max-width:980px){.formules{grid-template-columns:minmax(0,1fr);max-width:620px}}
-@media(max-width:440px){.moyen{width:100%}.moyens>p{width:100%;text-align:center}}
-/* Avantages et conseils */
-.conseils{background:var(--bg2);border-block:1px solid #2a251e}
-.conseils .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:start}
-.conseils h2{font-size:clamp(28px,3vw,40px);margin-top:12px}
-.avantages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:26px 0 0}
-.avantages li{padding:20px;border-radius:14px;background:var(--bg);border:1px solid #2c271f;display:grid;gap:8px;align-content:start}
-.avantages svg{width:36px;height:36px;padding:7px;border-radius:10px;background:rgba(245,183,0,.12);color:var(--gold)}
-.avantages b{font-weight:700;line-height:1.3}
-.avantages span{color:var(--muted);font-size:14.5px;line-height:1.5}
-.astuces{list-style:none;counter-reset:a;padding:0;margin:26px 0 0;display:grid}
-.astuces li{counter-increment:a;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid #2f2a22}
-.astuces li:last-child{border-bottom:1px solid #2f2a22}
-.astuces li::before{content:counter(a);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(245,183,0,.55);color:var(--gold);font-weight:800}
-.astuces b{display:block;line-height:1.35;margin-bottom:3px}
-.astuces span{color:var(--muted);font-size:15px}
-@media(max-width:980px){.conseils .in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.avantages{grid-template-columns:minmax(0,1fr)}}
+.formules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.formule{padding:32px;display:flex;flex-direction:column;gap:16px}
+.formule .nom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.etiquette{font:700 11px var(--corps);letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--doux)}
+.formule .prix strong{display:block;font:800 46px/1 var(--titre);letter-spacing:-.035em}
+.formule .prix strong small{font:700 16px var(--corps);letter-spacing:0;color:var(--doux);margin-left:4px}
+.formule .prix > span{display:block;color:var(--doux);margin-top:8px;font-size:14.5px}
+.formule > p{margin:0;color:var(--doux);font-size:15px}
+.eco{margin:0;font-size:14px;font-weight:650;color:var(--vif)}
+.eco.calme{color:var(--pale);font-weight:500}
+.inclus{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.inclus li{display:flex;gap:10px;font-size:14.5px;color:var(--doux)}
+.inclus .ico{width:18px;height:18px;color:var(--or);margin-top:2px}
+.formule .btn{width:100%}
+.formule.pro{background:linear-gradient(180deg,rgba(246,195,68,.12),rgba(246,195,68,.02));border-color:rgba(246,195,68,.4);box-shadow:0 0 0 1px rgba(246,195,68,.15),0 30px 80px -30px rgba(246,195,68,.35)}
+.formule.pro .etiquette{background:linear-gradient(135deg,var(--or2),var(--or));color:#1d1400}
+.duree{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--bord);margin:0;min-width:0}
+.duree input{position:absolute;opacity:0;pointer-events:none}
+.duree label{flex:1;text-align:center;padding:8px 10px;border-radius:999px;cursor:pointer;font-size:13.5px;color:var(--doux);transition:all .25s}
+.duree label b{display:block;font-weight:650;color:var(--texte)}
+.duree input:checked + label{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--bord2)}
+.duree input:focus-visible + label{outline:2px solid var(--or2);outline-offset:2px}
+.souple .d2{display:none}
+.souple:has(#duree-2:checked) .d2{display:block}
+.souple:has(#duree-2:checked) .d1{display:none}
+.moyens{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;margin:34px 0 0;color:var(--doux);font-size:14.5px}
+.moyen{display:flex;align-items:center;gap:12px}
+.logo-p{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 14px var(--titre)}
+.logo-p.wave{background:#1dc8f2;color:#03263a}
+.logo-p.om{background:#ff7900;color:#1a0a00;font-size:12px}
+.moyen b{display:block;color:var(--texte)}
+.moyen small{font-size:13px}
 
-/* Appel */
-.appel{background:linear-gradient(135deg,#ffc928 0,var(--gold) 45%,var(--gold2) 100%);color:var(--noir)}
-.appel .in{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:28px;align-items:center}
-.appel h2{font-weight:900}
-.appel p{margin-top:12px;font-size:18px;font-weight:500;max-width:56ch}
-.appel .ctas{margin:0;justify-content:flex-end}
-.appel .lien{font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:48px;display:inline-flex;align-items:center;padding:0 8px}
-@media(max-width:760px){.appel .in{grid-template-columns:minmax(0,1fr)}.appel .ctas{justify-content:flex-start}}
+/* FAQ */
+.faq{max-width:860px;margin-inline:auto;display:flex;flex-direction:column;gap:10px}
+.faq details{border-radius:18px;background:var(--verre);border:1px solid var(--bord);transition:border-color .25s,background .25s}
+.faq details[open]{border-color:var(--bord2);background:rgba(255,255,255,.05)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;display:flex;align-items:center;gap:16px;font:650 17px var(--titre)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";margin-left:auto;width:12px;height:12px;border-right:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq details p{margin:0;padding:0 24px 22px;color:var(--doux)}
+
+/* Appel final */
+.final{border-radius:32px;padding:64px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,rgba(246,195,68,.22),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(246,195,68,.3);overflow:hidden;position:relative}
+.final h2{font-size:clamp(32px,3.6vw,50px)}
+.final p{color:var(--doux);font-size:18px;margin:0 0 28px}
+.final .film{border-radius:22px;overflow:hidden;border:1px solid var(--bord2);box-shadow:var(--ombre);position:relative;aspect-ratio:16/9;background:#000}
+.final .film video{width:100%;height:100%;object-fit:cover}
+.son{position:absolute;right:12px;bottom:12px;--h:38px;font-size:13px;padding:0 14px}
 
 /* Contact */
-.contact{background:radial-gradient(55% 80% at 90% 10%,rgba(245,183,0,.12),transparent 70%),var(--bg)}
-.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.contact .txt{display:grid;gap:16px}
-.fiche{border-radius:20px;padding:clamp(24px,3vw,36px);background:var(--bg2);border:1px solid rgba(245,183,0,.45);display:grid;gap:24px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
-.qui{display:flex;align-items:center;gap:16px}
-.initiales{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--noir);font-weight:900;font-size:21px;letter-spacing:.02em}
-.qui b{display:block;font-size:clamp(20px,2vw,24px);font-weight:800;line-height:1.2}
-.qui div span{color:var(--muted);font-size:15px}
-.coord{list-style:none;padding:0;margin:0;display:grid;gap:16px}
-.coord li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
-.coord svg{width:44px;height:44px;padding:10px;border-radius:12px;background:rgba(245,183,0,.12);color:var(--gold)}
-.coord small{display:block;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;line-height:1.3}
-.coord a,.coord p{font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
-.coord a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
-.coord .deux{display:flex;flex-wrap:wrap;gap:2px 18px}
-.fiche .ctas{margin:0}
-.fiche .ctas .btn{flex:1 1 180px}
-@media(max-width:860px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+.contact .in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.carte-contact{padding:32px}
+.qui{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.initiales{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font:800 20px var(--titre);color:#1d1400;background:linear-gradient(135deg,var(--or2),var(--ambre))}
+.qui b{display:block;font:700 19px var(--titre)}
+.qui span{color:var(--doux);font-size:14.5px}
+.coord{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:14px}
+.coord li{display:flex;gap:14px;align-items:flex-start}
+.coord .ico{color:var(--or);margin-top:3px}
+.coord small{display:block;font-size:12px;color:var(--pale);text-transform:uppercase;letter-spacing:.08em}
+.coord a{text-decoration:none}
+.coord a:hover{color:var(--or2)}
+.coord .deux{display:flex;flex-wrap:wrap;gap:4px 16px}
+.coord p{margin:0}
 
-/* Pied */
-footer{background:#0f0e0b;padding-top:clamp(40px,5vw,64px);padding-bottom:40px;border-top:1px solid #2a251e}
-footer .in{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:40px;align-items:center}
-footer img{width:100%;max-width:280px;height:auto}
-footer nav{display:flex;flex-wrap:wrap;gap:12px 26px}
-footer nav a{text-decoration:none;color:var(--muted);font-weight:600}
-footer nav a:hover{color:var(--gold)}
-footer address{font-style:normal;margin-top:20px;color:var(--ink);font-size:15px;line-height:1.7}
-footer address a{text-decoration:none;color:var(--gold);font-weight:600}
-footer address a:hover{text-decoration:underline}
-footer small{display:block;margin-top:16px;color:#8a806e;font-size:13.5px;line-height:1.6}
-@media(max-width:700px){footer .in{grid-template-columns:minmax(0,1fr)}footer img{max-width:220px}}
+/* Pied de page */
+footer{padding:64px 0 110px;border-top:1px solid var(--bord);margin-top:40px}
+footer .in{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start}
+footer img{width:150px;height:auto;opacity:.95}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:18px}
+footer nav a{color:var(--doux);text-decoration:none;font-size:14.5px}
+footer nav a:hover{color:var(--texte)}
+footer address{font-style:normal;color:var(--doux);font-size:14.5px;margin-bottom:14px}
+footer address a{text-decoration:none}
+footer small{color:var(--pale);font-size:13px;line-height:1.7}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chapitres button,.lancer .rond{transition:none}}
-</style>
-<style id="habillage">
-/* =====================================================================
-   Habillage premium : uniquement du style, aucun contenu modifié.
-   ===================================================================== */
-:root{
-  --bg:#0d0b08;--bg2:#15120d;--bg3:#201b14;--line:#2e281f;--ink:#f7f0e1;--muted:#b3a78f;
-  --gold:#f5b700;--gold2:#e09a00;--gold3:#ffd76a;
-  --verre:rgba(255,236,190,.035);--bord:rgba(255,226,160,.09);--bord2:rgba(245,183,0,.38);
-  --grad-or:linear-gradient(135deg,#ffe08a 0%,#f5b700 42%,#d98e00 100%);
-  --ombre:0 1px 0 rgba(255,236,190,.06) inset,0 24px 60px -24px rgba(0,0,0,.8);
-  --ease:cubic-bezier(.22,1,.36,1);
-  --f-titre:"Bricolage Grotesque",Montserrat,"Segoe UI",sans-serif;
-  --f-texte:Inter,Montserrat,"Segoe UI",Arial,sans-serif;
+/* Barre d'action sur téléphone */
+.barre-mob{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:20px;background:rgba(16,16,22,.88);border:1px solid var(--bord2);backdrop-filter:blur(18px);box-shadow:0 20px 50px -10px rgba(0,0,0,.8);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.barre-mob.vue{transform:none}
+.barre-mob p{margin:0;font-size:13px;color:var(--doux);line-height:1.3}
+.barre-mob p b{display:block;color:var(--texte);font-size:14.5px}
+.barre-mob .btn{--h:44px;margin-left:auto;padding:0 18px;font-size:14.5px}
+
+/* Apparition au défilement */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.vu{opacity:1;transform:none}
+
+/* ---------- Adaptation aux écrans ---------- */
+@media (max-width:1100px){
+  .menu{display:none}
+  .burger{display:inline-flex}
+  .top .act .btn.g{display:none}
+  .tiroir{position:fixed;inset:76px 12px auto 12px;z-index:49;padding:12px;border-radius:20px;background:rgba(14,14,20,.96);border:1px solid var(--bord2);backdrop-filter:blur(18px);box-shadow:var(--ombre)}
+  .tiroir.ouvert{display:block}
+  .tiroir a{display:block;padding:14px 16px;border-radius:12px;text-decoration:none;font-weight:600}
+  .tiroir a:hover{background:rgba(255,255,255,.06)}
+  .tiroir .btn{display:flex;margin-top:8px}
+  .heros .in{grid-template-columns:1fr;gap:70px}
+  .scene{max-width:620px;margin-inline:auto;width:100%}
+  .groupe{grid-template-columns:repeat(2,1fr)}
+  .guide .in,.roles .in,.familles .in,.contact .in{grid-template-columns:1fr}
+  .txt-fam{order:0}
+  .argent .grille-a{grid-template-columns:repeat(2,1fr)}
+  .confiance{grid-template-columns:repeat(2,1fr)}
+  .formules{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .final{grid-template-columns:1fr;padding:44px}
 }
-body{font-family:var(--f-texte);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;letter-spacing:-.005em;background:var(--bg)}
-body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.3;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-::selection{background:var(--gold);color:var(--noir)}
-h1,h2,h3{font-family:var(--f-titre);letter-spacing:-.025em;font-optical-sizing:auto}
-h1{font-size:clamp(38px,5.2vw,68px);font-weight:800;line-height:1.02;letter-spacing:-.035em;
-  background:linear-gradient(180deg,#fffaf0 0%,#f4e6c6 55%,#d9b25a 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
-h3{letter-spacing:-.015em}
-.lead{color:var(--muted);line-height:1.65;text-wrap:pretty}
-
-/* Surtitres en pastille */
-.sur{display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:12px;letter-spacing:.18em;padding:7px 14px 7px 12px;border-radius:999px;
-  background:rgba(245,183,0,.08);border:1px solid rgba(245,183,0,.28);color:var(--gold3)}
-.sur::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,183,0,.18),0 0 12px var(--gold)}
-.tete.c .sur{justify-self:center}
-
-/* Boutons */
-.btn{font-family:var(--f-texte);font-weight:650;letter-spacing:-.005em;isolation:isolate;overflow:hidden;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s,color .25s,border-color .25s}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.p{position:relative;background:var(--grad-or);color:#1a1205;border:1px solid rgba(255,230,150,.6);
-  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -2px 0 rgba(120,70,0,.25) inset,0 10px 30px -8px rgba(245,183,0,.65),0 0 0 1px rgba(245,183,0,.15)}
-.btn.p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
-.btn.p:hover{background:var(--grad-or);transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -10px rgba(245,183,0,.8),0 0 0 4px rgba(245,183,0,.14)}
-.btn.p:hover::after{transform:translateX(120%)}
-.btn.g{background:rgba(255,240,210,.04);border:1px solid rgba(255,226,160,.18);color:var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
-.btn.g:hover{background:rgba(245,183,0,.1);border-color:rgba(245,183,0,.6);color:var(--gold3);transform:translateY(-2px)}
-.btn.n{background:#0d0b08;color:var(--gold3);box-shadow:0 14px 34px -12px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.08) inset}
-.btn.n:hover{background:#000;transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(0,0,0,.8)}
-
-/* En-tête verre */
-.top{background:rgba(13,11,8,.62);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,226,160,.07)}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,183,0,.45),transparent);opacity:.6}
-.top nav{gap:4px;padding:5px;border-radius:999px;background:rgba(255,240,210,.035);border:1px solid rgba(255,226,160,.08)}
-.top nav a{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:550;transition:background .25s,color .25s}
-.top nav a:hover{color:var(--ink);background:rgba(245,183,0,.1)}
-.pastille{background:var(--grad-or);box-shadow:0 0 18px -4px rgba(245,183,0,.7)}
-.mot b{font-family:var(--f-titre);letter-spacing:.04em}
-
-/* Héros */
-.hero{position:relative;overflow:hidden;padding-bottom:clamp(64px,8vw,120px);
-  background:radial-gradient(55% 65% at 75% 40%,rgba(245,183,0,.2),transparent 70%),radial-gradient(35% 45% at 5% 95%,rgba(224,154,0,.1),transparent 70%),radial-gradient(80% 60% at 50% -10%,rgba(255,215,106,.07),transparent 60%),var(--bg)}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,226,160,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,226,160,.05) 1px,transparent 1px);background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(70% 70% at 60% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(70% 70% at 60% 40%,#000 20%,transparent 75%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
-.hero .in{position:relative;z-index:1}
-.pour{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 12px;border-radius:999px;font-size:14px;
-  background:rgba(255,240,210,.04);border:1px solid rgba(255,226,160,.14);color:var(--ink);font-weight:550}
-.pour::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,183,0,.18),0 0 14px var(--gold);animation:respire 2.4s ease-in-out infinite}
-.hero h1{margin:22px 0 22px}
-.hero .lead{font-size:clamp(17px,1.45vw,19.5px)}
-.essai b{background:var(--grad-or);box-shadow:0 6px 18px -8px rgba(245,183,0,.8)}
-.modes li{background:rgba(255,240,210,.025);border-color:rgba(255,226,160,.1);font-size:13.5px;font-weight:550;transition:border-color .25s,color .25s}
-.modes li:hover{border-color:rgba(245,183,0,.45);color:var(--ink)}
-.modes li:first-child{background:rgba(245,183,0,.14);color:var(--gold3);border-color:rgba(245,183,0,.3)}
-.media{perspective:1600px}
-.media::before{content:"";position:absolute;inset:8% 6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(245,183,0,.45),transparent);filter:blur(50px);animation:respire 7s ease-in-out infinite}
-.ecran{border-radius:22px;border:1px solid transparent;
-  background:linear-gradient(#1a1610,#1a1610) padding-box,linear-gradient(140deg,rgba(255,224,138,.9),rgba(245,183,0,.15) 40%,rgba(255,226,160,.06) 60%,rgba(245,183,0,.6)) border-box;
-  box-shadow:0 0 0 8px rgba(255,240,210,.025),0 50px 120px -30px rgba(245,183,0,.35),0 30px 60px -20px rgba(0,0,0,.9);
-  transform:rotateY(-7deg) rotateX(3deg);transition:transform 1s var(--ease)}
-.media:hover .ecran{transform:rotateY(0) rotateX(0)}
-.son{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(13,11,8,.6);border-color:rgba(255,226,160,.25)}
-.son:hover{background:var(--grad-or);color:#1a1205;transform:none}
-@keyframes respire{50%{opacity:.6;transform:scale(1.08)}}
-@media(max-width:860px){.ecran{transform:none}}
-
-/* Chiffres */
-.chiffres{background:linear-gradient(180deg,var(--bg),var(--bg2));border-block:1px solid var(--bord)}
-.chiffres .in{gap:0}
-.chiffres div{padding:8px clamp(14px,2.4vw,32px);border-left:1px solid var(--bord)}
-.chiffres div:first-child{border-left:0;padding-left:0}
-.chiffres strong{font-family:var(--f-titre);font-size:clamp(52px,6vw,84px);font-weight:800;letter-spacing:-.05em;
-  background:linear-gradient(180deg,#ffe8a8,#f5b700 60%,#b87800);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 24px rgba(245,183,0,.25))}
-@media(max-width:760px){.chiffres .in{gap:28px 0}.chiffres div:nth-child(odd){border-left:0;padding-left:0}}
-
-/* Cartes génériques : verre + bord dégradé + survol */
-.carte,.regles li,.avantages li,.pas li,.chapitres button,.formule,.moyen,.fiche{
-  background:linear-gradient(180deg,#17140f,#120f0b) padding-box,linear-gradient(180deg,rgba(255,226,160,.16),rgba(255,226,160,.04)) border-box;
-  border:1px solid transparent;box-shadow:var(--ombre);transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .4s}
-.carte:hover,.regles li:hover,.avantages li:hover,.pas li:hover{transform:translateY(-4px);
-  background:linear-gradient(180deg,#1b170f,#130f0b) padding-box,linear-gradient(180deg,rgba(245,183,0,.6),rgba(245,183,0,.08)) border-box;
-  box-shadow:0 1px 0 rgba(255,236,190,.08) inset,0 30px 60px -28px rgba(245,183,0,.35)}
-.carte{border-radius:20px;padding:28px;gap:12px}
-.carte>svg,.avantages svg,.coord svg,.encadre svg{background:linear-gradient(145deg,rgba(245,183,0,.24),rgba(245,183,0,.06));border:1px solid rgba(245,183,0,.3);box-shadow:0 8px 24px -10px rgba(245,183,0,.6)}
-.carte>svg{width:46px;height:46px;padding:10px;border-radius:14px;margin-bottom:6px}
-.carte h3{font-size:20px}
-.carte li{color:#d8ceba}
-.carte li::before{background:var(--grad-or);box-shadow:0 0 8px rgba(245,183,0,.6)}
-
-/* Guide vidéo */
-.guide{background:radial-gradient(50% 50% at 50% 0,rgba(245,183,0,.14),transparent 70%),var(--bg)}
-.lecteur video{border-radius:22px;border-color:rgba(255,226,160,.22);box-shadow:0 0 0 8px rgba(255,240,210,.025),0 60px 140px -40px rgba(245,183,0,.35),0 30px 60px -20px rgba(0,0,0,.9)}
-.lancer{border-radius:22px;background:radial-gradient(circle at center,rgba(13,11,8,.05),rgba(13,11,8,.6))}
-.lancer .rond{background:var(--grad-or);box-shadow:0 0 0 12px rgba(245,183,0,.14),0 0 0 26px rgba(245,183,0,.06),0 20px 50px rgba(245,183,0,.55);animation:pulse 2.6s var(--ease) infinite}
-.lancer .lib{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(13,11,8,.6);border-color:rgba(255,226,160,.22)}
-@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(245,183,0,.1),0 0 0 36px rgba(245,183,0,.03),0 20px 50px rgba(245,183,0,.55)}}
-.chapitres button{border-radius:16px}
-.chapitres button:hover{background:linear-gradient(180deg,rgba(255,240,210,.06),rgba(255,240,210,.02)) padding-box,linear-gradient(180deg,rgba(255,226,160,.35),rgba(255,226,160,.06)) border-box}
-.chapitres button[aria-current="true"]{background:linear-gradient(180deg,rgba(245,183,0,.16),rgba(245,183,0,.04)) padding-box,var(--grad-or) border-box;box-shadow:0 18px 40px -20px rgba(245,183,0,.6)}
-
-/* Sections alternées */
-.caisse,.demarrer,.conseils{background:radial-gradient(60% 50% at 50% 0,rgba(245,183,0,.06),transparent 70%),var(--bg2);border-block:1px solid var(--bord)}
-.duo .txt{padding:clamp(22px,3vw,34px);border-radius:22px;background:linear-gradient(180deg,#19150f,var(--bg2)) padding-box,linear-gradient(180deg,rgba(255,226,160,.14),transparent 80%) border-box;border:1px solid transparent}
-.etapes li::before{background:linear-gradient(var(--gold),rgba(245,183,0,.1))}
-.etapes em{background:#1b1711;border-color:rgba(245,183,0,.4);font-family:var(--f-titre)}
-.etapes li:last-child em{background:var(--grad-or);box-shadow:0 0 20px -4px rgba(245,183,0,.8)}
-.encadre{border-radius:20px;background:linear-gradient(110deg,#231c0c,#15120d) padding-box,linear-gradient(110deg,rgba(245,183,0,.6),rgba(245,183,0,.1)) border-box;border:1px solid transparent}
-.puces li{background:rgba(255,240,210,.035);border-color:rgba(255,226,160,.12);border-radius:999px;font-size:14.5px;transition:border-color .25s,transform .35s var(--ease)}
-.puces li:hover{border-color:rgba(245,183,0,.5);transform:translateY(-2px)}
-.puces li.d{background:rgba(245,183,0,.14);border-color:rgba(245,183,0,.5)}
-.regles li{border-radius:18px;padding:20px 22px}
-.pas li{border-radius:20px;padding:32px 28px}
-.pas li::before{background:var(--grad-or);font-family:var(--f-titre);box-shadow:0 0 0 8px rgba(245,183,0,.08),0 12px 30px -8px rgba(245,183,0,.7)}
-.bientot span{border-color:rgba(255,226,160,.2);background:rgba(255,240,210,.02)}
-.avantages li{border-radius:18px}
-
-/* Offres */
-.offres{background:radial-gradient(50% 55% at 50% 45%,rgba(245,183,0,.12),transparent 70%),var(--bg)}
-.formules{gap:22px;align-items:center}
-.formule{border-radius:26px}
-.formule.souple{background:linear-gradient(180deg,#1a160f,#13100b) padding-box,linear-gradient(180deg,rgba(255,226,160,.28),rgba(255,226,160,.05)) border-box}
-.formule.pro{position:relative;padding-block:clamp(32px,3.6vw,46px);
-  background:radial-gradient(120% 70% at 50% 0,rgba(245,183,0,.2),transparent 60%) padding-box,linear-gradient(180deg,#1d1810,#14110c) padding-box,linear-gradient(160deg,#ffe08a,#f5b700 30%,rgba(245,183,0,.15) 65%,#e09a00) border-box;
-  box-shadow:0 0 0 1px rgba(245,183,0,.1),0 50px 120px -40px rgba(245,183,0,.55),0 30px 60px -30px rgba(0,0,0,.9)}
-.formule.pro:hover{transform:translateY(-6px)}
-.formule h3{font-size:clamp(22px,2.1vw,27px);font-weight:750}
-.prix strong{font-family:var(--f-titre);letter-spacing:-.04em;font-size:clamp(40px,3.8vw,54px)}
-.pro .prix strong{background:linear-gradient(180deg,#fff3c8,#f5b700);-webkit-background-clip:text;background-clip:text;color:transparent}
-.etiquette{font-size:11px;background:rgba(255,240,210,.05);border-color:rgba(255,226,160,.14)}
-.pro .etiquette{background:var(--grad-or);box-shadow:0 0 20px -4px rgba(245,183,0,.8)}
-.inclus svg{background:rgba(245,183,0,.14);border-radius:50%;padding:3px}
-.duree{background:rgba(0,0,0,.35);border-color:rgba(255,226,160,.12)}
-.duree input:checked+label{background:var(--grad-or);box-shadow:0 8px 20px -8px rgba(245,183,0,.8)}
-.moyen{border-radius:18px}
-@media(min-width:981px){.formule.pro{transform:scale(1.04)}.formule.pro:hover{transform:scale(1.04) translateY(-6px)}}
-
-/* Avantages et conseils */
-.astuces li{border-color:rgba(255,226,160,.08);transition:padding .35s var(--ease)}
-.astuces li:hover{padding-left:6px}
-.astuces li::before{font-family:var(--f-titre);background:rgba(245,183,0,.06)}
-
-/* Appel */
-.appel{position:relative;overflow:hidden;isolation:isolate;
-  background:radial-gradient(60% 120% at 100% 0,rgba(255,255,255,.35),transparent 60%),linear-gradient(120deg,#ffd75e 0%,#f5b700 45%,#d98a00 100%)}
-.appel::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;
-  background-image:linear-gradient(rgba(0,0,0,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.5) 1px,transparent 1px);background-size:44px 44px;
-  -webkit-mask-image:radial-gradient(60% 90% at 0 100%,#000,transparent 70%);mask-image:radial-gradient(60% 90% at 0 100%,#000,transparent 70%)}
-.appel h2{color:#140e03;-webkit-text-fill-color:#140e03;letter-spacing:-.035em}
-.appel .in{padding:clamp(8px,2vw,24px) 0}
-
-/* Contact */
-.fiche{border-radius:26px;background:radial-gradient(90% 60% at 100% 0,rgba(245,183,0,.12),transparent 60%) padding-box,linear-gradient(180deg,#1a1610,#13100c) padding-box,linear-gradient(160deg,rgba(255,224,138,.7),rgba(245,183,0,.08) 50%,rgba(245,183,0,.4)) border-box;
-  box-shadow:0 50px 120px -50px rgba(245,183,0,.45),0 30px 60px -30px rgba(0,0,0,.9)}
-.initiales{background:var(--grad-or);font-family:var(--f-titre);box-shadow:0 0 0 6px rgba(245,183,0,.1),0 12px 30px -8px rgba(245,183,0,.7)}
-
-/* Pied */
-footer{background:radial-gradient(50% 80% at 15% 0,rgba(245,183,0,.06),transparent 70%),#080705;border-top:1px solid var(--bord)}
-footer nav a{font-size:14.5px;transition:color .25s}
-
-/* Apparition au défilement (CSS pur, navigateurs compatibles) */
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .tete,.carte,.duo .txt,.encadre,.regles li,.puces,.pas li,.formule,.moyens,.avantages li,.astuces li,.fiche,.chiffres div,.lecteur,.chapitres li,.contact .txt,.roles .in>div:first-child{
-      animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
-  }
+@media (max-width:760px){
+  .bloc{padding:84px 0}
+  .heros{padding-top:28px}
+  .chiffres{grid-template-columns:repeat(2,1fr)}
+  .groupe,.pas,.confiance,.argent .grille-a{grid-template-columns:1fr}
+  .module.large{grid-column:auto}
+  .module.large > :not(.viz):not(.tag){max-width:none}
+  .viz{position:static;width:auto;margin-top:6px}
+  .releve{grid-template-columns:1fr}
+  .deux-col{grid-template-columns:1fr}
+  .pilote{transform:none}
+  .scene:hover .pilote{transform:none}
+  .puce-flot.a{left:-6px}.puce-flot.b{right:-6px}
+  .fen-corps{grid-template-columns:1fr 1fr}
+  .kpi strong{font-size:21px}
+  .barre-mob{display:flex}
+  footer .in{grid-template-columns:1fr}
+  .final{padding:30px 22px;border-radius:26px}
+  .fiche-role{padding:24px}
+  .marque small{letter-spacing:.3em}
 }
-@keyframes monte{from{opacity:0;transform:translateY(34px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-@media(prefers-reduced-motion:reduce){.media::before,.lancer .rond{animation:none}.ecran{transform:none}.btn,.carte,.formule{transition:none}}
+@media (max-width:420px){
+  .top .in{gap:12px}
+  .top .act{gap:8px}
+  .marque{gap:9px}
+  .marque img{width:40px}
+  .top .act .btn.p{padding:0 14px;font-size:14px}
+  .marque b{font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+  .puce-flot.c{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .defile .piste{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+  .pilote{transform:none}
+}
 </style>
 </head>
 <body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="fond" aria-hidden="true"><div class="grille-fond"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="degOr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e89a12"/></linearGradient><linearGradient id="degAire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c344" stop-opacity=".35"/><stop offset="1" stop-color="#f6c344" stop-opacity="0"/></linearGradient></defs></svg>
 
-<header class="top">
+<header class="top" id="haut">
   <div class="in">
     <a class="marque" href="#haut" aria-label="Gestion Amane School, retour en haut">
       <img src="media/embleme.webp" width="346" height="200" alt="">
-      <span class="mot"><b>GESTION AMANE</b><span class="pastille">SCHOOL</span></span>
+      <span><b>GESTION AMANE</b><small>SCHOOL</small></span>
     </a>
-    <nav aria-label="Sections">
-      <a href="#guide">Guide vidéo</a>
-      <a href="#fonctionnalites">Fonctionnalités</a>
+    <nav class="menu" aria-label="Sections">
+      <a href="#modules">Modules</a>
+      <a href="#roles">Rôles</a>
+      <a href="#familles">Familles</a>
+      <a href="#guide">Vidéo</a>
       <a href="#offres">Offres</a>
-      <a href="#conseils">Conseils</a>
-      <a href="#contact">Contact</a>
+      <a href="#questions">Questions</a>
     </nav>
     <div class="act">
       <a class="btn g" href="app.html#reel">Se connecter</a>
       <a class="btn p" href="app.html#reel-inscription">Essai gratuit</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="tiroir" aria-label="Ouvrir le menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
+  <nav class="tiroir" id="tiroir" aria-label="Menu">
+    <a href="#modules">Modules</a>
+    <a href="#roles">Rôles</a>
+    <a href="#familles">Espace familles</a>
+    <a href="#guide">Guide vidéo</a>
+    <a href="#offres">Offres</a>
+    <a href="#questions">Questions</a>
+    <a href="#contact">Contact</a>
+    <a class="btn g" href="app.html#reel">Se connecter</a>
+  </nav>
 </header>
 
-<main id="haut">
-<section class="band hero">
+<main id="contenu">
+<section class="heros" aria-labelledby="titre">
   <div class="in">
     <div>
-      <p class="pour">Pour les écoles et centres de formation</p>
-      <h1>Gérez votre centre de formation, de l'inscription à la caisse</h1>
-      <p class="lead">Gestion Amane School tient le dossier de chaque apprenant, l'échéancier de chaque inscription, les reçus et la caisse de chaque jour. Chaque membre de l'équipe a son propre compte et ne voit que ce que son rôle permet.</p>
-      <div class="ctas">
-        <a class="btn p" href="app.html#reel-inscription">Essayer 1 mois gratuit</a>
-        <a class="btn g" href="#guide"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>Voir le guide vidéo</a>
+      <a class="badge rv" href="#modules"><b>Nouveau</b>Espace familles, caisses et fonds, mode hors ligne<svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <h1 id="titre" class="rv" style="--d:.06s">Votre centre de formation, <span class="dore">piloté en temps réel.</span></h1>
+      <p class="chapo rv" style="--d:.12s">Inscriptions, scolarité, caisses, notes, emploi du temps, appel, familles : <b>tout votre centre dans une seule appli</b>, sur ordinateur et sur téléphone, même sans réseau. Chacun a son compte, et la base vérifie chaque droit.</p>
+      <div class="ctas rv" style="--d:.18s">
+        <a class="btn p xl" href="app.html#reel-inscription">Créer mon centre gratuitement<svg class="ico fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn lecture" href="#guide"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5z"/></svg></span>L'appli en 1 minute</a>
       </div>
-      <p class="essai"><b>1 mois gratuit</b> pour créer votre établissement et découvrir l'appli, puis Amane Pro. <a href="#offres">Voir les offres</a></p>
-      <ul class="modes" aria-label="Montants et modes de paiement">
-        <li>FCFA</li><li>Espèces</li><li>Wave</li><li>Orange Money</li><li>Virement</li><li>Chèque</li>
+      <ul class="garanties rv" style="--d:.24s">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1 mois gratuit</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sans carte bancaire</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Utilisateurs illimités avec Amane Pro</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>FCFA, Wave, Orange Money</li>
       </ul>
     </div>
-    <div class="media">
-      <div class="ecran">
-        <video id="intro" muted playsinline preload="auto" poster="media/amane-affiche.jpg" aria-label="Animation du logo Gestion Amane School">
-          <source src="media/amane-intro.mp4" type="video/mp4">
-          <source src="media/amane-intro.webm" type="video/webm">
-        </video>
+
+    <div class="scene rv" style="--d:.2s">
+      <div class="pilote" role="img" aria-label="Aperçu animé de l'accueil de l'appli : encaissements du jour, taux de recouvrement, appel du jour et dernières opérations (données fictives)">
+        <div class="fen">
+          <div class="fen-tete"><i></i><i></i><i></i><span>Institut Démo · Accueil</span><b class="direct">En direct</b></div>
+          <div class="fen-corps">
+            <div class="kpi"><small>Encaissé aujourd'hui</small><strong class="num"><span data-compte="248500">0</span> F</strong><em>+ 18 reçus</em></div>
+            <div class="kpi anneau"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="f" cx="30" cy="30" r="25"/><circle class="v" cx="30" cy="30" r="25" data-anneau="87"/></svg><div><small>Recouvrement</small><strong class="num"><span data-compte="87">0</span> %</strong></div></div>
+            <div class="kpi"><small>Appel du jour</small><strong class="num">11 / 14 cours</strong><div class="barre"><i data-barre="79"></i></div></div>
+            <div class="kpi"><small>À décider</small><strong class="num">3</strong><em>2 caisses · 1 inscription</em></div>
+            <div class="kpi courbe"><small>Encaissements du mois</small>
+              <svg viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C20 64 30 66 45 58 S75 40 90 46 S120 60 140 44 S175 18 195 26 S230 44 250 30 S285 10 300 14 L300 84 L0 84 Z" fill="url(#degAire)"/><path class="l" d="M0 70 C20 64 30 66 45 58 S75 40 90 46 S120 60 140 44 S175 18 195 26 S230 44 250 30 S285 10 300 14"/></svg>
+            </div>
+            <ul class="fil" id="fil" aria-hidden="true"></ul>
+          </div>
+        </div>
       </div>
-      <button class="btn son" id="son" type="button">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-          <span id="son-txt">Revoir avec le son</span>
-        </button>
+      <div class="puce-flot a" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Reçu <b>R-1042</b> · Wave</span></div>
+      <div class="puce-flot b" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><span><b>Hors ligne</b> : prêt</span></div>
+      <div class="puce-flot c" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><span>Bulletin <b>S1</b> publié</span></div>
+      <p class="legende">Démonstration animée · centre et chiffres fictifs</p>
+    </div>
+  </div>
+
+  <div class="defile" aria-label="Fonctionnalités de l'appli">
+    <div class="piste" id="piste">
+      <span class="n">Espace familles</span><span class="n">Caisses et fonds</span><span class="n">Relevés de caisse</span><span class="n">Mode hors ligne</span><span class="n">Postes et délégations</span><span>Notes et bulletins</span><span>Compétences APC</span><span>Emploi du temps</span><span>Appel et assiduité</span><span>Relances WhatsApp</span><span>Agenda et rappels</span><span>Attestations et contrats</span><span>Factures et pro forma</span><span>Dépenses et paie</span><span>Passage d'année</span><span>Stock</span><span>Messagerie</span><span>Sauvegarde Excel</span>
     </div>
   </div>
 </section>
 
-<section class="chiffres band" aria-label="En bref">
+<section class="bloc" aria-label="En bref" style="padding-top:70px;padding-bottom:0">
   <div class="in">
-    <div><strong>9</strong><span><b>rôles</b>, du promoteur au gestionnaire de stock</span></div>
-    <div><strong>5</strong><span><b>modes de paiement</b> enregistrés sur chaque reçu</span></div>
-    <div><strong>1</strong><span><b>caisse par personne</b> et par jour, comptée puis contrôlée</span></div>
-    <div><strong>0</strong><span><b>reçu supprimé</b> : une annulation laisse le reçu au registre</span></div>
+    <div class="chiffres rv">
+      <div><strong class="dore">9</strong><span><b>rôles</b>, du promoteur au gestionnaire de stock, chacun avec son menu</span></div>
+      <div><strong class="dore">20+</strong><span><b>modules</b> : scolarité, caisses, pédagogie, familles, stock…</span></div>
+      <div><strong class="dore">0</strong><span><b>reçu supprimé</b> : une annulation reste visible au registre</span></div>
+      <div><strong class="dore">24 h</strong><span><b>sur 24</b> : l'appli s'ouvre même sans réseau, pour consulter</span></div>
+    </div>
   </div>
 </section>
 
-<section class="band guide" id="guide">
+<section class="bloc" id="modules" aria-labelledby="t-modules">
   <div class="in">
-    <div class="tete c">
-      <p class="sur">Guide rapide · 1 min 13</p>
-      <h2>Le tour de l'appli en une minute</h2>
-      <p class="lead">De la connexion à la clôture de la caisse, suivez une journée dans un centre de formation. Chaque étape est sous-titrée ; touchez un chapitre pour y aller directement.</p>
+    <div class="tete rv">
+      <p class="sur">Modules</p>
+      <h2 id="t-modules">Tout le centre, réuni dans une seule appli</h2>
+      <p class="lead">Choisissez un univers : chaque module parle aux autres. L'inscription crée l'échéancier, le paiement le reçu, le reçu alimente la caisse et l'espace des familles.</p>
     </div>
-    <div class="lecteur">
+    <div class="onglets rv" role="tablist" aria-label="Univers des modules" id="onglets">
+      <button role="tab" id="o-argent" aria-controls="g-argent" aria-selected="true" type="button">Argent et scolarité <small>7</small></button>
+      <button role="tab" id="o-pedago" aria-controls="g-pedago" aria-selected="false" type="button" tabindex="-1">Pédagogie <small>6</small></button>
+      <button role="tab" id="o-vie" aria-controls="g-vie" aria-selected="false" type="button" tabindex="-1">Vie du centre <small>6</small></button>
+      <button role="tab" id="o-pilote" aria-controls="g-pilote" aria-selected="false" type="button" tabindex="-1">Pilotage et sécurité <small>6</small></button>
+    </div>
+
+    <div class="groupe" id="g-argent" role="tabpanel" aria-labelledby="o-argent">
+      <h3 class="g">Argent et scolarité</h3>
+      <article class="module verre large"><span class="ic" data-ic="echeances"></span><h3>Scolarité et échéances</h3><p>L'échéancier naît à l'inscription : frais, mensualités et autres frais. Payé, dû à ce jour, reste sur l'année et retards se voient d'eux-mêmes, avec le taux de recouvrement.</p><ul class="mini-liste"><li>Retards</li><li>Reste dû</li><li>Impayés reportés</li></ul><div class="viz" aria-hidden="true"><small>Recouvrement par mois</small><div class="cols"><i style="--h:92%"></i><i style="--h:88%"></i><i style="--h:81%"></i><i style="--h:86%"></i><i class="r" style="--h:54%"></i><i style="--h:74%"></i></div><div class="mois"><span>oct.</span><span>nov.</span><span>déc.</span><span>janv.</span><span>févr.</span><span>mars</span></div></div></article>
+      <article class="module verre"><span class="ic" data-ic="recu"></span><h3>Encaissements et reçus</h3><p>Espèces, Wave, Orange Money, virement ou chèque. Reçu numéroté, montant en lettres, A5. Jamais supprimé.</p></article>
+      <article class="module verre"><span class="ic" data-ic="caisse"></span><h3>Caisse du jour</h3><p>Une caisse par personne, comptée billet par billet sans voir le montant attendu, puis contrôlée par le (la) comptable.</p></article>
+      <article class="module verre vif"><span class="tag">Nouveau</span><span class="ic" data-ic="coffre"></span><h3>Caisses et fonds</h3><p>Fonctionnement, pratique, fonds de roulement, épargne, petite caisse : mouvements entre caisses et clôture du mois.</p></article>
+      <article class="module verre vif"><span class="tag">Nouveau</span><span class="ic" data-ic="releve"></span><h3>Relevés de caisse</h3><p>Relevé A4 de chaque caisse, à la fin du mois ou sur l'année scolaire. Un solde négatif s'affiche en rouge.</p></article>
+      <article class="module verre"><span class="ic" data-ic="paie"></span><h3>Dépenses, paie et trésorerie</h3><p>Dépenses justifiées, autres recettes, virements, bulletins de paie, avances et budget, avec rapports et export.</p></article>
+      <article class="module verre large"><span class="ic" data-ic="facture"></span><h3>Factures et pro forma</h3><p>Une facture se remplit depuis les frais de la classe d'un apprenant, ou à la main pour un client extérieur. Montant en lettres ; une facture d'apprenant déduit les reçus déjà payés.</p><ul class="mini-liste"><li>Pro forma</li><li>Reste à payer</li><li>Annulation motivée</li></ul><div class="viz" aria-hidden="true"><small>Facture · exemple</small><div class="tr"><span>Inscription</span><span class="num">30 000 F</span></div><div class="tr"><span>Mensualités × 9</span><span class="num">225 000 F</span></div><div class="tr"><span>Déjà payé</span><span class="num">− 80 000 F</span></div><div class="tr"><span>Reste à payer</span><span class="num">175 000 F</span></div></div></article>
+    </div>
+
+    <div class="groupe" id="g-pedago" role="tabpanel" aria-labelledby="o-pedago">
+      <h3 class="g">Pédagogie</h3>
+      <article class="module verre large"><span class="ic" data-ic="bulletin"></span><h3>Notes et bulletins</h3><p>Notes sur 20 ou en pourcentage, ou évaluation par compétences (APC). Trimestres ou semestres, clôture des périodes, bulletins A4 à votre logo, avec rang et moyenne de la classe.</p><ul class="mini-liste"><li>APC</li><li>Clôture</li><li>Observations</li></ul><div class="viz" aria-hidden="true"><small>Bulletin · semestre 1</small><div class="ln"><span>Algorithmique</span><i style="--w:82%"></i><b>16,5</b></div><div class="ln"><span>Réseaux</span><i style="--w:68%"></i><b>13,5</b></div><div class="ln"><span>Anglais</span><i style="--w:74%"></i><b>14,8</b></div><div class="ln"><span>Maths</span><i style="--w:55%"></i><b>11,0</b></div><div class="tr"><span>Moyenne · rang 3</span><span class="num">14,2</span></div></div></article>
+      <article class="module verre"><span class="ic" data-ic="cahier"></span><h3>Cahier de texte</h3><p>Séance par séance, matière par matière, imprimable en A4.</p></article>
+      <article class="module verre"><span class="ic" data-ic="edt"></span><h3>Emploi du temps</h3><p>Le tableau général du centre ; les emplois du temps par classe et par formateur en découlent.</p></article>
+      <article class="module verre"><span class="ic" data-ic="appel"></span><h3>Appel et assiduité</h3><p>Appel par cours, retards, justification des absences et seuil d'alerte en heures.</p></article>
+      <article class="module verre"><span class="ic" data-ic="doc"></span><h3>Documents et stages</h3><p>Attestations, certificats, contrats de formation, conventions de stage : numérotés et vérifiables en ligne.</p></article>
+      <article class="module verre"><span class="ic" data-ic="annee"></span><h3>Passage d'année</h3><p>Décisions de fin d'année, ouverture de l'année suivante, réinscriptions une par une, impayés reportés.</p></article>
+    </div>
+
+    <div class="groupe" id="g-vie" role="tabpanel" aria-labelledby="o-vie">
+      <h3 class="g">Vie du centre</h3>
+      <article class="module verre"><span class="ic" data-ic="eleves"></span><h3>Apprenants et dossiers</h3><p>Matricule, classe, contacts des tuteurs, photo prise avec l'appareil, fiche de renseignements imprimable.</p></article>
+      <article class="module verre vif large"><span class="tag">Nouveau</span><span class="ic" data-ic="famille"></span><h3>Espace familles</h3><p>Parents et apprenants suivent sur leur téléphone ce qui reste à payer, les reçus, les absences et les résultats, sans créer de compte. Tout est en lecture.</p><ul class="mini-liste"><li>Nom, prénom et matricule</li><li>Protégé contre les essais répétés</li></ul><div class="viz" aria-hidden="true"><small>Sur le téléphone du parent</small><div class="pil"><span>Reste à payer</span><b class="num">55 000 F</b></div><div class="pil"><span>Absences</span><b class="num">2 h</b></div><div class="pil"><span>Semestre 1</span><b class="num">13,4</b></div></div></article>
+      <article class="module verre"><span class="ic" data-ic="wa"></span><h3>Relances WhatsApp</h3><p>Rappels d'échéance, relances d'impayés et alertes d'absence. Avec le WhatsApp Business du centre, ils partent directement.</p></article>
+      <article class="module verre"><span class="ic" data-ic="agenda"></span><h3>Agenda</h3><p>Examens, conseils, congés, réunions, fériés. Rappel la veille sur le téléphone.</p></article>
+      <article class="module verre"><span class="ic" data-ic="msg"></span><h3>Messagerie et annonces</h3><p>Messages privés entre collègues et annonces à toute l'équipe ou à certains postes.</p></article>
+      <article class="module verre"><span class="ic" data-ic="stock"></span><h3>Stock</h3><p>Articles, bons d'entrée et de sortie, inventaire : tenus par le gestionnaire ou la direction.</p></article>
+    </div>
+
+    <div class="groupe" id="g-pilote" role="tabpanel" aria-labelledby="o-pilote">
+      <h3 class="g">Pilotage et sécurité</h3>
+      <article class="module verre large"><span class="ic" data-ic="bouclier"></span><h3>Neuf rôles, vérifiés par la base</h3><p>Chaque membre a son compte et ne voit que ce que son poste permet. Les droits sont contrôlés à chaque accès, côté serveur, même hors de l'appli. Même le promoteur ne modifie pas le travail des autres postes.</p><ul class="mini-liste"><li>Invitation 48 h</li><li>Accès coupé aussitôt</li></ul><div class="viz" aria-hidden="true"><small>9 postes</small><div class="av"><span class="o">P</span><span>D</span><span>AD</span><span>DE</span><span>SG</span><span>CI</span><span>C</span><span>S</span><span>GS</span></div></div></article>
+      <article class="module verre"><span class="ic" data-ic="journal"></span><h3>Journal tenu par la base</h3><p>Chaque action est notée par la base elle-même, au nom de son auteur, même si quelqu'un contourne l'écran.</p></article>
+      <article class="module verre vif"><span class="tag">Nouveau</span><span class="ic" data-ic="relais"></span><h3>Postes et délégations</h3><p>Confiez une fonction pour 2 heures ou jusqu'à 90 jours. Ajoutez un poste à un membre : toute l'équipe le voit.</p></article>
+      <article class="module verre vif"><span class="tag">Nouveau</span><span class="ic" data-ic="horsligne"></span><h3>Mode hors ligne</h3><p>L'appli s'ouvre sans réseau pour consulter. Les copies sont effacées à la déconnexion.</p></article>
+      <article class="module verre"><span class="ic" data-ic="sauve"></span><h3>Sauvegarde</h3><p>Classeur Excel et photos en ZIP, selon le poste de chacun. Le promoteur est prévenu.</p></article>
+      <article class="module verre"><span class="ic" data-ic="pinceau"></span><h3>À vos couleurs</h3><p>Logo, couleurs, filigrane et mentions : l'espace de travail et les documents portent la marque de votre centre.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="bloc argent" id="argent" aria-labelledby="t-argent" style="padding-top:20px">
+  <div class="in">
+    <div class="tete rv">
+      <p class="sur">Argent du centre</p>
+      <h2 id="t-argent">Au franc près, du guichet à la clôture du mois</h2>
+      <p class="lead">Le (la) comptable tient les finances sans attendre d'accord, et tout figure au journal. Le promoteur consulte, imprime les relevés et délègue.</p>
+    </div>
+    <div class="grille-a">
+      <div class="etape-a verre rv"><em>01 · ENCAISSER</em><h3>Le reçu tout de suite</h3><p>Le paiement règle les échéances dans l'ordre ; le reçu A5 est numéroté par la base.</p></div>
+      <div class="etape-a verre rv" style="--d:.08s"><em>02 · COMPTER</em><h3>À l'aveugle, chaque soir</h3><p>Chacun compte sa caisse billet par billet, sans voir le montant attendu. Un écart doit être expliqué.</p></div>
+      <div class="etape-a verre rv" style="--d:.16s"><em>03 · CONTRÔLER</em><h3>Par le (la) comptable</h3><p>Chaque journée du guichet est contrôlée. Une annulation de reçu demande toujours un motif.</p></div>
+      <div class="etape-a verre rv" style="--d:.24s"><em>04 · CLÔTURER</em><h3>Le mois, rapproché</h3><p>Chaque compte est rapproché de son relevé, puis le mois est clos. Les relevés de caisse s'impriment en A4.</p></div>
+    </div>
+    <div class="releve verre rv">
+      <div>
+        <h3>Un solde négatif ne passe pas inaperçu</h3>
+        <p>Quand les sorties dépassent les entrées, le résultat s'affiche en rouge, à l'écran comme sur le relevé imprimé. Chaque caisse a son relevé, pour le mois ou pour l'année scolaire.</p>
+      </div>
+      <table class="tab-rel" aria-label="Exemple de relevé de caisse, chiffres fictifs">
+        <thead><tr><th scope="col">Caisse de fonctionnement</th><th scope="col">Montant</th></tr></thead>
+        <tbody>
+          <tr><td>Solde au début du mois</td><td class="num">50 000 F</td></tr>
+          <tr><td>Entrées</td><td class="num">+ 93 000 F</td></tr>
+          <tr><td>Sorties</td><td class="num">− 160 000 F</td></tr>
+          <tr><td>Solde à la fin du mois</td><td class="num neg">− 17 000 F</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="bloc roles" id="roles" aria-labelledby="t-roles">
+  <div class="in">
+    <div class="rv">
+      <p class="sur">Rôles</p>
+      <h2 id="t-roles">Chacun son poste. Personne ne touche au travail des autres.</h2>
+      <p class="lead">Le menu de chacun s'adapte à son rôle. Touchez un poste pour voir ce qu'il fait et ce qu'il consulte.</p>
+      <ul class="puces" id="puces" aria-label="Postes du centre"></ul>
+    </div>
+    <div class="fiche-role verre rv" style="--d:.1s" aria-live="polite" id="fiche-role">
+      <div class="contenu">
+        <div class="haut"><span class="avatar" aria-hidden="true">P</span><div><h3>Promoteur</h3></div></div>
+        <p class="devise">Il donne les accès et voit tout, sans modifier le travail des autres postes.</p>
+        <div class="deux-col">
+          <div><h4>Il fait</h4><ul><li>Invite l'équipe et attribue les postes</li><li>Accorde les délégations, pour une durée choisie</li><li>Règle le centre, sa marque et l'abonnement</li><li>Ouvre l'espace familles et relie le WhatsApp du centre</li></ul></div>
+          <div><h4 class="v">Il consulte</h4><ul class="v"><li>Caisses, finances et relevés</li><li>Scolarité, notes et appel</li><li>Le journal de toute l'équipe</li></ul></div>
+        </div>
+        <p class="regle-role"><b>Petit centre ?</b> Le promoteur peut prendre lui-même le poste de directeur, depuis « Mes postes » : toute l'équipe le voit, et c'est inscrit au journal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc familles" id="familles" aria-labelledby="t-familles">
+  <div class="in">
+    <div class="rv txt-fam">
+      <p class="sur">Espace familles</p>
+      <h2 id="t-familles">Les parents suivent tout, sans compte à créer</h2>
+      <p class="lead">Le centre partage un lien. La famille entre avec trois informations, celles du reçu ou de la fiche d'inscription :</p>
+      <div class="connexion" aria-label="Informations demandées">
+        <span><i>1</i>Nom</span><span class="plus" aria-hidden="true">+</span><span><i>2</i>Prénom</span><span class="plus" aria-hidden="true">+</span><span><i>3</i>Matricule</span>
+      </div>
+      <ul class="coches">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Ce qui reste à payer</b>, l'échéancier et les reçus (un reçu annulé apparaît barré)</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Absences, retards et résultats</b> : bulletins publiés, en notes ou en compétences</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Payer à distance</b> par Wave ou Orange Money ; le (la) comptable établit le reçu, qui apparaît dans l'espace</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Protégé</b> : l'entrée se verrouille après des essais répétés, et le centre peut suspendre un accès</span></li>
+      </ul>
+      <div class="ctas"><a class="btn g" href="famille.html">Ouvrir l'espace familles<svg class="ico fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <div class="rv" style="--d:.1s">
+      <div class="telephone" role="img" aria-label="Aperçu de l'espace familles sur téléphone : reste à payer, prochaine échéance, reçus, absences et résultats (données fictives)">
+        <div class="ecran-tel">
+          <div class="ctr"><i>ID</i>Institut Démo · Espace familles</div>
+          <p class="enfant">Awa Ndiaye</p>
+          <p class="cls">BTS Informatique 1 · 2026-2027</p>
+          <div class="c-tel"><small>Reste à payer</small><strong class="num">55 000 F</strong><div class="barre"><i></i></div><p>Prochaine échéance : 5 janvier · 25 000 F</p></div>
+          <div class="deux-tel">
+            <div class="c-tel"><small>Absences</small><strong class="num">2 h</strong><p>non justifiées</p></div>
+            <div class="c-tel"><small>Semestre 1</small><strong class="num">13,4</strong><p>sur 20 · rang 5</p></div>
+          </div>
+          <div class="c-tel">
+            <small>Derniers reçus</small>
+            <div class="ligne-tel"><span>R-1042 · Wave</span><b class="num">25 000 F</b></div>
+            <div class="ligne-tel"><span>R-0987 · Espèces</span><b class="num">25 000 F</b></div>
+            <div class="ligne-tel"><span>Inscription</span><span class="ok">Payée</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="legende" style="margin-top:18px">Aperçu · élève et chiffres fictifs</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc guide" id="guide" aria-labelledby="t-guide">
+  <div class="in">
+    <div class="tete c rv">
+      <p class="sur">Guide rapide · 1 min 13</p>
+      <h2 id="t-guide">Une journée au centre, en une minute</h2>
+      <p class="lead">De la connexion à la clôture de la caisse. Chaque étape est sous-titrée ; touchez un chapitre pour y aller directement.</p>
+    </div>
+    <div class="rv">
       <div class="cadre" id="cadre-guide">
-      <video id="guide-video" controls playsinline preload="metadata" poster="media/guide-rapide.jpg" width="1280" height="720" aria-label="Guide vidéo rapide de l'application Gestion Amane School, sous-titré en français">
-        <source src="media/guide-rapide.mp4" type="video/mp4">
-        <source src="media/guide-rapide.webm" type="video/webm">
-        Votre navigateur ne lit pas cette vidéo. <a href="media/guide-rapide.mp4">Télécharger le guide (MP4)</a>.
-      </video>
-      <button class="lancer" id="lancer" type="button"><span class="rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></span><span class="lib">Lancer le guide · 1 min 13</span></button>
+        <video id="guide-video" controls playsinline preload="metadata" poster="media/guide-rapide.jpg" width="1280" height="720" aria-label="Guide vidéo rapide de l'application Gestion Amane School, sous-titré en français">
+          <source src="media/guide-rapide.mp4" type="video/mp4">
+          <source src="media/guide-rapide.webm" type="video/webm">
+          Votre navigateur ne lit pas cette vidéo. <a href="media/guide-rapide.mp4">Télécharger le guide (MP4)</a>.
+        </video>
+        <button class="lancer" id="lancer" type="button"><span class="rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></span><span class="lib">Lancer le guide · 1 min 13</span></button>
       </div>
       <p class="note">Vidéo tournée avec un centre, une équipe et des apprenants fictifs.</p>
     </div>
-    <ol class="chapitres" id="chapitres" aria-label="Chapitres du guide"></ol>
+    <ol class="chapitres verre rv" style="--d:.1s" id="chapitres" aria-label="Chapitres du guide"></ol>
   </div>
 </section>
 
-<section class="band" id="fonctionnalites">
+<section class="bloc" id="confiance" aria-labelledby="t-confiance">
   <div class="in">
-    <div class="tete">
-      <h2>Le quotidien du centre, au même endroit</h2>
-      <p class="lead">Dès la connexion, l'accueil montre les chiffres du jour et ce qui attend une décision : caisses à contrôler, annulations à trancher, inscriptions proposées. Voici ce que chaque menu permet de faire.</p>
+    <div class="tete c rv">
+      <p class="sur">Confiance</p>
+      <h2 id="t-confiance">Conçue pour que chaque franc et chaque note fassent foi</h2>
     </div>
-    <div class="grille" id="liste-fonctions"></div>
-  </div>
-</section>
-
-<section class="band caisse" id="caisse">
-  <div class="in">
-    <div class="tete">
-      <h2>L'argent du centre, suivi au franc près</h2>
-      <p class="lead">Deux règles simples protègent la caisse : chaque personne compte la sienne sans connaître le montant attendu, et aucun reçu ne disparaît.</p>
-    </div>
-    <div class="duo">
-      <div class="txt">
-        <h3>Une caisse par jour, comptée à l'aveugle</h3>
-        <p>Chaque personne qui encaisse a sa caisse du jour, ouverte avec le fond prévu. Le soir, elle compte ses espèces <b>billet par billet</b>, sans voir le montant attendu. L'écart s'affiche ensuite ; pour clôturer avec un écart, une explication est obligatoire.</p>
-        <ol class="etapes" id="etapes-caisse"></ol>
-      </div>
-      <div class="txt">
-        <h3>Du paiement au reçu, sans retour en arrière</h3>
-        <p>Chaque paiement produit un <b>reçu numéroté</b> avec le montant en toutes lettres, le reste dû et la prochaine échéance, prêt à imprimer en <b>A5</b>.</p>
-        <ol class="etapes" id="etapes-recu"></ol>
-      </div>
-    </div>
-    <div class="encadre">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg>
-      <p><b>L'échéancier se crée à l'inscription.</b> Inscription et frais annexes au 5 octobre, puis une mensualité le 5 de chaque mois. Les paiements s'imputent dans l'ordre des échéances, et les retards apparaissent d'eux-mêmes dans la Scolarité.</p>
+    <div class="confiance">
+      <div class="conf verre rv"><span data-ic="bouclier"></span><h3>Droits contrôlés par la base</h3><p>Pas seulement à l'écran : la base refuse ce qu'un poste n'a pas le droit de faire.</p></div>
+      <div class="conf verre rv" style="--d:.06s"><span data-ic="recu"></span><h3>Rien ne s'efface</h3><p>Un reçu annulé reste au registre, marqué « Annulé », et chaque annulation demande un motif.</p></div>
+      <div class="conf verre rv" style="--d:.12s"><span data-ic="porte"></span><h3>Accès coupé aussitôt</h3><p>Un compte désactivé perd l'accès sur tous ses appareils ; ce qu'il a fait reste à son nom.</p></div>
+      <div class="conf verre rv"><span data-ic="cle"></span><h3>Mots de passe solides</h3><p>10 caractères au moins, blocage après plusieurs essais manqués, et « Déconnecter tous mes appareils » en cas de doute.</p></div>
+      <div class="conf verre rv" style="--d:.06s"><span data-ic="relais"></span><h3>Successeur de confiance</h3><p>Le promoteur désigne une personne à contacter s'il ne peut plus agir. Elle ne reçoit aucun droit de plus.</p></div>
+      <div class="conf verre rv" style="--d:.12s"><span data-ic="verifie"></span><h3>Documents vérifiables</h3><p>Une attestation ou une facture se vérifie en ligne avec son numéro.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band roles" id="roles">
+<section class="bloc" id="demarrer" aria-labelledby="t-demarrer" style="padding-top:0">
   <div class="in">
-    <div>
-      <h2>Chacun son compte, chacun son rôle</h2>
-      <p class="lead" style="margin-top:16px">Le promoteur, ou la direction pour un centre public, invite chaque membre par un lien personnel, utilisable une seule fois et valable 48 heures. Le menu de chacun s'adapte à son rôle : on ne voit que ce dont on a besoin.</p>
-      <ul class="puces" id="puces-roles"></ul>
+    <div class="tete rv">
+      <p class="sur">Démarrer</p>
+      <h2 id="t-demarrer">Opérationnel en trois étapes</h2>
+      <p class="lead">Une adresse e-mail suffit pour créer le centre. Le reste se fait dans l'appli.</p>
     </div>
-    <ul class="regles" id="regles"></ul>
+    <ol class="pas">
+      <li class="verre rv"><h3>Créez votre centre</h3><p>Nom, ville, statut : privé (vous êtes le promoteur) ou public (vous êtes la direction). Confirmez votre e-mail, puis connectez-vous.</p></li>
+      <li class="verre rv" style="--d:.08s"><h3>Créez vos classes</h3><p>Frais d'inscription, mensualité, nombre de mois et autres frais : les échéances des apprenants en découlent.</p></li>
+      <li class="verre rv" style="--d:.16s"><h3>Invitez votre équipe</h3><p>Un lien personnel par personne, par e-mail ou WhatsApp. Chacun crée son mot de passe et retrouve le menu de son poste.</p></li>
+    </ol>
+    <div class="installe verre rv">
+      <span data-ic="tel"></span>
+      <p><b>Sur le téléphone, rien à télécharger :</b> ouvrez l'appli dans le navigateur, puis « Ajouter à l'écran d'accueil ». Elle s'ouvre ensuite comme une application, avec son icône.</p>
+    </div>
   </div>
 </section>
 
-<section class="band demarrer" id="demarrer">
+<section class="bloc" id="offres" aria-labelledby="t-offres">
   <div class="in">
-    <div class="tete">
-      <h2>Démarrer en trois étapes</h2>
-      <p class="lead">Il suffit d'une adresse e-mail pour créer le centre. Le reste se fait depuis l'application.</p>
-    </div>
-    <ol class="pas" id="pas"></ol>
-    <p class="bientot" id="bientot"><b>En préparation</b></p>
-  </div>
-</section>
-
-<section class="band offres" id="offres">
-  <div class="in">
-    <div class="tete c">
+    <div class="tete c rv">
       <p class="sur">Offres</p>
-      <h2>Commencez gratuitement, continuez avec Amane Pro</h2>
-      <p class="lead">Un mois offert pour créer votre établissement et découvrir l'appli. Ensuite, choisissez le rythme de paiement qui convient à votre centre.</p>
+      <h2 id="t-offres">Commencez gratuitement. Continuez avec Amane Pro.</h2>
+      <p class="lead">Un mois offert pour créer votre établissement et tout découvrir. Ensuite, le rythme de paiement qui convient à votre centre.</p>
     </div>
     <div class="formules">
-      <article class="formule">
-        <div class="nom"><h3>Offre gratuite</h3><span class="etiquette">Découverte</span></div>
-        <div class="prix"><strong>0<small> FCFA</small></strong><span>pendant 1 mois</span></div>
-        <p>Le promoteur crée son établissement sur l'appli et en découvre tous les menus et toutes les fonctions.</p>
+      <article class="formule verre rv">
+        <div class="nom"><h3>Découverte</h3><span class="etiquette">Gratuit</span></div>
+        <div class="prix"><strong>0<small>FCFA</small></strong><span>pendant 1 mois</span></div>
+        <p>Créez votre établissement et parcourez tous les menus et toutes les fonctions.</p>
         <ul class="inclus">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Création de votre établissement</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tous les menus à parcourir : apprenants, scolarité, caisse, équipe</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tous les modules à découvrir</li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sans carte bancaire, sans engagement</li>
         </ul>
         <a class="btn g" href="app.html#reel-inscription">Commencer gratuitement</a>
       </article>
-      <article class="formule souple">
+      <article class="formule souple verre rv" style="--d:.08s">
         <div class="nom"><h3>Amane Pro</h3><span class="etiquette">Sans engagement</span></div>
         <fieldset class="duree">
           <legend class="sr">Durée payée</legend>
-          <input type="radio" name="duree" id="duree-1" checked><label for="duree-1"><b>1 mois</b><span>21&nbsp;400 FCFA</span></label>
-          <input type="radio" name="duree" id="duree-2"><label for="duree-2"><b>2 mois</b><span>36&nbsp;100 FCFA</span></label>
+          <input type="radio" name="duree" id="duree-1" checked><label for="duree-1"><b>1 mois</b><span data-t-lib="m">21&nbsp;400 FCFA</span></label>
+          <input type="radio" name="duree" id="duree-2"><label for="duree-2"><b>2 mois</b><span data-t-lib="b">36&nbsp;100 FCFA</span></label>
         </fieldset>
-        <div class="prix d1"><strong>21&nbsp;400<small> FCFA</small></strong><span>par mois</span></div>
-        <div class="prix d2"><strong>36&nbsp;100<small> FCFA</small></strong><span>pour 2 mois</span></div>
-        <p class="eco d2">6&nbsp;700 FCFA d'économie sur 2 mois</p>
+        <div class="prix d1"><strong><span data-t="m">21&nbsp;400</span><small>FCFA</small></strong><span>par mois</span></div>
+        <div class="prix d2"><strong><span data-t="b">36&nbsp;100</span><small>FCFA</small></strong><span>pour 2 mois</span></div>
+        <p class="eco d2" data-eco="b">6&nbsp;700 FCFA d'économie sur 2 mois</p>
         <p class="eco d1 calme">Payez mois par mois, arrêtez quand vous voulez</p>
         <ul class="inclus">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Toutes les fonctions de l'appli pour votre établissement</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Utilisateurs illimités, chacun avec son propre compte</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Conseils et aide par téléphone ou par e-mail</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tous les modules pour votre établissement</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Utilisateurs illimités, chacun son compte</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Conseils et aide par téléphone ou e-mail</li>
         </ul>
         <a class="btn g" href="app.html#abonnement">Payer Amane Pro dans l'appli</a>
       </article>
-      <article class="formule pro">
+      <article class="formule pro verre rv" style="--d:.16s">
         <div class="nom"><h3>Amane Pro annuel</h3><span class="etiquette">Recommandé</span></div>
-        <div class="prix"><strong>250&nbsp;000<small> FCFA</small></strong><span>par an</span></div>
-        <p class="eco">6&nbsp;800 FCFA d'économie sur 12 mois</p>
-        <p>Un seul paiement pour toute l'année scolaire : vous n'y pensez plus.</p>
+        <div class="prix"><strong><span data-t="a">250&nbsp;000</span><small>FCFA</small></strong><span>par an</span></div>
+        <p class="eco" data-eco="a">6&nbsp;800 FCFA d'économie sur 12 mois</p>
+        <p>Un seul paiement pour toute l'année scolaire : vous n'y pensez plus.</p>
         <ul class="inclus">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tout Amane Pro, pendant 12 mois</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Utilisateurs illimités, chacun avec son propre compte</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Conseils et aide prioritaires par téléphone ou par e-mail</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tout Amane Pro, pendant 12 mois</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Utilisateurs illimités, chacun son compte</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Conseils et aide prioritaires</li>
         </ul>
         <a class="btn p" href="app.html#abonnement">Payer l'année dans l'appli</a>
       </article>
     </div>
-    <div class="moyens">
-      <p>Paiement par</p>
-      <div class="moyen"><span class="logo wave" aria-hidden="true">W</span><div><b>Wave</b><small>Confirmé tout de suite dans l'appli</small></div></div>
-      <div class="moyen"><span class="logo om" aria-hidden="true">OM</span><div><b>Orange Money</b><small>Au <a href="tel:+221781560158">78&nbsp;156&nbsp;01&nbsp;58</a>, vérifié par Amane School</small></div></div>
+    <div class="moyens rv">
+      <span>Paiement dans l'appli, menu « Abonnement » :</span>
+      <div class="moyen"><span class="logo-p wave" aria-hidden="true">W</span><div><b>Wave</b><small>confirmé tout de suite</small></div></div>
+      <div class="moyen"><span class="logo-p om" aria-hidden="true">OM</span><div><b>Orange Money</b><small>au <a href="tel:+221781560158">78&nbsp;156&nbsp;01&nbsp;58</a>, vérifié par Amane School</small></div></div>
     </div>
-    <p class="note" style="text-align:center">Le paiement se fait dans l'appli, menu « Abonnement » : choisissez la formule, puis glissez pour payer. Économies calculées par rapport au paiement mensuel de 21&nbsp;400&nbsp;FCFA.</p>
+    <p class="note" style="text-align:center">Économies calculées par rapport au paiement mensuel de <span data-t="m">21&nbsp;400</span>&nbsp;FCFA.</p>
   </div>
 </section>
 
-<section class="band conseils" id="conseils">
+<section class="bloc" id="questions" aria-labelledby="t-questions" style="padding-top:0">
   <div class="in">
-    <div>
-      <p class="sur">Avantages</p>
-      <h2>Pourquoi utiliser Gestion Amane School</h2>
-      <ul class="avantages" id="avantages"></ul>
+    <div class="tete c rv">
+      <p class="sur">Questions</p>
+      <h2 id="t-questions">Vous vous demandez peut-être…</h2>
     </div>
-    <div>
-      <p class="sur">Conseils</p>
-      <h2>Pour bien utiliser l'appli</h2>
-      <ol class="astuces" id="astuces"></ol>
-    </div>
-  </div>
-</section>
-
-<section class="band appel">
-  <div class="in">
-    <div>
-      <h2>Essayez Gestion Amane School pendant un mois, gratuitement</h2>
-      <p>Créez votre établissement, parcourez tous les menus, puis choisissez votre formule Amane Pro.</p>
-    </div>
-    <div class="ctas">
-      <a class="btn n" href="app.html#reel-inscription">Commencer l'essai gratuit</a>
-      <a class="lien" href="app.html#reel">J'ai déjà un compte</a>
+    <div class="faq rv">
+      <details><summary>Faut-il installer quelque chose ?</summary><p>Non. L'appli s'ouvre dans le navigateur, sur ordinateur, tablette ou téléphone. Sur le téléphone, « Ajouter à l'écran d'accueil » lui donne son icône, sans passer par un magasin d'applications.</p></details>
+      <details><summary>Et sans Internet ?</summary><p>L'appli s'ouvre quand même et montre les données gardées sur l'appareil, avec leur date de mise à jour : apprenants, contacts, emploi du temps, agenda et pages déjà ouvertes. Rien ne se modifie sans réseau ; tout se met à jour au retour de la connexion.</p></details>
+      <details><summary>Combien de personnes peuvent l'utiliser ?</summary><p>Autant que vous voulez avec Amane Pro : chaque membre de l'équipe a son propre compte, avec le menu de son poste.</p></details>
+      <details><summary>Mes données sont-elles protégées ?</summary><p>Chaque droit est vérifié par la base à chaque accès, chaque action est inscrite au journal au nom de son auteur, et un compte désactivé perd l'accès aussitôt. Vous pouvez télécharger une sauvegarde complète (Excel et photos).</p></details>
+      <details><summary>Les parents peuvent-ils suivre leur enfant ?</summary><p>Oui, avec l'espace familles : ils entrent avec le nom, le prénom et le matricule, et voient ce qui reste à payer, les reçus, les absences et les résultats. Le centre ouvre ou ferme cet espace quand il veut.</p></details>
+      <details><summary>Puis-je mettre le logo de mon centre ?</summary><p>Oui : logo, couleurs, filigrane, adresse et signataire se règlent dans « Personnalisation ». Les bulletins, attestations, factures et reçus portent votre marque.</p></details>
+      <details><summary>Comment payer l'abonnement, et puis-je arrêter ?</summary><p>Dans l'appli, menu « Abonnement », par Wave ou Orange Money. Amane Pro est sans engagement : payez un mois, deux mois ou l'année.</p></details>
     </div>
   </div>
 </section>
 
-<section class="band contact" id="contact">
+<section class="bloc" aria-labelledby="t-final" style="padding-top:0">
   <div class="in">
-    <div class="txt">
-      <p class="sur">Contact</p>
-      <h2>Une question, un conseil, une souscription ?</h2>
-      <p class="lead">Pour être accompagné dans la prise en main de l'appli, recevoir des conseils pour votre établissement ou souscrire à Amane Pro, contactez directement le responsable de Gestion Amane School.</p>
-    </div>
-    <div class="fiche">
-      <div class="qui">
-        <span class="initiales" aria-hidden="true">AS</span>
-        <div><b>Amadou Ousmane Sall</b><span>Gestion Amane School</span></div>
+    <div class="final rv">
+      <div>
+        <h2 id="t-final">Le centre de demain se pilote dès aujourd'hui.</h2>
+        <p>Créez votre établissement en quelques minutes et essayez tous les modules pendant un mois, gratuitement.</p>
+        <div class="ctas">
+          <a class="btn p xl" href="app.html#reel-inscription">Commencer l'essai gratuit<svg class="ico fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="lien" href="app.html#reel">J'ai déjà un compte</a>
+        </div>
       </div>
+      <div class="film">
+        <video id="intro" muted playsinline loop preload="none" poster="media/amane-affiche.jpg" aria-label="Animation du logo Gestion Amane School">
+          <source src="media/amane-intro.mp4" type="video/mp4">
+          <source src="media/amane-intro.webm" type="video/webm">
+        </video>
+        <button class="btn g son" id="son" type="button"><svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="son-txt">Avec le son</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc contact" id="contact" aria-labelledby="t-contact" style="padding-top:0">
+  <div class="in">
+    <div class="rv">
+      <p class="sur">Contact</p>
+      <h2 id="t-contact">Une question, un conseil, une souscription ?</h2>
+      <p class="lead">Pour être accompagné dans la prise en main, recevoir des conseils pour votre établissement ou souscrire à Amane Pro, contactez directement le responsable de Gestion Amane School.</p>
+    </div>
+    <div class="carte-contact verre rv" style="--d:.1s">
+      <div class="qui"><span class="initiales" aria-hidden="true">AS</span><div><b>Amadou Ousmane Sall</b><span>Gestion Amane School</span></div></div>
       <ul class="coord">
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h3l1.8 4.6-2.2 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.2 4.6 1.8v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2z"/></svg><div><small>Téléphone</small><span class="deux"><a href="tel:+221781560158">78&nbsp;156&nbsp;01&nbsp;58</a><a href="tel:+221766195085">76&nbsp;619&nbsp;50&nbsp;85</a></span></div></li>
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><div><small>E-mail</small><a href="mailto:amaneltr@gmail.com">amaneltr@gmail.com</a></div></li>
@@ -731,157 +909,268 @@ footer nav a{font-size:14.5px;transition:color .25s}
 </section>
 </main>
 
-<footer class="band">
+<footer>
   <div class="in">
     <img src="media/logo-video.webp" width="752" height="536" loading="lazy" alt="Logo Gestion Amane School">
     <div>
       <nav aria-label="Liens du pied de page">
+        <a href="#modules">Modules</a>
+        <a href="#argent">Argent du centre</a>
+        <a href="#roles">Rôles</a>
+        <a href="#familles">Espace familles</a>
         <a href="#guide">Guide vidéo</a>
-        <a href="#fonctionnalites">Fonctionnalités</a>
-        <a href="#caisse">Caisse et reçus</a>
-        <a href="#roles">Rôles et sécurité</a>
         <a href="#offres">Offres</a>
-        <a href="#conseils">Conseils</a>
+        <a href="#questions">Questions</a>
         <a href="app.html#reel">Se connecter</a>
         <a href="app.html#reel-inscription">Créer mon centre</a>
         <a href="app.html#reel-verifier">Vérifier un document</a>
-        <a href="famille.html">Espace familles</a>
+        <a href="famille.html">Espace familles (parents)</a>
       </nav>
       <address>Amadou Ousmane Sall · Saint-Louis, Sénégal<br>
         <a href="tel:+221781560158">78&nbsp;156&nbsp;01&nbsp;58</a> · <a href="tel:+221766195085">76&nbsp;619&nbsp;50&nbsp;85</a> · <a href="mailto:amaneltr@gmail.com">amaneltr@gmail.com</a></address>
-      <small>© 2026 Gestion Amane School · Gestion des écoles et centres de formation, montants en FCFA.<br>Le guide vidéo montre un centre et des apprenants fictifs.</small>
+      <small>© 2026 Gestion Amane School · Gestion des écoles et centres de formation, montants en FCFA.<br>Les aperçus et le guide vidéo montrent un centre et des apprenants fictifs.</small>
     </div>
   </div>
 </footer>
 
+<div class="barre-mob" id="barre-mob">
+  <p><b>1 mois gratuit</b>sans carte bancaire</p>
+  <a class="btn p" href="app.html#reel-inscription">Essai gratuit</a>
+</div>
+
 <script>
+document.documentElement.classList.add("js");
 {
   const ic = {
     eleves: '<path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8"/>',
-    classes: '<path d="M3 6h18M3 12h18M3 18h12"/>',
     echeances: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/>',
     recu: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
     caisse: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/>',
-    journal: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 10h6M9 14h6M9 18h3"/>',
+    coffre: '<rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="12" cy="11.5" r="3"/><path d="M12 8.5v1M12 13.5v1M7 19v2M17 19v2"/>',
+    releve: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
+    paie: '<path d="M4 19V5M4 19h16"/><path d="m8 15 3-4 3 2 5-6"/>',
+    facture: '<path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h3M15 15h0"/>',
+    bulletin: '<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/>',
+    cahier: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+    edt: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 9v12M15 9v12"/>',
+    appel: '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+    doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><circle cx="12.5" cy="14" r="2.5"/><path d="m11 16-1 4 2.5-1 2.5 1-1-4"/>',
+    annee: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
+    famille: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1M13.5 20v-.5a4 4 0 0 1 8 0v.5"/>',
+    wa: '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>',
+    agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+    msg: '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+    stock: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
     bouclier: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    journal: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 10h6M9 14h6M9 18h3"/>',
+    relais: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+    horsligne: '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/>',
+    sauve: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+    pinceau: '<path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2z"/><path d="M4 20l3-3"/>',
     cle: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M14 9l2 2"/>',
     egal: '<path d="M4 9h16M4 15h16"/><path d="m15 4-6 16"/>',
     porte: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="m17 8 4 4-4 4M21 12H10"/>',
-    horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    tel: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
-    tout: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
+    verifie: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/>',
+    tel: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>'
   };
-  const svg = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
-  const remplir = (id, html) => { document.getElementById(id).innerHTML = html; };
+  const svg = (k, c = "ico") => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ic[k] || ""}</svg>`;
+  document.querySelectorAll("[data-ic]").forEach((e) => { e.innerHTML = svg(e.dataset.ic); });
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Chapitres du guide vidéo : seconde de départ, titre, explication.
+  /* En-tête : verre au défilement, menu du téléphone, section active */
+  const top = document.querySelector(".top"), burger = document.getElementById("burger"), tiroir = document.getElementById("tiroir");
+  const surDefil = () => top.classList.toggle("fige", scrollY > 12);
+  addEventListener("scroll", surDefil, { passive: true }); surDefil();
+  const fermerTiroir = () => { tiroir.classList.remove("ouvert"); burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Ouvrir le menu"); };
+  burger.addEventListener("click", () => {
+    const o = !tiroir.classList.contains("ouvert");
+    tiroir.classList.toggle("ouvert", o); burger.setAttribute("aria-expanded", String(o)); burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu");
+  });
+  tiroir.querySelectorAll("a").forEach((a) => a.addEventListener("click", fermerTiroir));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && tiroir.classList.contains("ouvert")) { fermerTiroir(); burger.focus(); } });
+  const liensMenu = [...document.querySelectorAll(".menu a")];
+  const obsSec = new IntersectionObserver((l) => l.forEach((x) => {
+    if (x.isIntersecting) liensMenu.forEach((a) => a.classList.toggle("actif", a.getAttribute("href") === "#" + x.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  liensMenu.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s) obsSec.observe(s); });
+
+  /* Apparition au défilement */
+  const obsRv = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("vu"); obsRv.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach((e) => obsRv.observe(e));
+
+  /* Projecteur qui suit la souris sur les cartes en verre */
+  document.addEventListener("pointermove", (e) => {
+    const c = e.target.closest && e.target.closest(".verre");
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    c.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }, { passive: true });
+
+  /* Tableau de bord animé : compteurs, anneau, barre, courbe, fil des opérations (fictif) */
+  const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  const scene = document.querySelector(".scene");
+  const animer = () => {
+    scene.querySelectorAll("[data-compte]").forEach((e) => {
+      const fin = +e.dataset.compte;
+      if (calme) { e.textContent = fmt(fin); return; }
+      const t0 = performance.now(), d = 1600;
+      const pas = (t) => { const k = Math.min(1, (t - t0) / d), v = 1 - Math.pow(1 - k, 3); e.textContent = fmt(fin * v); if (k < 1) requestAnimationFrame(pas); };
+      requestAnimationFrame(pas);
+    });
+    scene.querySelectorAll("[data-anneau]").forEach((c) => { c.style.strokeDashoffset = String(157 * (1 - c.dataset.anneau / 100)); });
+    scene.querySelectorAll("[data-barre]").forEach((b) => { b.style.width = b.dataset.barre + "%"; });
+    scene.querySelectorAll(".courbe .l").forEach((l) => { l.style.strokeDashoffset = "0"; });
+  };
+  const evts = [
+    ["recu", "Reçu <b>R-1043</b> · Orange Money · 25 000 F", "à l'instant", 0],
+    ["appel", "Appel fait · <b>BTS Informatique 1</b> · 2 absents", "il y a 1 min", 1],
+    ["bulletin", "Bulletins du <b>semestre 1</b> publiés · CAP Couture", "il y a 3 min", 0],
+    ["wa", "Rappel d'échéance envoyé · <b>12 familles</b>", "il y a 5 min", 1],
+    ["caisse", "Caisse du guichet <b>contrôlée</b> · écart 0 F", "il y a 8 min", 0],
+    ["famille", "Espace familles · <b>parent connecté</b>", "il y a 9 min", 1],
+    ["doc", "Attestation <b>ATT-2026-014</b> émise", "il y a 12 min", 0],
+    ["agenda", "Conseil de classe ajouté · <b>jeudi 10 h</b>", "il y a 15 min", 1]
+  ];
+  const fil = document.getElementById("fil");
+  const ligne = ([i, t, q, v]) => `<li><span class="pt${v ? " v" : ""}">${svg(i)}</span><span>${t}</span><time>${q}</time></li>`;
+  fil.innerHTML = evts.slice(0, 3).map(ligne).join("");
+  let k = 3, minuteur = null;
+  const tourner = () => {
+    fil.insertAdjacentHTML("afterbegin", ligne(evts[k % evts.length]));
+    k++;
+    while (fil.children.length > 4) fil.lastElementChild.remove();
+  };
+  const obsScene = new IntersectionObserver((l) => l.forEach((x) => {
+    if (x.isIntersecting) {
+      if (!scene.dataset.fait) { scene.dataset.fait = "1"; setTimeout(animer, 250); }
+      if (!calme && !minuteur) minuteur = setInterval(tourner, 2600);
+    } else if (minuteur) { clearInterval(minuteur); minuteur = null; }
+  }), { threshold: 0.2 });
+  obsScene.observe(scene);
+  document.addEventListener("visibilitychange", () => { if (document.hidden && minuteur) { clearInterval(minuteur); minuteur = null; } });
+
+  /* Bandeau défilant : contenu doublé pour une boucle continue */
+  const piste = document.getElementById("piste");
+  if (!calme) { const copie = piste.innerHTML; piste.insertAdjacentHTML("beforeend", copie.replace(/<span/g, '<span aria-hidden="true"')); }
+
+  /* Explorateur des modules (onglets accessibles au clavier) */
+  const tabs = [...document.querySelectorAll('#onglets [role="tab"]')];
+  const choisir = (t, focus) => {
+    tabs.forEach((b) => {
+      const sel = b === t;
+      b.setAttribute("aria-selected", String(sel)); b.tabIndex = sel ? 0 : -1;
+      const p = document.getElementById(b.getAttribute("aria-controls"));
+      p.hidden = !sel;
+      if (sel) p.querySelectorAll(".module").forEach((m, i) => { m.classList.remove("vu"); m.classList.add("rv"); m.style.setProperty("--d", (i * 0.05) + "s"); requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add("vu"))); });
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => choisir(b));
+    b.addEventListener("keydown", (e) => {
+      const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (n) { e.preventDefault(); choisir(tabs[(i + n + tabs.length) % tabs.length], true); }
+      if (e.key === "Home") { e.preventDefault(); choisir(tabs[0], true); }
+      if (e.key === "End") { e.preventDefault(); choisir(tabs[tabs.length - 1], true); }
+    });
+  });
+  tabs.slice(1).forEach((b) => { document.getElementById(b.getAttribute("aria-controls")).hidden = true; });
+
+  /* Explorateur des rôles */
+  const roles = [
+    ["Promoteur", "P", "Il donne les accès et voit tout, sans modifier le travail des autres postes.",
+      ["Invite l'équipe et attribue les postes", "Accorde les délégations, pour une durée choisie", "Règle le centre, sa marque et l'abonnement", "Ouvre l'espace familles et relie le WhatsApp du centre"],
+      ["Caisses, finances et relevés", "Scolarité, notes et appel", "Le journal de toute l'équipe"],
+      "<b>Petit centre ?</b> Le promoteur peut prendre lui-même le poste de directeur, depuis « Mes postes » : toute l'équipe le voit, et c'est inscrit au journal."],
+    ["Directeur", "D", "Il organise le centre : classes, tarifs, emploi du temps et documents.",
+      ["Crée les classes et fixe les tarifs", "Établit l'emploi du temps", "Tient les dossiers, rédige attestations et factures", "Ouvre la nouvelle année et ajoute des postes à l'équipe"],
+      ["Scolarité et retards", "Notes, appel et assiduité", "Le journal du centre"],
+      "Dans un centre public, c'est la direction qui dirige : elle a aussi les pouvoirs du promoteur."],
+    ["Assistant de direction", "AD", "Le bras droit au quotidien : inscriptions, dossiers et vie scolaire.",
+      ["Inscrit les apprenants et valide les propositions", "Saisit les notes et fait l'appel", "Inscrit les événements à l'agenda", "Envoie les annonces à l'équipe"],
+      ["Scolarité et dossiers", "Espace familles"],
+      "Une inscription proposée par le surveillant ou la secrétaire attend sa validation."],
+    ["Directeur des études", "DE", "Le pilote pédagogique du centre.",
+      ["Règle les classes et le programme", "Établit l'emploi du temps", "Décide des passages en fin d'année", "Inscrit examens et conseils de classe"],
+      ["Notes, compétences et bulletins", "Appel et assiduité"],
+      "Les décisions de fin d'année partent d'une proposition de l'appli, selon le seuil de passage du centre."],
+    ["Surveillant général", "SG", "La vie scolaire, cours par cours.",
+      ["Fait l'appel et suit les retards", "Justifie les absences", "Saisit les notes", "Peut suspendre l'accès d'une famille, avec un motif"],
+      ["Dossiers et emploi du temps", "Alertes d'absence"],
+      "Au-delà du seuil d'heures d'absence fixé par le centre, une alerte apparaît."],
+    ["Chef d'insertion", "CI", "Le lien avec les entreprises.",
+      ["Rédige les conventions de stage", "Établit les attestations de stage", "Inscrit les stages à l'agenda"],
+      ["Dossiers des apprenants", "Agenda du centre"],
+      "Une attestation de stage se préremplit depuis sa convention."],
+    ["Comptable", "C", "Il tient les finances, seul, sans attendre d'accord.",
+      ["Encaisse, contrôle les caisses du guichet", "Dépenses, paie, trésorerie et budget", "Caisses et fonds, clôture du mois, relevés", "Indique les numéros de paiement aux familles"],
+      ["Scolarité et retards", "Stock, et achats à passer en dépense"],
+      "Chaque opération figure au journal ; le promoteur consulte et imprime les relevés."],
+    ["Secrétaire", "S", "L'accueil du centre et le guichet.",
+      ["Encaisse au guichet, avec sa caisse du jour", "Envoie les rappels et relances WhatsApp", "Établit les factures et pro forma", "Propose des inscriptions"],
+      ["Scolarité", "Emploi du temps"],
+      "Le soir, elle compte sa caisse sans voir le montant attendu ; le (la) comptable la contrôle."],
+    ["Gestionnaire de stock", "GS", "Le magasin du centre, au détail près.",
+      ["Crée les articles, avec leur seuil d'alerte", "Enregistre les bons d'entrée et de sortie", "Fait l'inventaire"],
+      ["Articles sous le seuil d'alerte", "Historique des mouvements"],
+      "Le promoteur et le (la) comptable consultent le stock sans pouvoir le modifier."]
+  ];
+  const puces = document.getElementById("puces"), fiche = document.getElementById("fiche-role");
+  puces.innerHTML = roles.map(([n], i) => `<li><button type="button" aria-pressed="${i === 0}" data-r="${i}">${n}</button></li>`).join("");
+  const montrer = (i) => {
+    const [n, a, d, fait, voit, regle] = roles[i];
+    puces.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.r === i)));
+    fiche.innerHTML = `<div class="contenu"><div class="haut"><span class="avatar" aria-hidden="true">${a}</span><div><h3>${n}</h3></div></div><p class="devise">${d}</p><div class="deux-col"><div><h4>Il fait</h4><ul>${fait.map((x) => `<li>${x}</li>`).join("")}</ul></div><div><h4 class="v">Il consulte</h4><ul class="v">${voit.map((x) => `<li>${x}</li>`).join("")}</ul></div></div><p class="regle-role">${regle}</p></div>`;
+  };
+  puces.addEventListener("click", (e) => { const b = e.target.closest("button[data-r]"); if (b) montrer(+b.dataset.r); });
+
+  /* Guide vidéo : chapitres */
   const chapitres = [
-    [2.5, "Se connecter", "Chaque membre a son propre compte : adresse e-mail et mot de passe personnels."],
+    [2.5, "Se connecter", "Chaque membre a son propre compte : e-mail et mot de passe personnels."],
     [12, "L'accueil", "Les chiffres du jour et ce qui attend une décision."],
-    [17.5, "Apprenants", "La liste, puis la fiche : dossier, classe, scolarité et échéances."],
+    [17.5, "Apprenants", "La liste, puis la fiche : dossier, classe, scolarité et échéances."],
     [27.5, "Scolarité", "Qui a payé, qui est en retard, ce qui reste dû sur l'année."],
     [31.5, "Encaisser", "Choisir l'apprenant, le montant et le mode de paiement."],
     [42, "Le reçu", "Numéroté, montant en toutes lettres, prêt à imprimer en A5."],
     [46, "Clôturer sa caisse", "Le soir, on compte ses espèces billet par billet, sans voir le montant attendu."],
-    [60.5, "Contrôle des caisses", "La direction contrôle et valide les caisses de l'équipe."],
+    [60.5, "Contrôle des caisses", "Les caisses de l'équipe sont contrôlées et validées."],
     [64, "L'équipe", "Chaque personne est invitée avec un lien personnel."]
   ];
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  remplir("chapitres", chapitres.map(([t, titre, txt], i) => `<li><button type="button" data-i="${i}"><time datetime="PT${Math.floor(t)}S">${mmss(t)}</time><b>${titre}</b><span>${txt}</span></button></li>`).join(""));
-  const gv = document.getElementById("guide-video");
+  document.getElementById("chapitres").innerHTML = chapitres.map(([t, titre, txt], i) => `<li><button type="button" data-i="${i}"><time datetime="PT${Math.floor(t)}S">${mmss(t)}</time><b>${titre}</b><span>${txt}</span></button></li>`).join("");
+  const gv = document.getElementById("guide-video"), cadre = document.getElementById("cadre-guide");
   const boutons = [...document.querySelectorAll("#chapitres button")];
-  boutons.forEach((bt) => bt.addEventListener("click", () => {
-    gv.currentTime = chapitres[+bt.dataset.i][0];
-    gv.play().catch(() => {});
-  }));
+  boutons.forEach((bt) => bt.addEventListener("click", () => { gv.currentTime = chapitres[+bt.dataset.i][0]; gv.play().catch(() => {}); }));
   const marquer = () => {
     let actif = -1;
     if (gv.currentTime > 0) chapitres.forEach(([t], i) => { if (gv.currentTime + 0.3 >= t) actif = i; });
     boutons.forEach((bt, i) => bt.setAttribute("aria-current", i === actif ? "true" : "false"));
   };
-  const cadre = document.getElementById("cadre-guide");
   document.getElementById("lancer").addEventListener("click", () => { cadre.classList.add("joue"); gv.play().catch(() => {}); gv.focus(); });
   gv.addEventListener("play", () => cadre.classList.add("joue"));
   gv.addEventListener("timeupdate", marquer);
   gv.addEventListener("seeked", marquer);
 
-  const fonctions = [
-    ["eleves", "Apprenants et inscriptions", "Une fiche par apprenant, avec son dossier et sa scolarité.", ["Matricule, classe et historique", "Inscription par l'assistance de direction", "Le surveillant et la secrétaire peuvent proposer une inscription, validée ensuite"]],
-    ["classes", "Classes et frais", "Chaque classe porte ses propres frais : les échéances des apprenants en découlent.", ["Frais d'inscription, mensualité et nombre de mois", "Autres frais, comme la tenue", "Total annuel calculé automatiquement"]],
-    ["echeances", "Scolarité et retards", "La situation de tout le centre, toujours à jour.", ["Payé, dû à ce jour et reste sur l'année", "Liste des apprenants en retard", "Taux de recouvrement à date"]],
-    ["recu", "Encaissements et reçus", "Encaisser prend quelques secondes, et le reçu est aussitôt prêt.", ["Espèces, Wave, Orange Money, virement ou chèque", "Reçu numéroté, montant en toutes lettres", "Impression au format A5"]],
-    ["caisse", "Caisse du jour", "Une caisse par personne et par jour, du fond de caisse au contrôle.", ["Encaissements classés par mode", "Comptage billet par billet, puis contrôle", "Journal de caisse imprimable en A4"]],
-    ["journal", "Équipe et journal d'activité", "Vous savez toujours qui a fait quoi, et quand.", ["Invitation par lien personnel, valable 48 heures", "Désactivation immédiate d'un compte", "Chaque action inscrite au nom de son auteur"]]
-  ];
-  remplir("liste-fonctions", fonctions.map(([i, t, p, l]) => `<article class="carte">${svg(i)}<h3>${t}</h3><p>${p}</p><ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></article>`).join(""));
-
-  const etapes = (liste) => liste.map(([t, s], n) => `<li><em>${n + 1}</em><div><strong>${t}</strong><span>${s}</span></div></li>`).join("");
-  remplir("etapes-caisse", etapes([
-    ["Ouverture", "avec le fond de caisse fixé par le centre"],
-    ["Encaissements", "espèces, Wave, Orange Money, virement, chèque"],
-    ["Comptage", "billet par billet, sans voir le montant attendu"],
-    ["Contrôle", "par une autre personne, qui valide ou fait recompter"]
-  ]));
-  remplir("etapes-recu", etapes([
-    ["Encaisser", "choisir l'apprenant, le montant, le mode et sa référence"],
-    ["Imputer", "le paiement règle les échéances dans l'ordre"],
-    ["Imprimer", "le reçu numéroté par la base, au format A5"],
-    ["Annuler si besoin", "sur demande motivée ; la direction décide, et le reçu reste au registre, marqué « Annulé »"]
-  ]));
-
-  const roles = ["Promoteur", "Directeur", "Assistant de direction", "Directeur des études", "Surveillant général", "Chef d'insertion", "Comptable", "Secrétaire", "Gestionnaire de stock"];
-  remplir("puces-roles", roles.map((r, i) => `<li${i < 2 ? ' class="d"' : ""}>${r}</li>`).join(""));
-
-  const regles = [
-    ["bouclier", "Règles vérifiées par la base de données", "Les droits de chaque rôle sont contrôlés à chaque accès, côté serveur, et pas seulement à l'écran."],
-    ["cle", "Sur ordinateur et sur téléphone", "Connexion par e-mail et mot de passe. Sur le téléphone, ajoutez l'application à l'écran d'accueil, sans passer par un magasin d'applications."],
-    ["egal", "Personne ne se valide soi-même", "Ni sa propre caisse, ni sa propre demande d'annulation de reçu."],
-    ["porte", "Accès coupé aussitôt", "Un compte désactivé perd l'accès immédiatement ; ce qu'il a fait reste au journal, à son nom."]
-  ];
-  remplir("regles", regles.map(([i, t, s]) => `<li>${svg(i)}<div><b>${t}</b><span>${s}</span></div></li>`).join(""));
-
-  const pas = [
-    ["Créez votre centre", "Nom, ville et statut : centre privé, dont vous êtes le promoteur, ou centre public, dont vous êtes la direction. Confirmez votre adresse e-mail, puis connectez-vous."],
-    ["Créez vos classes", "Pour chacune : frais d'inscription, mensualité, nombre de mois et autres frais. Les échéances des apprenants en découlent."],
-    ["Invitez votre équipe", "Un lien personnel par personne, à envoyer par e-mail ou WhatsApp. Chacun crée son mot de passe et retrouve le menu de son rôle."]
-  ];
-  remplir("pas", pas.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join(""));
-
-  const bientot = ["Notes et bulletins", "Emploi du temps", "Stages et insertion", "Dépenses", "Stock", "Messagerie"];
-  document.getElementById("bientot").insertAdjacentHTML("beforeend", bientot.map((b) => `<span>${b}</span>`).join(""));
-
-  const avantages = [
-    ["tout", "Tout au même endroit", "Dossiers, scolarité, reçus et caisse dans une seule application, au lieu des cahiers et des fichiers éparpillés."],
-    ["horloge", "Les retards se voient d'eux-mêmes", "La scolarité montre qui est en retard et ce qui reste dû, avec le taux de recouvrement à date."],
-    ["caisse", "Une caisse juste chaque soir", "Comptage sans voir le montant attendu, puis contrôle par une autre personne."],
-    ["recu", "Des reçus qui font foi", "Numérotés par la base et jamais supprimés : une annulation reste visible au registre."],
-    ["bouclier", "Chacun à sa place", "Chaque membre a son compte et ne voit que ce que son rôle permet. Tout reste au journal."],
-    ["tel", "Rien à installer", "L'appli s'ouvre dans le navigateur, sur ordinateur comme sur téléphone."]
-  ];
-  remplir("avantages", avantages.map(([i, t, s]) => `<li>${svg(i)}<b>${t}</b><span>${s}</span></li>`).join(""));
-
-  const astuces = [
-    ["Commencez par vos classes", "Saisissez les frais d'inscription, la mensualité et le nombre de mois avant d'inscrire les apprenants : leurs échéances en découlent."],
-    ["Un compte par personne", "Invitez chaque membre avec son propre lien. Ne partagez jamais un compte ni un mot de passe : le journal doit dire qui a fait quoi."],
-    ["Clôturez la caisse chaque soir", "Comptez les espèces billet par billet, fond de caisse compris, et remettez-les à la personne qui contrôle."],
-    ["Notez la référence des paiements", "Pour Wave, Orange Money, un virement ou un chèque, saisissez la référence lors de l'encaissement : le paiement se retrouve facilement."],
-    ["Protégez les comptes", "Gardez votre mot de passe pour vous, déconnectez-vous sur un appareil partagé, et désactivez sans attendre le compte d'une personne qui quitte le centre."],
-    ["Pendant le mois gratuit", "Regardez le guide vidéo et parcourez chaque menu. Un reçu ne se supprime jamais : n'encaissez que de vrais paiements."]
-  ];
-  remplir("astuces", astuces.map(([t, s]) => `<li><div><b>${t}</b><span>${s}</span></div></li>`).join(""));
-
-  const v = document.getElementById("intro"), b = document.getElementById("son"), t = document.getElementById("son-txt");
-  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (calme) t.textContent = "Lire avec le son";
-  else v.play().catch(() => { t.textContent = "Lire avec le son"; });
-  b.addEventListener("click", () => {
-    gv.pause();
-    v.currentTime = 0; v.muted = false;
-    v.play().catch(() => {});
-    t.textContent = "Lecture…";
+  /* Film du logo : joué quand il est visible, son à la demande */
+  const v = document.getElementById("intro"), bSon = document.getElementById("son"), tSon = document.getElementById("son-txt");
+  const obsFilm = new IntersectionObserver((l) => l.forEach((x) => {
+    if (x.isIntersecting && !calme && v.muted) v.play().catch(() => {});
+    else if (!x.isIntersecting && v.muted) v.pause();
+  }), { threshold: 0.4 });
+  obsFilm.observe(v);
+  bSon.addEventListener("click", () => {
+    gv.pause(); v.loop = false; v.currentTime = 0; v.muted = false; v.play().catch(() => {}); tSon.textContent = "Lecture…";
   });
-  v.addEventListener("ended", () => { t.textContent = "Revoir avec le son"; });
-  gv.addEventListener("play", () => { if (!v.paused && !v.muted) { v.pause(); t.textContent = "Revoir avec le son"; } });
+  v.addEventListener("ended", () => { tSon.textContent = "Revoir avec le son"; v.muted = true; v.loop = true; });
+  gv.addEventListener("play", () => { if (!v.paused && !v.muted) { v.pause(); tSon.textContent = "Revoir avec le son"; } });
+
+  /* Barre d'essai sur téléphone : après le héros, cachée près des offres et du pied de page */
+  const barre = document.getElementById("barre-mob"), heros = document.querySelector(".heros"), offres = document.getElementById("offres"), pied = document.querySelector("footer");
+  const vis = { heros: true, offres: false, pied: false };
+  const majBarre = () => barre.classList.toggle("vue", !vis.heros && !vis.offres && !vis.pied);
+  const obsBarre = new IntersectionObserver((l) => l.forEach((x) => { vis[x.target === heros ? "heros" : x.target === offres ? "offres" : "pied"] = x.isIntersecting; majBarre(); }));
+  [heros, offres, pied].forEach((e) => obsBarre.observe(e));
 }
 </script>
 <script>
@@ -905,16 +1194,12 @@ try{
     if(!(m>0&&b>0&&a>0))return;
     const f=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
     const q=(sel,fn)=>document.querySelectorAll(sel).forEach(fn);
-    const fort=(el,n)=>{const x=el.firstChild;if(x&&x.nodeType===3)x.textContent=f(n)};
-    q('label[for="duree-1"] span',e=>e.textContent=f(m)+" FCFA");
-    q('label[for="duree-2"] span',e=>e.textContent=f(b)+" FCFA");
-    q(".formule.souple .prix.d1 strong",e=>fort(e,m));
-    q(".formule.souple .prix.d2 strong",e=>fort(e,b));
-    q(".formule.pro .prix strong",e=>fort(e,a));
+    const P={m,b,a};
+    q("[data-t]",e=>{e.textContent=f(P[e.dataset.t])});
+    q("[data-t-lib]",e=>{e.textContent=f(P[e.dataset.tLib])+"\u00a0FCFA"});
     const e2=2*m-b,e12=12*m-a;
-    q(".formule.souple .eco.d2",e=>e.textContent=e2>0?f(e2)+" FCFA d'économie sur 2 mois":"Deux mois réglés d'un coup");
-    q(".formule.pro .eco",e=>e.textContent=e12>0?f(e12)+" FCFA d'économie sur 12 mois":"Toute l'année réglée d'un coup");
-    q(".moyens + .note",e=>{e.innerHTML=e.innerHTML.replace(/paiement mensuel de .*?FCFA/,"paiement mensuel de "+f(m)+"&nbsp;FCFA")});
+    q('[data-eco="b"]',e=>e.textContent=e2>0?f(e2)+"\u00a0FCFA d'économie sur 2 mois":"Deux mois réglés d'un coup");
+    q('[data-eco="a"]',e=>e.textContent=e12>0?f(e12)+"\u00a0FCFA d'économie sur 12 mois":"Toute l'année réglée d'un coup");
   }).catch(()=>{});
 }catch(e){}
 </script>
